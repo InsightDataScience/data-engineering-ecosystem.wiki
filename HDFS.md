@@ -91,17 +91,20 @@ You can view this by going to the WebUI at **namenode-public-dns**:50070 and usi
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-monitoring.png)
 
-<pre>
 You can also view the contents from the terminal using:
-
+<pre>
 <b>namenode</b>$ hdfs dfs -cat /examples/Who.txt
+</pre>
 
 Alternatively, you could use -tail instead of -cat if the file was large.  You can see the metadata for the current state of the file system exploring the directory specified in hdfs-site.xml
 
+<pre>
 <b>namenode</b>$ ls $HADOOP_HOME/hadoop_data/hdfs/namenode/current
+</pre>
 
 and you can view statistics on the file using
 
+<pre>
 <b>namenode</b>$ hdfs fsck /examples/Who.txt  -files -blocks -locations
 </pre>
 
@@ -114,13 +117,15 @@ the “Active NameNode” becomes unavailable.  This should NOT be confused with
 NameNode, which helps with updates rather than backing-up the NameNode.
 ```
 
-<pre>
 You can also view the actual blocks of data on the underlying LFS by ssh’ing into one of the DataNodes and looking in the
 
+<pre>
 $HADOOP_HOME/hadoop_data/hdfs/datanode/current
+</pre>
 
 directory.  The block names will be different on your system, but an example command to view the data would be 
 
+<pre>
 <b>datanode</b>$ less /usr/local/hadoop/hadoop_data/hdfs/datanode/current/BP-565032067-172.31.26.77-1432623593311/current/finalized/subdir0/subdir0/blk_1073741825
 
 Use TAB to auto-complete the file until you find it.
@@ -131,27 +136,30 @@ When it comes to large files, HDFS automatically splits them into the default bl
 <a name="generate-and-examine-large-files"/>
 ## Generate and examine large files
 
-<pre>
 Generate 10,000,000 lines of 100 random bytes (~1GB) in a new sub-directory of /examples/ called generated_data with the following command:
-
+<pre>
 namenode$ hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar teragen 10000000 /examples/generated_data
+</pre>
 
 The resulting output should be named part-m-00000 and  part-m-00001 - you can see a small sample of the output using the tail command
 
+<pre>
 namenode$ hdfs dfs -tail /examples/generated_data/part-m-00000
 </pre>
 If you return to the WebUI file browser and look in the `/examples/generated_data` directory, you can click on the various parts of the output and see the various blocks. Blocks 0-2 should have 134,217,728 bytes (i.e. 128*2^20 B or 128 MB) and Block 3 should have the remaining 97,346,816 bytes.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-blocks.png)
 
-<pre>
 Now let’s free up the space on your system by removing this file and directory with:
 
+<pre>
 <b>namenode</b>$ hdfs dfs -rm /examples/generated_data/*
 <b>namenode</b>$ hdfs dfs -rmdir /examples/generated_data
+</pre>
 
 Note that you’ll need to remove the files in the directory before you remove the directory.  These are just a few examples of commands, but most of them are fairly intuitive and you can see the general usage by entering:
 
+<pre>
 <b>namenode</b>$ hdfs dfs
 </pre>
 
