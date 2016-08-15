@@ -70,7 +70,7 @@ Next, create an example directory and a file named Who.txt using an editor
 <b>namenode</b>$ mkdir ~/hadoop-examples
 <b>namenode</b>$ nano ~/hadoop-examples/Who.txt
 
-and copy the following text into it
+and copy the following text into it:
 
 So call a big meeting
 Get everyone out out
@@ -111,11 +111,10 @@ and you can view statistics on the file using
 The NameNode keeps file system images (`fsimages`) that track metadata like file permissions and data block locations.  These images are stored in a mostly binary format that is fast for the NameNode to process in the event that it needs to be restored quickly.  When changes are made they are stored in edit logs and occasionally combined with the original fsimage file to create a new one in a process known as [checkpointing](http://www.google.com/url?q=http%3A%2F%2Fblog.cloudera.com%2Fblog%2F2014%2F03%2Fa-guide-to-checkpointing-in-hadoop%2F&sa=D&sntz=1&usg=AFQjCNHPHyJHIKc4v4ISpNpU1xYKbpPIkg). Normally, the main purpose of the secondary NameNode is to help with this checkpointing process to speed up recovery if the NameNode fails, but for our purposes the secondary and primary NameNode is on the same physical machine.
 
 
-```
-Note: Hadoop 2.0 supports a “Highly Available” feature where a “Passive NameNode” can be on stand-by in case
-the “Active NameNode” becomes unavailable.  This should NOT be confused with the poorly-named secondary 
-NameNode, which helps with updates rather than backing-up the NameNode.
-```
+> Note: Hadoop 2.0 supports a “Highly Available” feature where a “Passive NameNode” can be on stand-by in case
+> the “Active NameNode” becomes unavailable.  This should NOT be confused with the poorly-named secondary 
+> NameNode, which helps with updates rather than backing-up the NameNode.
+
 
 You can also view the actual blocks of data on the underlying LFS by ssh’ing into one of the DataNodes and looking in the
 
@@ -165,13 +164,10 @@ Note that you’ll need to remove the files in the directory before you remove t
 
 There also many configuration values that can be tinkered with, the defaults are [here](https://www.google.com/url?q=https%3A%2F%2Fhadoop.apache.org%2Fdocs%2Fr2.6.0%2Fhadoop-project-dist%2Fhadoop-hdfs%2Fhdfs-default.xml&sa=D&sntz=1&usg=AFQjCNH6p1YFRjM5kXuoBc5_Gb50j1ieCA).
 
-```
-Note: You may have noticed that you can also use the command `hadoop fs` rather than `hdfs dfs` in the above
-commands.  In the past, every single command in Hadoop started with hadoop which got burdensome as the number of
-commands grew.  For this reason, some newer versions of Hadoop have deprecated this usage.  Similar usage has
-changed with `mapred` and `mapreduce`.  Consequently, there are many tutorials and documentation that will use the
-different versions.
-```
+
+> Note: You may have noticed that you can also use the command `hadoop fs` rather than `hdfs dfs` in the above
+> commands.  In the past, every single command in Hadoop started with hadoop which got burdensome as the number  > of commands grew.  For this reason, some newer versions of Hadoop have deprecated this usage.  Similar usage 
+> has changed with `mapred` and `mapreduce`.  Consequently, there are many tutorials and documentation that will > use the different versions.
 
 <a name="best-practices-with-hdfs"/>
 ## Best Practices with HDFS
