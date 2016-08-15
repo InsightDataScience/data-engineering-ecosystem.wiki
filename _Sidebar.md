@@ -4,4 +4,4 @@
 
 ##Databases
 
-* [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/Datases-Elasticsearch)
+* [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/elasticsearch)
