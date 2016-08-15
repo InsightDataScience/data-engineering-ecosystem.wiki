@@ -89,7 +89,7 @@ Make a new directory on the HDFS and copy the file to it with:
 
 You can view this by going to the WebUI at **namenode-public-dns**:50070 and using File Browser in the Utilities toolbar.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-blocks.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-monitoring.png)
 
 <pre>
 You can also view the contents from the terminal using:
@@ -109,7 +109,9 @@ The NameNode keeps file system images (`fsimages`) that track metadata like file
 
 
 ```
-Note: Hadoop 2.0 supports a “Highly Available” feature where a “Passive NameNode” can be on stand-by in case the “Active NameNode” becomes unavailable.  This should NOT be confused with the poorly-named secondary NameNode, which helps with updates rather than backing-up the NameNode.
+Note: Hadoop 2.0 supports a “Highly Available” feature where a “Passive NameNode” can be on stand-by in case
+the “Active NameNode” becomes unavailable.  This should NOT be confused with the poorly-named secondary 
+NameNode, which helps with updates rather than backing-up the NameNode.
 ```
 
 <pre>
@@ -138,6 +140,30 @@ The resulting output should be named part-m-00000 and  part-m-00001 - you can se
 
 namenode$ hdfs dfs -tail /examples/generated_data/part-m-00000
 </pre>
+If you return to the WebUI file browser and look in the `/examples/generated_data` directory, you can click on the various parts of the output and see the various blocks. Blocks 0-2 should have 134,217,728 bytes (i.e. 128*2^20 B or 128 MB) and Block 3 should have the remaining 97,346,816 bytes.
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-blocks.png)
+
+<pre>
+Now let’s free up the space on your system by removing this file and directory with:
+
+<b>namenode</b>$ hdfs dfs -rm /examples/generated_data/*
+<b>namenode</b>$ hdfs dfs -rmdir /examples/generated_data
+
+Note that you’ll need to remove the files in the directory before you remove the directory.  These are just a few examples of commands, but most of them are fairly intuitive and you can see the general usage by entering:
+
+<b>namenode</b>$ hdfs dfs
+</pre>
+
+There also many configuration values that can be tinkered with, the defaults are [here](https://www.google.com/url?q=https%3A%2F%2Fhadoop.apache.org%2Fdocs%2Fr2.6.0%2Fhadoop-project-dist%2Fhadoop-hdfs%2Fhdfs-default.xml&sa=D&sntz=1&usg=AFQjCNH6p1YFRjM5kXuoBc5_Gb50j1ieCA).
+
+```
+Note: You may have noticed that you can also use the command `hadoop fs` rather than `hdfs dfs` in the above
+commands.  In the past, every single command in Hadoop started with hadoop which got burdensome as the number of
+commands grew.  For this reason, some newer versions of Hadoop have deprecated this usage.  Similar usage has
+changed with `mapred` and `mapreduce`.  Consequently, there are many tutorials and documentation that will use the
+different versions.
+```
 
 <a name="best-practices-with-hdfs"/>
 ## Best Practices with HDFS
