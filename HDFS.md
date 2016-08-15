@@ -143,7 +143,7 @@ namenode$ hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-exampl
 The resulting output should be named part-m-00000 and  part-m-00001 - you can see a small sample of the output using the tail command
 
 <pre>
-namenode$ hdfs dfs -tail /examples/generated_data/part-m-00000
+<b>namenode</b>$ hdfs dfs -tail /examples/generated_data/part-m-00000
 </pre>
 If you return to the WebUI file browser and look in the `/examples/generated_data` directory, you can click on the various parts of the output and see the various blocks. Blocks 0-2 should have 134,217,728 bytes (i.e. 128*2^20 B or 128 MB) and Block 3 should have the remaining 97,346,816 bytes.
 
@@ -167,7 +167,7 @@ There also many configuration values that can be tinkered with, the defaults are
 
 > Note: You may have noticed that you can also use the command `hadoop fs` rather than `hdfs dfs` in the above
 > commands.  In the past, every single command in Hadoop started with hadoop which got burdensome as the number  > of commands grew.  For this reason, some newer versions of Hadoop have deprecated this usage.  Similar usage 
-> has changed with `mapred` and `mapreduce`.  Consequently, there are many tutorials and documentation that will > use the different versions.
+> has changed with `mapred` and `mapreduce`.  Consequently, there are many tutorials and documentation that will  use the different versions.
 
 <a name="best-practices-with-hdfs"/>
 ## Best Practices with HDFS
