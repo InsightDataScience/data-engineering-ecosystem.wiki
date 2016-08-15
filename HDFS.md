@@ -1,5 +1,13 @@
 # Here is the HDFS wiki page!
 
+<a name="requirements"/>
+## Requirements
+Hadoop Intro Dev with 1 NameNode and at least 3 DataNodes
+
+## Hadoop Distributed File System
+The Hadoop Distributed File System (HDFS) is a data store that can hold general purpose data.  In many ways, HDFS is similar to a Unix-based file system (e.g. Linux, MacOSX) which has commands like ls, mkdir, cd, rm, etc.  The key difference is that HDFS distributes data across multiple machines for several reasons:
+
+
 1. [Requirements](#requirements)
 
 2.  [Hadoop Distributed File System](HDFS#2-hdfs)
@@ -29,13 +37,6 @@
   5.4 Pail
 
   5.5 Apache Ignite
-
-<a name="requirements"/>
-## Requirements
-Hadoop Intro Dev with 1 NameNode and at least 3 DataNodes
-
-## Hadoop Distributed File System
-The Hadoop Distributed File System (HDFS) is a data store that can hold general purpose data.  In many ways, HDFS is similar to a Unix-based file system (e.g. Linux, MacOSX) which has commands like ls, mkdir, cd, rm, etc.  The key difference is that HDFS distributes data across multiple machines for several reasons:
 
 
 * **Horizontal scaling**: As the data scales larger, more and more machines are required to hold it.  HDFS is specifically designed to handle adding machines to the cluster, and it scales linearly - if you double the number of DataNodes in the cluster, you can roughly double the storage capacity.  
