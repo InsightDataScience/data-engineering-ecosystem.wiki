@@ -1,4 +1,4 @@
-# Here is the HDFS wiki page!
+# Getting started with HDFS
 
 <a name="requirements"/>
 ## Requirements
@@ -6,7 +6,7 @@ Hadoop Intro Dev with 1 NameNode and at least 3 DataNodes
 
 <a name="hdfs"/>
 ## Hadoop Distributed File System
-The Hadoop Distributed File System (HDFS) is a data store that can hold general purpose data.  In many ways, HDFS is similar to a Unix-based file system (e.g. Linux, MacOSX) which has commands like ls, mkdir, cd, rm, etc.  The key difference is that HDFS distributes data across multiple machines for several reasons:
+The Hadoop Distributed File System (HDFS) is a data store that can hold general purpose data.  In many ways, HDFS is similar to a Unix-based file system (e.g. Linux, MacOSX) which has commands like `ls`, `mkdir`, `cd`, `rm`, etc.  The key difference is that HDFS distributes data across multiple machines for several reasons:
 
 * **Horizontal scaling**: As the data scales larger, more and more machines are required to hold it.  HDFS is specifically designed to handle adding machines to the cluster, and it scales linearly - if you double the number of DataNodes in the cluster, you can roughly double the storage capacity.  
 
@@ -24,7 +24,7 @@ HDFS is a higher-level abstraction that allows us to ignore the underlying detai
 
 3.  [HDFS Architecture](#architecture)
 
-  3.1. [Getting Started with a small file](#getting-started-small-file)
+  3.1. [Getting Started with a small file](#getting-started-with-a-small-file)
 
   3.2  [Generate and examine large files]()
 
@@ -53,12 +53,33 @@ HDFS is a higher-level abstraction that allows us to ignore the underlying detai
 
 HDFS uses a centralized setup with several “worker” nodes that store all the data, and one “master” NameNode that stores the metadata about which DataNodes have what data.  Each file of data is split into blocks (128MB chunks by default) and stores a copy of each block on multiple machines (3 by default).  The NameNode also ensures that the DataNodes are healthy by waiting for them to check-in with a “heartbeat” occasionally (every 3 seconds by default).  If one of the DataNodes is down for too long, one of the other copies is replicated and moved to a new DataNode.
 
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/HDFS-arch.png)
 
+For example, a 200MB file would be split into two blocks (let’s call them A and B) and then copied onto 3 different DataNodes.  HDFS is relatively smart about how it distributes the blocks, but the details aren’t important at this level.  
 
+When a user first wants to access a block of data, the NameNode “introduces” them to the relevant DataNode by providing the metadata.  Afterwards, the user communicates directly with the DataNode until the block is retrieved or the DataNode becomes unavailable.  With three copies, the chance that all three blocks of a given piece of data are lost is incredibly small.  However, the NameNode is still a single point of failure and, in production, would need to be a higher-quality machine with very frequent back-ups of the metadata.
 
+To get started, ssh into the NameNode and start up HDFS, YARN, and the MapReduce JobHistory server (which was shown in the Hadoop Intro Dev).  
 
+<a name="getting-started-with-a-small-file"/>
+## Getting Started with a small file
 
+<pre>
+Next, create an example directory and a file named Who.txt using an editor
 
+<b>namenode</b>$ mkdir ~/hadoop-examples
+<b>namenode</b>$ nano ~/hadoop-examples/Who.txt
+
+and copy the following text into it
+
+So call a big meeting
+Get everyone out out
+Make every Who holler
+Make every Who shout shout
+</pre>
+
+<a name="generate-and-examine-large-files"/>
+## Generate and examine large files
 
 
 <a name="best-practices-with-hdfs"/>
