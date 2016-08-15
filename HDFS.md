@@ -1,6 +1,6 @@
 # Here is the HDFS wiki page!
 
-1. [Requirements](#Requirements)
+1. [Requirements](#requirements)
 
 2.  [Hadoop Distributed File System](HDFS#2-hdfs)
 
@@ -30,6 +30,7 @@
 
   5.5 Apache Ignite
 
+<a name="requirements"/>
 ## Requirements
 Hadoop Intro Dev with 1 NameNode and at least 3 DataNodes
 
