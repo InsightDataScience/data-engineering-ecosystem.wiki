@@ -78,9 +78,66 @@ Make every Who holler
 Make every Who shout shout
 </pre>
 
+At this point, the file is only on the local Linux File System (LFS).  
+
+<pre>
+Make a new directory on the HDFS and copy the file to it with:
+
+<b>namenode</b>$ hdfs dfs -mkdir /examples
+<b>namenode</b>$ hdfs dfs -copyFromLocal ~/hadoop-examples/Who.txt /examples/Who.txt
+</pre>
+
+You can view this by going to the WebUI at **namenode-public-dns**:50070 and using File Browser in the Utilities toolbar.
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-blocks.png)
+
+<pre>
+You can also view the contents from the terminal using:
+
+<b>namenode</b>$ hdfs dfs -cat /examples/Who.txt
+
+Alternatively, you could use -tail instead of -cat if the file was large.  You can see the metadata for the current state of the file system exploring the directory specified in hdfs-site.xml
+
+<b>namenode</b>$ ls $HADOOP_HOME/hadoop_data/hdfs/namenode/current
+
+and you can view statistics on the file using
+
+<b>namenode</b>$ hdfs fsck /examples/Who.txt  -files -blocks -locations
+</pre>
+
+The NameNode keeps file system images (`fsimages`) that track metadata like file permissions and data block locations.  These images are stored in a mostly binary format that is fast for the NameNode to process in the event that it needs to be restored quickly.  When changes are made they are stored in edit logs and occasionally combined with the original fsimage file to create a new one in a process known as [checkpointing](http://www.google.com/url?q=http%3A%2F%2Fblog.cloudera.com%2Fblog%2F2014%2F03%2Fa-guide-to-checkpointing-in-hadoop%2F&sa=D&sntz=1&usg=AFQjCNHPHyJHIKc4v4ISpNpU1xYKbpPIkg). Normally, the main purpose of the secondary NameNode is to help with this checkpointing process to speed up recovery if the NameNode fails, but for our purposes the secondary and primary NameNode is on the same physical machine.
+
+
+```
+Note: Hadoop 2.0 supports a “Highly Available” feature where a “Passive NameNode” can be on stand-by in case the “Active NameNode” becomes unavailable.  This should NOT be confused with the poorly-named secondary NameNode, which helps with updates rather than backing-up the NameNode.
+```
+
+<pre>
+You can also view the actual blocks of data on the underlying LFS by ssh’ing into one of the DataNodes and looking in the
+
+$HADOOP_HOME/hadoop_data/hdfs/datanode/current
+
+directory.  The block names will be different on your system, but an example command to view the data would be 
+
+<b>datanode</b>$ less /usr/local/hadoop/hadoop_data/hdfs/datanode/current/BP-565032067-172.31.26.77-1432623593311/current/finalized/subdir0/subdir0/blk_1073741825
+
+Use TAB to auto-complete the file until you find it.
+</pre>
+
+When it comes to large files, HDFS automatically splits them into the default block size - we’ll see this with a quick example.  Rather than downloading big files, we can use a built-in random data generator known as TeraGen.  This is included in the example MapReduce jar, along with TeraSort and TeraValidate, as a common benchmarking tool.  
+
 <a name="generate-and-examine-large-files"/>
 ## Generate and examine large files
 
+<pre>
+Generate 10,000,000 lines of 100 random bytes (~1GB) in a new sub-directory of /examples/ called generated_data with the following command:
+
+namenode$ hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar teragen 10000000 /examples/generated_data
+
+The resulting output should be named part-m-00000 and  part-m-00001 - you can see a small sample of the output using the tail command
+
+namenode$ hdfs dfs -tail /examples/generated_data/part-m-00000
+</pre>
 
 <a name="best-practices-with-hdfs"/>
 ## Best Practices with HDFS
