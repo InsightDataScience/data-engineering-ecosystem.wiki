@@ -1,6 +1,6 @@
 # Here is the HDFS wiki page!
 
-1. [Requirements](HDFS#1-Requirements)
+1. [Requirements](#Requirements)
 
 2.  [Hadoop Distributed File System](HDFS#2-hdfs)
 
