@@ -49,7 +49,7 @@ You can spin up one of the following instance types:
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS4.png)
 
-5. We can then specify the number of instances to spin up, the VPC to be used and the subnet to be used in that VPC. Choose the VPC that corresponds to your name.
+5. We can then specify the number of instances to spin up, the VPC to be used and the subnet to be used in that VPC. <b>Choose the VPC that corresponds to your name.</b>
 
 <a name="configuring"/>
 ## Configuring Instance details
@@ -107,7 +107,7 @@ Until you disassociate these Elastic IPs, they will be the new Public IP of the 
 
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log2.png)
 
-13. First: <b>You need to change the permissions of the private key</b> that we emailed you earlier.  Do this with the command <b>sudo chmod 600 <path to your key></b>. Now ssh into the machine. Use the command <b>ssh -i <path to your key> ubuntu@<your VM’s public IP address></b>. If prompted “Are you sure that you want to continue?”, enter “yes”.
+13. First: <b>You need to change the permissions of the private key</b> that we emailed you earlier.  Do this with the command <b>sudo chmod 600 \<path to your key\></b>. Now ssh into the machine. Use the command <b>ssh -i \<path to your key\> ubuntu@\<your VM’s public IP address\></b>. If prompted “Are you sure that you want to continue?”, enter “yes”.
 
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log3.png)
 
@@ -115,7 +115,7 @@ Until you disassociate these Elastic IPs, they will be the new Public IP of the 
 
 
 Additional Tips:
-* To exit an SSH session you can either press Ctrl-D in the terminal or type exit
+* To exit an SSH session you can either press <b>Ctrl-D</b> in the terminal or type <b>exit</b>
 * To terminate instances when you are finished with them, you can go to AWS and find the Instances tab along the left panel. Next highlight the instances you wish to terminate and the click on Actions -> Instance State -> Terminate
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log4.png)
@@ -124,20 +124,20 @@ Additional Tips:
 
 ~/.ssh/config
 <pre>
-Host <b><hostname1></b>
-        HostName <b><your master’s public dns></b>
+Host <b>\<hostname1\></b>
+        HostName <b>\<your master’s public dns\></b>
         User ubuntu
         Port 22
-        IdentityFile <b><path to you pem key></b>
+        IdentityFile <b>\<path to you pem key\></b>
 
-Host <b><hostname2></b>
-        HostName <b><your worker’s public dns></b>
+Host <b>\<hostname2\></b>
+        HostName <b>\<your worker’s public dns\></b>
         User ubuntu
         Port 22
-        IdentityFile <b><path to you pem key></b>
+        IdentityFile <b>\<path to you pem key\></b>
 </pre>
 
-Now you can ssh into these two hosts using ssh <hostname1> and ssh <hostname2>, respectively, rather than the longer ssh command from above.
+Now you can ssh into these two hosts using ssh \<hostname1\> and ssh \<hostname2\>, respectively, rather than the longer ssh command from above.
 
 
 <a name="exportkeys"/>
