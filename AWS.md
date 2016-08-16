@@ -54,30 +54,30 @@ You can spin up one of the following instance types:
 <a name="configuring"/>
 ## Configuring Instance details]
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS5.png)
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS6.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS5.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS6.png)
 
 6. We will use magnetic volume type for storage
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS7.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS7.png)
 
 7. Next we can give these instances a name so they are easily recognizable among other instances in your account. Here we gave all the instances the name ‘master’, but <b>you need to use a uniquely identifiable tag like your name (e.g. david-d)</b>.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS8.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS8.png)
 
 8. The next step will be to configure the security groups setting for these instances. For this exercise, we will have SSH and all the ports open for ease of access. It should be noted that these settings should be much more strict if put in production. If a security group does not exist with the following configuration, you can create a new security group.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS9.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS9.png)
 
 9. We will then review our instances and then launch. You will then be asked to choose a pem-key which will be used to login to these instances.  <b>Use the pem key we sent you in the email - it is named as <first name>-<last name>.</b> WARNING: If you lose your pem-key there is no way to recover it and thus lose access to any instances that are associated with this pem-key
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS10.png)
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS11.png)
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS12.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS10.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS11.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS12.png)
 
 10. Congratulations! Your AWS instance is now spinning up! Let’s log into it.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS13.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS13.png)
 
 
 <a name="associating"/>
@@ -101,17 +101,17 @@ Until you disassociate these Elastic IPs, they will be the new Public IP of the 
 ## Logging into an EC2 Instance
 11. Return to the AWS console. You should now see “4 Running Instances” if you chose 4 instances in the beginning. Click on it.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log1.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log1.png)
 
 12. You can then choose one of these instances. You can rename the instances by clicking the pencil to the right of the instance name, which will be helpful for technologies that use a single “master” that needs to be distinguished from than the rest.  You should now be able to see the public IP address of your Virtual Machine (VM). This is the endpoint we’re going to use to ssh into the machine.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log2.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log2.png)
 
 13. First: <b>You need to change the permissions of the private key</b> that we emailed you earlier.  Do this with the command <b>sudo chmod 600 <path to your key></b>. Now ssh into the machine. Use the command <b>ssh -i <path to your key> ubuntu@<your VM’s public IP address></b>. If prompted “Are you sure that you want to continue?”, enter “yes”.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log3.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/log3.png)
 
-This will be the foundation for spinning up your clusters for various technologies such as Hadoop, Spark, Kafka, Cassandra, Elasticsearch and many others.
+  This will be the foundation for spinning up your clusters for various technologies such as Hadoop, Spark, Kafka, Cassandra, Elasticsearch and many others.
 
 
 Additional Tips:
