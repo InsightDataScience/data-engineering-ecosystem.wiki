@@ -11,12 +11,12 @@ Adding Volume to AWS EC2 Instances
 
 **Ingestion**
 
-Kafka
-Kafka - Advanced
-Camus
-Secor
+* Kafka
+* Kafka - Advanced
+* Camus
+* Secor
 
-** File Systems **
+**File Systems**
 
 * [HDFS](HDFS)
 * AWS S3
@@ -24,33 +24,33 @@ Secor
 
 **Batch Processing**
 
-Hadoop Intro
-Hadoop MapReduce
-Hive
-Pig
-Spark Intro
-Presto
+* Hadoop Intro
+* Hadoop MapReduce
+* Hive
+* Pig
+* Spark Intro
+* Presto
 
 **Stream Processing**
 
-Spark Streaming Dev
-Storm Dev 
+* Spark Streaming Dev
+* Storm Dev 
 
 **Databases**
 
-Cassandra Dev
-HBase Dev 
-Elasticsearch Dev
-Redis Dev
+* Cassandra Dev
+* HBase Dev 
+* [Elasticsearch Dev](elasticsearch)
+* Redis Dev
 
 **Web Framework**
 
-Flask 
+* Flask 
 
 **Others**
 
-Zookeeper
-Supervisor 
-Github Intro
-CDH5
+* Zookeeper
+* Supervisor 
+* Github Intro
+* CDH5
 
