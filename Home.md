@@ -24,7 +24,7 @@ This contains documentation for different technologies - these documents will be
 
 **Batch Processing**
 
-* Hadoop Intro
+* [Hadoop Intro](hadoop-intro)
 * Hadoop MapReduce
 * Hive
 * Pig
