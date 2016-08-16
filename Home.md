@@ -1,3 +1,56 @@
 Welcome to the data-engineering-devs wiki!
 
-[Here](HDFS) is a link to the HDFS page!
+This contains documentation for different technologies - these documents will be updated regularly, with new versions announced on the Slack 'de_issues' channel.
+
+[Data Engineering Ecosystem](de-ecosystem)
+
+**AWS**
+
+AWS @ Insight
+Adding Volume to AWS EC2 Instances
+
+**Ingestion**
+
+Kafka
+Kafka - Advanced
+Camus
+Secor
+
+** File Systems **
+
+* [HDFS](HDFS)
+* AWS S3
+* Tachyon
+
+**Batch Processing**
+
+Hadoop Intro
+Hadoop MapReduce
+Hive
+Pig
+Spark Intro
+Presto
+
+**Stream Processing**
+
+Spark Streaming Dev
+Storm Dev 
+
+**Databases**
+
+Cassandra Dev
+HBase Dev 
+Elasticsearch Dev
+Redis Dev
+
+**Web Framework**
+
+Flask 
+
+**Others**
+
+Zookeeper
+Supervisor 
+Github Intro
+CDH5
+
