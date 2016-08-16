@@ -5,38 +5,45 @@
 
 1. You can do a lot of different things with AWS. For now, let’s just start a virtual machine. Click on EC2 (“Elastic Cloud Compute”).
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS1.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS1.png)
 
 2. Click on “Launch Instance”. It’s worth noting that AWS has different regions, and that you can launch an instance in any of them. (So if you’ve always wanted a server in Brazil or Japan, this is your chance!) Your choice will affect both latency and price - <b>if you are a Fellow in Silicon Valley, choose Oregon. If you are a Fellow in New York, choose Virginia</b>.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS2.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS2.png)
 
 3. Now it’s time to select the image for your VM. For this tutorial, we’ll use Ubuntu Server 14.04 LTS (HVM). Be sure to select the 64-bit.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS3.png)
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS3.png)
 
 4. Now choose your instance size. 
 
 ##### Table of Contents
-0. [DEV for AWS @ Insight](#awsdev)
-1. [Choosing Instances](#choosinginstances)
-2. [Configuring Instance details](#configuring)
-3. [Associating Elastic IDs](#associating)
-4. [Logging into an EC2 Instance](#loggingin)
-5. [Export access keys as environment variables](#exportkeys)
-  5.1. [If you are using Mac:](#mac)
-  5.2. [If you are using Linux:](#linux)
+1. [DEV for AWS @ Insight](#awsdev)
+
+2. [Choosing Instances](#choosinginstances)
+
+3. [Configuring Instance details](#configuring)
+
+4. [Associating Elastic IDs](#associating)
+
+5. [Logging into an EC2 Instance](#loggingin)
+
+6. [Export access keys as environment variables](#exportkeys)
+
+  6.1. [If you are using Mac:](#mac)
+
+  6.2. [If you are using Linux:](#linux)
 
 <a name="choosinginstances"/>
 ## Choosing Instances
 
 You can spin up one of the following instance types: 
-* **"t2.*"**
-* **"m4.large"**
-* **"m4.xlarge"**
-* **"c4.large"**
-* **"c4.xlarge"**
-* **"r3.large"**
+* "t2.*"
+* "m4.large"
+* "m4.xlarge"
+* "c4.large"
+* "c4.xlarge"
+* "r3.large"
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS4.png)
 
