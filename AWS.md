@@ -52,10 +52,10 @@ You can spin up one of the following instance types:
 5. We can then specify the number of instances to spin up, the VPC to be used and the subnet to be used in that VPC. Choose the VPC that corresponds to your name.
 
 <a name="configuring"/>
-## Configuring Instance details]
+## Configuring Instance details
 
-  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS5.png)
-  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS6.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS5.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS6.png)
 
 6. We will use magnetic volume type for storage
 
