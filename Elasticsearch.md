@@ -127,13 +127,17 @@ We will be using practice problems and datasets from exploringelasticsearch.com.
 
 <a name="install-git/>
 ### Install git and clone the repository
+<pre>
 <b>node</b>$ sudo apt-get install git
 <b>node</b>$ git clone https://github.com/andrewvc/ee-datasets
+</pre>
 
 <a name="movie-db"/>
 ### Put the movie_db data onto the Elasticsearch cluster
+<pre>
 <b>node</b>$ cd ee-datasets
 <b>node</b>$ java -jar elastic-loader.jar http://localhost:9200 datasets/movie_db.eloader
+</pre>
 
 <a name="simple-search"/>
 ### Perform a simple search in python
