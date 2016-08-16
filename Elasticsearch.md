@@ -103,27 +103,100 @@ Output should look like the following with a 3 node cluster
 .
 .
 
-
+You can also list the nodes from your cluster with the following
+<pre>
+<b>node</b>$ curl 'localhost:9200/_cat/nodes?v'
+</pre>
+Output should look similar to the following
+.
+.
+.
+.
+.
 
 <a name="example-search"/>
 ## Example Search with Python Elasticsearch Client
+We will be using practice problems and datasets from exploringelasticsearch.com. The tutorial currently is using the popular JSON HTTP API, but we will be going through the exercise using the [python elasticsearch client](https://www.google.com/url?q=https%3A%2F%2Felasticsearch-py.readthedocs.org%2Fen%2Fmaster%2F&sa=D&sntz=1&usg=AFQjCNFPa1A-94IPTczjq_LyeWSvvCO93Q). The following can be executed on any node in the Elasticsearch cluster. 
 
 <a name="install-python"/>
 ### Install Python Elasticsearch Client
+<pre>
+<b>node</b>$ sudo apt-get install python-pip
+<b>node</b>$ sudo pip install elasticsearch
+</pre>
 
 <a name="install-git/>
 ### Install git and clone the repository
-node$ sudo apt-get install git
-node$ git clone https://github.com/andrewvc/ee-datasets
+<pre>
+<b>node</b>$ sudo apt-get install git
+<b>node</b>$ git clone https://github.com/andrewvc/ee-datasets
+</pre>
 
 <a name="movie-db"/>
 ### Put the movie_db data onto the Elasticsearch cluster
-node$ cd ee-datasets
-node$ java -jar elastic-loader.jar http://localhost:9200 datasets/movie_db.eloader
+<pre>
+<b>node</b>$ cd ee-datasets
+<b>node</b>$ java -jar elastic-loader.jar http://localhost:9200 datasets/movie_db.eloader
+</pre>
 
 <a name="simple-search"/>
 ### Perform a simple search in python
 Here we will simply look for a movie that contains the word CIA in its description field. In the previous step when we loaded the movie_db data, we actually created an index called movie_db in Elasticsearch. 
 
+<pre>
+<b>node</b>$ python
+>>> from elasticsearch import Elasticsearch
+>>> import json
+>>> es = Elasticsearch()
+>>> result = es.search(index="movie_db", body={'query': {'match': {'description': 'CIA'}}})
+>>> print json.dumps(result, indent=2)
+
+{
+  "hits": {
+    "hits": [
+      {
+        "_score": 0.067124054,
+        "_type": "movie",
+        "_id": "3",
+        "_source": {
+          "description": "A cast of characters challenge society's commonly held view that computer experts are not the beautiful people. Somehow, the CIA is hacked in under 5 minutes.",
+          "title": "Swordfish",
+          "actors": [
+            "John Travolta",
+            "Hugh Jackman",
+            "Halle Berry"
+          ],
+          "genre": [
+            "Action",
+            "Crime"
+          ],
+          "_id": 3,
+          "release_year": 2001
+        },
+        "_index": "movie_db"
+      }
+    ],
+    "total": 1,
+    "max_score": 0.067124054
+  },
+  "_shards": {
+    "successful": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "took": 25,
+  "timed_out": false
+}
+</pre>
+
 <a name="additional-notes"/>
 ### Additional notes
+If you are planning to shut down the Elasticsearch nodes you can try the following:
+
+```
+# Shutdown local node
+$ curl -XPOST 'http://localhost:9200/_cluster/nodes/_local/_shutdown'
+
+# Shutdown all nodes in the cluster
+$ curl -XPOST 'http://localhost:9200/_shutdown'
+```
