@@ -124,17 +124,17 @@ Additional Tips:
 
 ~/.ssh/config
 <pre>
-Host <b>\<hostname1\></b>
-        HostName <b>\<your master’s public dns\></b>
+Host <b>&lt;hostname1&gt;</b>
+        HostName <b>&lt;your master’s public dns&gt;</b>
         User ubuntu
         Port 22
-        IdentityFile <b>\<path to you pem key\></b>
+        IdentityFile <b>&lt;path to you pem key&gt;</b>
 
-Host <b>\<hostname2\></b>
-        HostName <b>\<your worker’s public dns\></b>
+Host <b>&lt;hostname2&gt;</b>
+        HostName <b>&lt;your worker’s public dns&gt;</b>
         User ubuntu
         Port 22
-        IdentityFile <b>\<path to you pem key\></b>
+        IdentityFile <b>&lt;path to you pem key&gt;</b>
 </pre>
 
 Now you can ssh into these two hosts using ssh \<hostname1\> and ssh \<hostname2\>, respectively, rather than the longer ssh command from above.
