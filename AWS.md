@@ -1,5 +1,23 @@
 # AWS @ Insight
 
+### Table of Contents
+1. [DEV for AWS @ Insight](#awsdev)
+
+2. [Choosing Instances](#choosinginstances)
+
+3. [Configuring Instance details](#configuring)
+
+4. [Associating Elastic IDs](#associating)
+
+5. [Logging into an EC2 Instance](#loggingin)
+
+6. [Export access keys as environment variables](#exportkeys)
+
+  6.1. [If you are using Mac:](#mac)
+
+  6.2. [If you are using Linux:](#linux)
+
+
 <a name="awsdev"/>
 ## DEV for AWS @ Insight
 
@@ -17,22 +35,6 @@
 
 4. Now choose your instance size. 
 
-##### Table of Contents
-1. [DEV for AWS @ Insight](#awsdev)
-
-2. [Choosing Instances](#choosinginstances)
-
-3. [Configuring Instance details](#configuring)
-
-4. [Associating Elastic IDs](#associating)
-
-5. [Logging into an EC2 Instance](#loggingin)
-
-6. [Export access keys as environment variables](#exportkeys)
-
-  6.1. [If you are using Mac:](#mac)
-
-  6.2. [If you are using Linux:](#linux)
 
 <a name="choosinginstances"/>
 ## Choosing Instances
