@@ -6,8 +6,8 @@ This contains documentation for different technologies - these documents will be
 
 **AWS**
 
-AWS @ Insight
-Adding Volume to AWS EC2 Instances
+* AWS @ Insight
+* Adding Volume to AWS EC2 Instances
 
 **Ingestion**
 
