@@ -25,7 +25,7 @@ If you need additional storage for your data, a simple solution is to add Amazon
 
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/Adding_volume_images/av3.png)
 
-4. Now, click Volumes in the navigation pane. It is <b>important</b> to have the EBS volume in the <b>same region</b> as your instance.
+4. Now, click <b>Volumes</b> in the navigation pane. It is <b>important</b> to have the EBS volume in the <b>same region</b> as your instance.
 
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/Adding_volume_images/av4.png)
 
@@ -42,7 +42,7 @@ If you need additional storage for your data, a simple solution is to add Amazon
 
 8. Right-click the newly created volume and select <b>Attach Volume</b>.
 
-9. In the Attach Volume dialog box, configure the following, and then click <b>Attach</b>:
+9. In the <b>Attach Volume</b> dialog box, configure the following, and then click <b>Attach</b>:
 Start typing in the name or ID of your instance, then select it from the list of suggested options.
 Specify an unused device name for that instance. We'll use /dev/sdf in this tutorial. If you select a different device name, be sure to note it as you'll need this information in the next procedure.
 
@@ -78,7 +78,7 @@ In the above example, <b>lsblk</b> reports that there are two block devices atta
   <b>node:</b>~$ sudo mount /dev/xvdf /mnt/my-data
   </pre>
 
-4. e sure to specify the device name you identified in Step 1; otherwise, you might receive the following error when you run this mount command: "mount: you must specify the filesystem type". If you see this error, repeat Step 1 and use the correct device path (remember to add the /dev/ to the device name you get from the <b>lsblk</b> command).
+4. Be sure to specify the device name you identified in Step 1; otherwise, you might receive the following error when you run this mount command: "mount: you must specify the filesystem type". If you see this error, repeat Step 1 and use the correct device path (remember to add the /dev/ to the device name you get from the <b>lsblk</b> command).
 
 5. Now when you run the <b>df -h</b> command, you'll see output like the following.
 
