@@ -1,8 +1,7 @@
 # Spark Streaming Dev
 
-
-## DEV for Spark-Streaming
 Table of Contents
+
 1. [Introduction](#introduction)
 
 2. [Requirements](#requirements)
@@ -11,9 +10,9 @@ Table of Contents
 
 4. [Setting up Spark Streaming](#setupspark)
 
-4.1. [Setup your spark streaming directory](#setupdir)
+  4.1. [Setup your spark streaming directory](#setupdir)
 
-4.2. [Compile and submit job to Spark](#sparkjob)
+  4.2. [Compile and submit job to Spark](#sparkjob)
 
 
 <a name="introduction"/>
@@ -71,7 +70,7 @@ mergeStrategy in assembly := {
 </pre>
 
 
-Since we will be using Kafka as our data stream, we must bring this in as a dependency using sbt assembly. Place the following into the project/plugins.sbt file
+Since we will be using Kafka as our data stream, we must bring this in as a dependency using sbt assembly. Place the following into the <b>project/plugins.sbt</b> file
 <pre>
 addSbtPlugin("com.eed3si9n" % "sbt-assembly" % "0.12.0")
 </pre>
