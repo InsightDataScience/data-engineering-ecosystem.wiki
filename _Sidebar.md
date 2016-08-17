@@ -21,4 +21,4 @@
 
 ##Other
 
-* [GitHub Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/github)
+* [GitHub Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/GitHub-Intro)
