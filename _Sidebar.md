@@ -15,6 +15,10 @@
 
 * [Hadoop Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/hadoop-intro)
 
+##Stream Processing
+
+* [Spark Streaming](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-streaming)
+
 ##Databases
 
 * [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/elasticsearch)

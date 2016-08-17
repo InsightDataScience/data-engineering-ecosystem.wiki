@@ -33,7 +33,7 @@ This contains documentation for different technologies - these documents will be
 
 **Stream Processing**
 
-* Spark Streaming Dev
+* [Spark Streaming Dev](spark-streaming)
 * Storm Dev 
 
 **Databases**
