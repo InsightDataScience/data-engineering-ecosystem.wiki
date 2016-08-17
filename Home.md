@@ -51,6 +51,6 @@ This contains documentation for different technologies - these documents will be
 
 * Zookeeper
 * Supervisor 
-* Github Intro
+* [Github Intro](GitHub-Intro)
 * CDH5
 
