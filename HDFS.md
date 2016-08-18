@@ -53,7 +53,7 @@ HDFS is a higher-level abstraction that allows us to ignore the underlying detai
 
 HDFS uses a centralized setup with several “worker” nodes that store all the data, and one “master” NameNode that stores the metadata about which DataNodes have what data.  Each file of data is split into blocks (128MB chunks by default) and stores a copy of each block on multiple machines (3 by default).  The NameNode also ensures that the DataNodes are healthy by waiting for them to check-in with a “heartbeat” occasionally (every 3 seconds by default).  If one of the DataNodes is down for too long, one of the other copies is replicated and moved to a new DataNode.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/HDFS-arch.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs/HDFS-arch.png)
 
 For example, a 200MB file would be split into two blocks (let’s call them A and B) and then copied onto 3 different DataNodes.  HDFS is relatively smart about how it distributes the blocks, but the details aren’t important at this level.  
 
@@ -89,7 +89,7 @@ Make a new directory on the HDFS and copy the file to it with:
 
 You can view this by going to the WebUI at **namenode-public-dns**:50070 and using File Browser in the Utilities toolbar.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-monitoring.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs/hdfs-monitoring.png)
 
 You can also view the contents from the terminal using:
 <pre>
@@ -147,7 +147,7 @@ The resulting output should be named part-m-00000 and  part-m-00001 - you can se
 </pre>
 If you return to the WebUI file browser and look in the `/examples/generated_data` directory, you can click on the various parts of the output and see the various blocks. Blocks 0-2 should have 134,217,728 bytes (i.e. 128*2^20 B or 128 MB) and Block 3 should have the remaining 97,346,816 bytes.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs-blocks.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs/hdfs-blocks.png)
 
 Now let’s free up the space on your system by removing this file and directory with:
 
