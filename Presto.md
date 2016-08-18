@@ -85,7 +85,7 @@ Create an etc directory inside the installation directory. This will hold the fo
 * Node Properties: environmental configuration specific to each node
 * JVM Config: command line options for the Java Virtual Machine
 * Config Properties: configuration for the Presto server
-* Catalog Properties: configuration for Connectors (data sources)
+* Catalog Properties: configuration for [Connectors](https://prestodb.io/docs/current/connector.html) (data sources)
 
 #### Node Properties
 
@@ -145,7 +145,7 @@ discovery-server.enabled=true
 discovery.uri=http://example.net:8080
 </pre>
 
-For all other worker nodes, configure all of them as follows-
+For all other worker nodes, configure all of them as follows
 
 <pre>
 <b>worker-node</b>:~$ nano $PRESTO_HOME/etc/config.properties
