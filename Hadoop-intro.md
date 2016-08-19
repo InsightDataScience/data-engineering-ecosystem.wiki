@@ -158,8 +158,24 @@ Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS pub
 ## Configure Namenode
 
 ### SSH into the namenode
+```
+<b>localhost<b>$ ssh -i ~/.ssh/<b>personal-aws.pem</b> ubuntu@<b>namenode-public-dns</b>
+```
 
 ### Add to hosts
+```
+<b>namenode</b>$ sudo nano /etc/hosts
+```
+The namenode and datanodes will be added to this list in the format of the public-dns followed by the node name. If you have 4 nodes in your Hadoop cluster, then 4 extra lines will be added to the file. Refer to the example:
+
+> e.g. If I have a node with
+> public-dns: ec2-52-35-169-183.us-west-2.compute.amazonaws.com
+> private-dns: ip-172-31-41-149.us-west-2.compute.internal
+> 
+> the following is what should be added to the /etc/hosts file on the namenode:
+> 
+> ec2-52-35-169-183.us-west-2.compute.amazonaws.com           ip-172-31-41-149
+
 
 ### Configure hdfs-site.xml
 
