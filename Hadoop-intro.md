@@ -64,16 +64,16 @@ Run the following on the **namenode** and all **datanodes** by SSH-ing into each
 
 <pre>
 Install java-development-kit
-name-or-data-node$ sudo apt-get update
-name-or-data-node$ sudo apt-get install openjdk-7-jdk
+<b>name-or-data-node</b>$ sudo apt-get update
+<b>name-or-data-node</b>$ sudo apt-get install openjdk-7-jdk
 
 Install Hadoop
-name-or-data-node$ wget http://mirror.symnds.com/software/Apache/hadoop/common/hadoop-2.7.1/hadoop-2.7.1.tar.gz -P ~/Downloads
-name-or-data-node$ sudo tar zxvf ~/Downloads/hadoop-*.tar.gz -C /usr/local
-name-or-data-node$ sudo mv /usr/local/hadoop-* /usr/local/hadoop
+<b>name-or-data-node</b>$ wget http://mirror.symnds.com/software/Apache/hadoop/common/hadoop-2.7.1/hadoop-2.7.1.tar.gz -P ~/Downloads
+<b>name-or-data-node</b>$ sudo tar zxvf ~/Downloads/hadoop-*.tar.gz -C /usr/local
+<b>name-or-data-node</b>$ sudo mv /usr/local/hadoop-* /usr/local/hadoop
 
 Set the JAVA_HOME and HADOOP_HOME environment variables and add to PATH in .profile
-name-or-data-node$ nano ~/.profile
+<b>name-or-data-node</b>$ nano ~/.profile
 Add the following to the end of the file
 
 export JAVA_HOME=/usr
@@ -82,10 +82,10 @@ export PATH=$PATH:$JAVA_HOME/bin
 export HADOOP_HOME=/usr/local/hadoop
 export PATH=$PATH:$HADOOP_HOME/bin
 
-name-or-data-node$ . ~/.profile
+<b>name-or-data-node</b>$ . ~/.profile
 
 Set the Java path for hadoop-env.sh
-name-or-data-node$ sudo nano $HADOOP_HOME/etc/hadoop/hadoop-env.sh
+<b>name-or-data-node</b>$ sudo nano $HADOOP_HOME/etc/hadoop/hadoop-env.sh
 
 Find the line with export JAVA_HOME=${JAVA_HOME} and replace the ${JAVA_HOME} with /usr
 
@@ -93,48 +93,48 @@ e.g.
 export JAVA_HOME=/usr
 
 Configure core-site.xml
-name-or-data-node$ sudo nano $HADOOP_HOME/etc/hadoop/core-site.xml
+<b>name-or-data-node</b>$ sudo nano $HADOOP_HOME/etc/hadoop/core-site.xml
 
 Scroll down to the <configuration> tag and add the following between the <configuration> tags
 
-<property>
-   <name>fs.defaultFS</name>
-   <value>hdfs://namenode-public-dns:9000</value>
-</property>
+&lt;property&gt; 
+   &lt;name>fs.defaultFS&lt;/name&gt;
+   &lt;value>hdfs://<b>namenode-public-dns</b>:9000&lt;/value&gt;
+&lt;property&gt; 
 
-Be sure to also change the namenode-public-dns to your namenode's AWS public DNS
+Be sure to also change the n<b>namenode-public-dns</b> to your namenode's AWS public DNS
 
 Configure yarn-site.xml
-name-or-data-node$ sudo nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
+<b>name-or-data-node</b>$ sudo nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
 
-Scroll down to the <configuration> tag and add the following between the <configuration> tags
+Scroll down to the <configuration&gt; tag and add the following between the <configuration> tags
 
-<property>
-   <name>yarn.nodemanager.aux-services</name>
-   <value>mapreduce_shuffle</value>
-</property>
+&lt;property&gt;
+   &lt;name&gt;yarn.nodemanager.aux-services&lt;/name&gt;
+   &lt;value&gt;mapreduce_shuffle&lt;/value&gt;
+&lt;/property&gt;
    
-<property>
-   <name>yarn.nodemanager.aux-services.mapreduce.shuffle.class</name>
-   <value>org.apache.hadoop.mapred.ShuffleHandler</value>
-</property>
+&lt;property&gt;
+   &lt;name&gt;yarn.nodemanager.aux-services.mapreduce.shuffle.class&lt;/name&gt;
+   &lt;value&gt;org.apache.hadoop.mapred.ShuffleHandler&lt;/value&gt;
+&lt;/property&gt;
 
-<property>
-   <name>yarn.resourcemanager.resource-tracker.address</name>
-   <value>namenode-public-dns:8025</value>
-</property>
+&lt;property&gt;
+   &lt;name&gt;yarn.resourcemanager.resource-tracker.address&lt;/name&gt;
+   &lt;value&gt;<b>namenode-public-dns</b>:8025&lt;/value&gt;
+&lt;/property&gt;
 
-<property>
-   <name>yarn.resourcemanager.scheduler.address</name>
-   <value>namenode-public-dns:8030</value>
-</property>
+&lt;property&gt;
+   &lt;name&gt;yarn.resourcemanager.scheduler.address&lt;/name&gt;
+   &lt;value&gt;<b>namenode-public-dns</b>:8030&lt;/value&gt;
+&lt;/property&gt;
 
-<property>
-   <name>yarn.resourcemanager.address</name>
-   <value>namenode-public-dns:8050</value>
-</property>
+&lt;property&gt;
+   &lt;name&gt;yarn.resourcemanager.address&lt;/name&gt;
+   &lt;value&gt;<b>namenode-public-dns</b>:8050&lt;/value&gt;
+&lt;/property&gt;
 
-Be sure to also change the namenode-public-dns to your namenode's AWS public DNS
+Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS public DNS
 
 Configure mapred-site.xml
 First make a mapred-site.xml by copying the mapred-site.xml.template file
@@ -142,24 +142,40 @@ name-or-data-node$ sudo cp $HADOOP_HOME/etc/hadoop/mapred-site.xml.template $HAD
 name-or-data-node$ sudo nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
 Scroll down to the <configuration> tag and add the following between the <configuration> tags
 
-<property>
-   <name>mapreduce.jobtracker.address</name>
-   <value>namenode-public-dns:54311</value>
-</property>
+&lt;property&gt;
+   &lt;name&gt;mapreduce.jobtracker.address&lt;/name&gt;
+   &lt;value&gt;<b>name-or-data-node</b>:54311&lt;/value&gt;
+&lt;/property&gt;
 
-<property>
-   <name>mapreduce.framework.name</name>
-   <value>yarn</value>
-</property>
+&lt;property&gt;
+   &lt;name&gt;mapreduce.framework.name&lt;/name&gt;
+   &lt;value&gt;yarn&lt;/value&gt;
+&lt;/property&gt;
 
-Be sure to also change the namenode-public-dns to your namenode's AWS public DNS
+Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS public DNS
 </pre>
 
 ## Configure Namenode
 
 ### SSH into the namenode
+```
+<b>localhost<b>$ ssh -i ~/.ssh/<b>personal-aws.pem</b> ubuntu@<b>namenode-public-dns</b>
+```
 
 ### Add to hosts
+```
+<b>namenode</b>$ sudo nano /etc/hosts
+```
+The namenode and datanodes will be added to this list in the format of the public-dns followed by the node name. If you have 4 nodes in your Hadoop cluster, then 4 extra lines will be added to the file. Refer to the example:
+
+> e.g. If I have a node with
+> public-dns: ec2-52-35-169-183.us-west-2.compute.amazonaws.com
+> private-dns: ip-172-31-41-149.us-west-2.compute.internal
+> 
+> the following is what should be added to the /etc/hosts file on the namenode:
+> 
+> ec2-52-35-169-183.us-west-2.compute.amazonaws.com           ip-172-31-41-149
+
 
 ### Configure hdfs-site.xml
 

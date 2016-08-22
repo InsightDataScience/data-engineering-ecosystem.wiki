@@ -95,24 +95,15 @@ You can check to see if all nodes are up and running by executing the following 
 </pre>
 
 Output should look like the following with a 3 node cluster
-.
-.
-.
-.
-.
-.
-.
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/elasticsearch/es1.png)
 
 You can also list the nodes from your cluster with the following
 <pre>
 <b>node</b>$ curl 'localhost:9200/_cat/nodes?v'
 </pre>
 Output should look similar to the following
-.
-.
-.
-.
-.
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/elasticsearch/es2.png)
+
 
 <a name="example-search"/>
 ## Example Search with Python Elasticsearch Client
