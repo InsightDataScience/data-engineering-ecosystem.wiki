@@ -12,7 +12,9 @@ Table of Contents
 3. [Web interface](#web)
 
 4. [Cpyher](#cypher)
+
   4.1. [Load data](#load)
+
   4.2. [Example query](#query)
 
 
@@ -41,7 +43,7 @@ Java(TM) SE Runtime Environment (build 1.7.0_80-b15)
 Java HotSpot(TM) 64-Bit Server VM (build 24.80-b11, mixed mode)
 </pre>
 
-##### Install the Neo4j 3.0 Community Edition
+##### Install Neo4j 3.0 Community Edition
 
 <pre>
 ubuntu@<b>&lt;public-ip&gt;</b>:~$ wget -O - http://debian.neo4j.org/neotechnology.gpg.key >> key.pgp
@@ -81,20 +83,23 @@ SSH back and restart Neo4j:
 <a name="web"/>
 ### Web interface
 
-Open <b><public_ip>:7474/browser/</b> in a borwser.
+Open <b>&lt;public-ip&gt;:7474/browser/</b> in a borwser.
 
 If you connect to Neo4j for the first time, you’re asked to change the password for the default user account “neo4j/neo4j”.
+
+You can type commands into the command line on the top.
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/Neo4j_images/neo1.png)
 
 
 <a name="cypher"/>
 ### Cpyher
 
-Neo4j's query language allows 
+Neo4j's query language allows us to describe and query complex graph relations.
 
 <a name="load"/>
 #### Load data from a CSV file
 
-Create the file <b>friendships.csv</b> and copy the following lines to it:
+Create the file <b>friendships.csv</b> and add the following lines to it:
 <pre>
 1,2
 1,3
@@ -105,46 +110,56 @@ Create the file <b>friendships.csv</b> and copy the following lines to it:
 7,5
 </pre>
 
-Copy this file to <b>/var/lib/neo4j/data</b>
+Create the import folder and copy this csv file there.
 
-1. Via web interface
-  For up to medium sized files we can use the web interface to import the graph
+<pre>
+sudo mkdir /usr/share/neo4j/import
+</pre>
+
+#### 1. Via web interface
+
+  For up to medium sized files we can use the web interface to import the graph. Copy the following code to Neo4j's command line:
 
   <pre>
   LOAD CSV FROM 'file:///friendships.csv' AS line
   MERGE (n:person {user_id : line[0]})
   WITH line, n
-  MERGE (m:person {used_id : line[1]})
+  MERGE (m:person {user_id : line[1]})
   WITH m,n
   MERGE (n)-[:FRIEND]-(m);
   </pre>
 
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/Neo4j_images/neo2.png)
+
+  Click on the Database icon on the left and then on the Node labels to visualize the graph.
+
+  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/Neo4j_images/neo3.png)
 
 
-2. Via command line
+#### 2. Via command line
 
-Install neo4jrestclient locally:
+  Install neo4jrestclient locally:
 
-<pre>
-sudo pip install neo4jrestclient
-</pre>
+  <pre>
+  sudo pip install neo4jrestclient
+  </pre>
+ 
+  Then run the following Python script to load the graph.
 
-Then run the following Python script to load the graph.
+  <pre>
+  from neo4jrestclient.client import GraphDatabase 
 
-<pre>
-from neo4jrestclient.client import GraphDatabase 
+  db = GraphDatabase("http://<b>&lt;public-ip&gt;</b>:7474")
 
-db = GraphDatabase("http://ec2-52-40-124-21.us-west-2.compute.amazonaws.com:7474")
+  upload = "LOAD CSV FROM 'file:///100_people' AS line \
+            MERGE (n:person {user_id : line[0]})
+            WITH line, n
+            MERGE (m:person {user_id : line[1]})
+            WITH m,n
+            MERGE (n)-[:FRIEND]-(m);
 
-upload = "LOAD CSV FROM 'file:///100000_people' AS line \
-          MERGE (n:person100000 {uid : line[0]}) \
-          WITH line, n \
-          MERGE (m:person100000 {uid : line[1]}) \
-          WITH m,n \
-          MERGE (n)-[:COL100000]-(m); "
-
-results = db.query(upload, returns=(string))
-</pre>
+  results = db.query(upload, returns=(string)) 
+  </pre>
 
 
 <a name="query"/>
