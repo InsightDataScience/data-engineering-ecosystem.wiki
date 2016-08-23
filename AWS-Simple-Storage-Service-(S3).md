@@ -17,22 +17,25 @@ In order to use this you’ll need your AWS Access Key ID and Secret Key handy (
 Access key ID example: AKIAIOSFODNN7EXAMPLE
 Secret access key example: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 
-Note: Your account will be shut down temporarily if you post your AWS credentials online (e.g. accidentally push them to Github).  As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials.  Thus it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your .profile file.
+Note: Your account will be shut down temporarily if you post your AWS credentials online (e.g. accidentally push them to Github).  As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials.  Thus it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your `.profile` file.
+
 ## Installing the AWS CLI
 SSH into any one of your EC2 instances with:
-    Create a Downloads directory (if it doesn’t already exist).
+
+Create a Downloads directory (if it doesn’t already exist).
     
     any-node:~$ mkdir ~/Downloads
     
-    Then download, unzip, and install the AWS CLI 
+Then download, unzip, and install the AWS CLI 
     
     any-node:~$ curl -L https://s3.amazonaws.com/aws-cli/awscli-bundle.zip -o ~/Downloads/awscli-bundle.zip
     any-node:~$ unzip ~/Downloads/awscli-bundle.zip
     any-node:~$ sudo ./awscli-bundle/install -i /usr/local/aws -b /usr/local/bin/aws
+
 You can ensure that the CLI  is installed correctly and get help with the aws help command.
 
 ## Configuring AWS CLI
-Configure your AWS Credentials as environment variables by exporting the AWS credentials described above in your .profile file.
+Configure your AWS Credentials as environment variables by exporting the AWS credentials described above in your `.profile` file.
 
 Edit your .profile file
     any-node:~$ nano ~/.profile
@@ -53,14 +56,15 @@ The cluster region is given by the location according to the table below:
 <tr><td>Oregon</td>
 <td>us-west-2</td></tr>
 <tr><td>N. Virginia</td>
-<td>us-east-1</td></tr>
+<td>us-east-1</td></tr></table>
 
 ## Example Commands
-Next, create an example directory and a file named Who.txt using an editor
+Next, create an example directory and a file named `Who.txt` using an editor
     any-node$ mkdir ~/s3-examples
     any-node$ nano ~/s3-examples/Who.txt
 
-and copy the following text into it
+and copy the following text into it:
+
     So call a big meeting
     Get everyone out out
     Make every Who holler
@@ -98,4 +102,4 @@ The best way to use S3 (and many of the AWS tools) is to use one of the Software
     data = key.get_contents_as_string()
     print data
 
-Warning: DO NOT commit you access or secret key to Github, use environment variables instead.
+<em>Warning: DO NOT commit you access or secret key to Github, use environment variables instead.</em>
