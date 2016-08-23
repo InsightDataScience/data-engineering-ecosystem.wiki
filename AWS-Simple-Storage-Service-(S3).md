@@ -9,20 +9,20 @@ Click the “Create Bucket” button to create a storage location for your data.
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-2.png)
 You can now create folders by clicking on your newly created bucket and clicking the “Create Folder” button.  You can upload files from your local system by using the GUI, which is fairly straightforward.  See the documentation for more details.
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-3.png)
-Using the AWS Command Line Interface (CLI)
+# Using the AWS Command Line Interface (CLI)
 In order to utilize S3 to it’s fullest, you should use the AWS Command Line Interface (CLI).  
-AWS Credentials
+## AWS Credentials
 In order to use this you’ll need your AWS Access Key ID and Secret Key handy (you should have received these from your Program Director).  Your credentials should look something like the below examples
 
-Access key ID example: AKIAIOSFODNN7EXAMPLE
-Secret access key example: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+    * Access key ID example: AKIAIOSFODNN7EXAMPLE
+    * Secret access key example: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 
-Note: Your account will be shut down temporarily if you post your AWS credentials online (e.g. accidentally push them to Github).  As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials.  Thus it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your `.profile` file.
+<strong>Note: Your account will be shut down temporarily if you post your AWS credentials online (e.g. accidentally push them to Github).  As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials.  Thus it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your `.profile` file.</strong>
 
 ## Installing the AWS CLI
 SSH into any one of your EC2 instances with:
 
-Create a Downloads directory (if it doesn’t already exist).
+Create a `Downloads` directory (if it doesn’t already exist).
     
     any-node:~$ mkdir ~/Downloads
     
@@ -32,7 +32,7 @@ Then download, unzip, and install the AWS CLI
     any-node:~$ unzip ~/Downloads/awscli-bundle.zip
     any-node:~$ sudo ./awscli-bundle/install -i /usr/local/aws -b /usr/local/bin/aws
 
-You can ensure that the CLI  is installed correctly and get help with the aws help command.
+You can ensure that the CLI  is installed correctly and get help with the `aws help` command.
 
 ## Configuring AWS CLI
 Configure your AWS Credentials as environment variables by exporting the AWS credentials described above in your `.profile` file.
@@ -77,7 +77,7 @@ Make a new bucket on the S3 (but with your own unique name) with the mb command 
     any-node$ aws s3 mb s3://<your-unique-bucket-name>
     any-node$ aws s3 cp ~/s3-examples/Who.txt s3://<your-unique-bucket-name>/examples/
 
-Note that the examples folder on S3 didn’t already exist, it was created by the cp command itself.
+Note that the `examples` folder on S3 didn’t already exist, it was created by the cp command itself.
 
 You can view the copied directory on the S3 WebUI, or you can use the API as demonstrated below.
 
@@ -102,4 +102,4 @@ The best way to use S3 (and many of the AWS tools) is to use one of the Software
     data = key.get_contents_as_string()
     print data
 
-<em>Warning: DO NOT commit you access or secret key to Github, use environment variables instead.</em>
+<strong><em>Warning: DO NOT commit you access or secret key to Github, use environment variables instead.</em></strong>
