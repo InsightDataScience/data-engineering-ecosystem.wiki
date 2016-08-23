@@ -66,6 +66,7 @@ The cluster region is given by the location according to the table below:
 
 ## Example Commands
 Next, create an example directory and a file named `Who.txt` using an editor
+
     any-node$ mkdir ~/s3-examples
     any-node$ nano ~/s3-examples/Who.txt
 
