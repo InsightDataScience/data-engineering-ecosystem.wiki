@@ -18,10 +18,10 @@ In order to utilize S3 to it’s fullest, you should use the AWS Command Line In
 ## AWS Credentials
 In order to use this you’ll need your AWS Access Key ID and Secret Key handy (you should have received these from your Program Director).  Your credentials should look something like the below examples
 
-    * Access key ID example: AKIAIOSFODNN7EXAMPLE
-    * Secret access key example: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+* Access key ID example: AKIAIOSFODNN7EXAMPLE
+* Secret access key example: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 
-<strong>Note: Your account will be shut down temporarily if you post your AWS credentials online (e.g. accidentally push them to Github).  As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials.  Thus it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your `.profile` file.</strong>
+<strong>Note: Your account will be shut down temporarily if you post your AWS credentials online</strong> (e.g. accidentally push them to Github).  As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials.  Thus it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your `.profile` file.
 
 ## Installing the AWS CLI
 SSH into any one of your EC2 instances with:
