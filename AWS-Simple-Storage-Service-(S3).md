@@ -4,8 +4,12 @@ At least one AWS EC2 node (or you can use your laptop to test the set-up describ
 # Introduction
 # Using the AWS Management Console
 Login to the AWS Management Console and click on the S3 icon
+
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-1.png)
-Click the “Create Bucket” button to create a storage location for your data.  You have to name your bucket with a globally unique name and <strong>make sure you choose a region near the rest of your cluster</strong> (e.g., N. Virginia if you are in New  York and N. California if you are in Silicon Valley). While you can transfer data from region to region, it can be costly and takes a significant amount of time.  Continue by clicking “Create”.
+
+Click the “Create Bucket” button to create a storage location for your data.  You have to name your bucket with a globally unique name and <strong>make sure you choose a region near the rest of your cluster</strong> (e.g., N. Virginia if you are in New York and N. California if you are in Silicon Valley). 
+
+While you can transfer data from region to region, it can be costly and takes a significant amount of time.  Continue by clicking “Create”.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-2.png)
 
@@ -16,12 +20,12 @@ You can now create folders by clicking on your newly created bucket and clicking
 # Using the AWS Command Line Interface (CLI)
 In order to utilize S3 to it’s fullest, you should use the AWS Command Line Interface (CLI).  
 ## AWS Credentials
-In order to use this you’ll need your AWS Access Key ID and Secret Key handy (you should have received these from your Program Director).  Your credentials should look something like the below examples
+In order to use this you’ll need your AWS Access Key ID and Secret Key handy (you should have received these from your Program Director). Your credentials should look something like the below examples
 
 * Access key ID example: AKIAIOSFODNN7EXAMPLE
 * Secret access key example: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 
-<strong>Note: Your account will be shut down temporarily if you post your AWS credentials online</strong> (e.g. accidentally push them to Github).  As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials.  Thus it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your `.profile` file.
+<strong>Note: Your account will be shut down temporarily if you post your AWS credentials online</strong> (e.g. accidentally push them to Github). As soon as you push anything to Github, it is publicly available and Amazon regularly checks for credentials. Thus, it’s important to store your credentials in a file that is ignored (using the .gitignore file) or using putting it in your `.profile` file.
 
 ## Installing the AWS CLI
 SSH into any one of your EC2 instances with:
