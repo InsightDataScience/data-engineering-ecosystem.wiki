@@ -10,6 +10,7 @@
 ##File Systems
 
 * [HDFS](https://github.com/InsightDataScience/data-engineering-devs/wiki/HDFS)
+* [S3](https://github.com/InsightDataScience/data-engineering-devs/wiki/AWS-Simple-Storage-Service-(S3))
 
 ##Batch Processing
 
