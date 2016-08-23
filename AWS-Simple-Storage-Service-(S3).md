@@ -5,10 +5,14 @@ At least one AWS EC2 node (or you can use your laptop to test the set-up describ
 # Using the AWS Management Console
 Login to the AWS Management Console and click on the S3 icon
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-1.png)
-Click the “Create Bucket” button to create a storage location for your data.  You have to name your bucket with a globally unique name and make sure you choose a region near the rest of your cluster.  While you can transfer data from region to region, it can be costly and takes a significant amount of time.  Continue by clicking “Create”.
+Click the “Create Bucket” button to create a storage location for your data.  You have to name your bucket with a globally unique name and <strong>make sure you choose a region near the rest of your cluster (e.g., N. Virginia if you are in New  York and N. California if you are in Silicon Valley).</strong>  While you can transfer data from region to region, it can be costly and takes a significant amount of time.  Continue by clicking “Create”.
+
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-2.png)
+
 You can now create folders by clicking on your newly created bucket and clicking the “Create Folder” button.  You can upload files from your local system by using the GUI, which is fairly straightforward.  See the documentation for more details.
+
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-3.png)
+
 # Using the AWS Command Line Interface (CLI)
 In order to utilize S3 to it’s fullest, you should use the AWS Command Line Interface (CLI).  
 ## AWS Credentials
