@@ -5,7 +5,7 @@ At least one AWS EC2 node (or you can use your laptop to test the set-up describ
 # Using the AWS Management Console
 Login to the AWS Management Console and click on the S3 icon
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-1.png)
-Click the “Create Bucket” button to create a storage location for your data.  You have to name your bucket with a globally unique name and <strong>make sure you choose a region near the rest of your cluster (e.g., N. Virginia if you are in New  York and N. California if you are in Silicon Valley).</strong>  While you can transfer data from region to region, it can be costly and takes a significant amount of time.  Continue by clicking “Create”.
+Click the “Create Bucket” button to create a storage location for your data.  You have to name your bucket with a globally unique name and <strong>make sure you choose a region near the rest of your cluster</strong> (e.g., N. Virginia if you are in New  York and N. California if you are in Silicon Valley). While you can transfer data from region to region, it can be costly and takes a significant amount of time.  Continue by clicking “Create”.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/s3/s3-2.png)
 
@@ -42,6 +42,7 @@ You can ensure that the CLI  is installed correctly and get help with the `aws h
 Configure your AWS Credentials as environment variables by exporting the AWS credentials described above in your `.profile` file.
 
 Edit your .profile file
+
     any-node:~$ nano ~/.profile
     
 Add the following for the AWS environment variables (but with your own credentials)
