@@ -19,7 +19,7 @@ This contains documentation for different technologies - these documents will be
 **File Systems**
 
 * [HDFS](HDFS)
-* AWS S3
+* [AWS S3] (aws-simple-storage-service-(s3))
 * Tachyon
 
 **Batch Processing**
