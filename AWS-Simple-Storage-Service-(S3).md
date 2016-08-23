@@ -52,6 +52,7 @@ Add the following for the AWS environment variables (but with your own credentia
     export AWS_DEFAULT_REGION=<your-cluster-region>
 
 then source the profile to load the environment variables
+
     any-node:~$ . ~/.profile
 
 The cluster region is given by the location according to the table below:
