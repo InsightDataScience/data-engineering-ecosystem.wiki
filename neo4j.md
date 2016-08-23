@@ -138,33 +138,19 @@ sudo mkdir /usr/share/neo4j/import
 
 #### 2. Via command line
 
-  Install neo4jrestclient locally:
 
-  <pre>
-  sudo pip install neo4jrestclient
-  </pre>
- 
-  Then run the following Python script to load the graph.
-
-  <pre>
-  from neo4jrestclient.client import GraphDatabase 
-
-  db = GraphDatabase("http://<b>&lt;public-ip&gt;</b>:7474")
-
-  upload = "LOAD CSV FROM 'file:///100_people' AS line \
-            MERGE (n:person {user_id : line[0]})
-            WITH line, n
-            MERGE (m:person {user_id : line[1]})
-            WITH m,n
-            MERGE (n)-[:FRIEND]-(m);
-
-  results = db.query(upload, returns=(string)) 
-  </pre>
 
 
 <a name="query"/>
 #### Example query
 
 As an example let's calculate the shortes path distance between 2 users.
+
+Type the following to Neo4j's command line:
+
+<pre>
+MATCH (u1:person { user_id: "1"}),(u2: person { user_id: "4" }),
+p = shortestPath((u1)-[*..150]-(u2)) RETURN length(p) as length
+</pre>
 
 
