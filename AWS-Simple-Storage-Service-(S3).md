@@ -94,7 +94,7 @@ You can view the copied directory on the S3 WebUI, or you can use the API as dem
 
 ##Using the AWS SDK 
 
-The best way to use S3 (and many of the AWS tools) is to use one of the [Software Development Kits](https://www.google.com/url?q=https%3A%2F%2Faws.amazon.com%2Ftools%2F&sa=D&sntz=1&usg=AFQjCNEf8Ga2IHKkeycE_tvMRPzv87CQ_w) (SDK).  In particular, AWS provides SDKs for Java, Python, and many other languages.  The Python SDK [Boto](http://www.google.com/url?q=http%3A%2F%2Fdocs.pythonboto.org%2Fen%2Flatest%2F&sa=D&sntz=1&usg=AFQjCNF48w1cyOUJr94cMQ3e0BaR47ul2Q) is very popular among Fellows and you can find good examples in the documentation given in the previous link.  With that said, getting started is usually as simple as installing boto with pip or [from Github](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Fboto%2Fboto3&sa=D&sntz=1&usg=AFQjCNGQzqaJweyOuEps7RnBP56xX3wkjQ), then including the access keys from the environment variable with something like:
+The best way to use S3 (and many of the AWS tools) is to use one of the [Software Development Kits](https://aws.amazon.com/tools/) (SDK).  In particular, AWS provides SDKs for Java, Python, and many other languages.  The Python SDK [Boto](http://docs.pythonboto.org/en/latest/) is very popular among Fellows and you can find good examples in the documentation given in the previous link.  With that said, getting started is usually as simple as installing boto with pip or [from Github](https://github.com/boto/boto3), then including the access keys from the environment variable with something like:
 
     import os
     import boto
