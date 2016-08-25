@@ -59,7 +59,7 @@ Make the changes noted in bold:
           parameters:
               # seeds is actually a comma-delimited list of addresses.
               # Ex: "<ip1>,<ip2>,<ip3>"
-              - seeds: **"<seed-private-ip>"** # Will be the same across all nodes.
+              - seeds: **_"<seed-private-ip>"_** # Will be the same across all nodes.
     E.g., format “1.2.3.4”
     …
     …
