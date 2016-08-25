@@ -59,8 +59,8 @@ Make the changes noted in bold:
           parameters:
               # seeds is actually a comma-delimited list of addresses.
               # Ex: "<ip1>,<ip2>,<ip3>"
-              - seeds: <strong>"<seed-private-ip>" # Will be the same across all nodes.
-    E.g., format “1.2.3.4”</strong>
+              - seeds: **"<seed-private-ip>"** # Will be the same across all nodes.
+    E.g., format “1.2.3.4”
     …
     …
     # You _must_ change this if you want multiple nodes to be able to communicate!
@@ -79,7 +79,7 @@ Make the changes noted in bold:
     # you can specify which should be chosen using listen_interface_prefer_ipv6. If false the first ipv4
     # address will be used. If true the first ipv6 address will be used. Defaults to false preferring
     # ipv4. If there is only one address it will be selected regardless of ipv4/ipv6.
-    <strong>listen_address: <local-private-ip> # E.g. format: 1.2.3.4</strong>
+    **listen_address: <local-private-ip>** # E.g. format: 1.2.3.4
     # No quotations around the dns and you don’t need the tailing .us-west-2.compute.internal 
 
     …
@@ -102,7 +102,7 @@ Make the changes noted in bold:
     # you can specify which should be chosen using rpc_interface_prefer_ipv6. If false the first ipv4
     # address will be used. If true the first ipv6 address will be used. Defaults to false preferring
     # ipv4. If there is only one address it will be selected regardless of ipv4/ipv6.
-    <strong>rpc_address: 0.0.0.0</strong>
+    **rpc_address: 0.0.0.0**
     # rpc_interface: eth1
     # rpc_interface_prefer_ipv6: false
     
@@ -113,7 +113,7 @@ Make the changes noted in bold:
     # be set to 0.0.0.0. If left blank, this will be set to the value of
     # rpc_address. If rpc_address is set to 0.0.0.0, broadcast_rpc_address must
     # be set.
-    <strong>broadcast_rpc_address: <local-private-ip> # E.g. format: 1.2.3.4</strong>
+    **broadcast_rpc_address: <local-private-ip> # E.g. format: 1.2.3.4**
     # No quotations around the dns and you don’t need the tailing .us-west-2.compute.internal 
     
     …
@@ -168,7 +168,7 @@ Make the changes noted in bold:
     #
     # You can use a custom Snitch by setting this to the full class name
     # of the snitch, which will be assumed to be on your classpath.
-    <strong>endpoint_snitch: Ec2Snitch</strong>
+    **endpoint_snitch: Ec2Snitch**
     …
     …
 
