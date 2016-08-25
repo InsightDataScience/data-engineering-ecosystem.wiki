@@ -41,7 +41,8 @@ For the purposes of this set-up, designate one of your nodes the "seed." So for 
 
     any-node:~$ sudo nano /usr/local/cassandra/conf/cassandra.yaml
 
-Make the changes noted in bold:
+
+See below for which sections you should change:
 
     # The name of the cluster. This is mainly used to prevent machines in
     # one logical cluster from joining another.
@@ -59,11 +60,11 @@ Make the changes noted in bold:
           parameters:
               # seeds is actually a comma-delimited list of addresses.
               # Ex: "<ip1>,<ip2>,<ip3>"
-`
-- seeds: <pre><b>"<seed-private-ip>"</b></pre>
-`
-              - seeds: <pre><b>"<seed-private-ip>"</b></pre> # Will be the same across all nodes.
+**Change this section**
+
+              - seeds: "<seed-private-ip>" # Will be the same across all nodes.</b></pre>
     E.g., format “1.2.3.4”
+
     …
     …
     # You _must_ change this if you want multiple nodes to be able to communicate!
@@ -174,6 +175,8 @@ Make the changes noted in bold:
     **endpoint_snitch: Ec2Snitch**
     …
     …
+
+</pre>
 
 We can now start the Cassandra cluster starting with the seed node you chose. The other Cassandra nodes will use the Ec2Snitch to automatically discover the seed and add themselves to the cluster. Execute this on each node. With each addition you should also see a discovery of the previous nodes in the cluster in the terminal as well.
 
