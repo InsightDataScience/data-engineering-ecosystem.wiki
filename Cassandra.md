@@ -62,9 +62,9 @@ See below for which sections in `/usr/local/cassandra/conf/cassandra.yaml` you s
               # Ex: "<ip1>,<ip2>,<ip3>"
 **Change:**
 
-              - seeds: "<seed-private-ip>" # Will be the same across all nodes.</b></pre>
+              - seeds: "<seed-private-ip>" # Will be the same across all nodes.
     E.g., format “1.2.3.4”
-... 
+ 
     …
     …
     # You _must_ change this if you want multiple nodes to be able to communicate!
