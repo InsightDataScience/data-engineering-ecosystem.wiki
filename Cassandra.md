@@ -37,12 +37,12 @@ Then source the file:
 
 If the Cassandra cluster is within the same AWS region the configuration file will be essentially the same across all nodes. 
 
-For the purposes of this set-up, designate one of your nodes the "seed." So for your cluster, the configuration file on each node will have the same <seed-private-ip> but the <local-private-ip> should be set to the private IP address for that node. The following shows the fields to change for each Cassandra configuration file (`/usr/local/cassandra/conf/cassandra.yaml`)
+For the purposes of this set-up, designate one of your nodes the "seed." So for your cluster, the configuration file on each node will have the same <seed-private-ip> but the <local-private-ip> should be set to the private IP address for that node. The following shows the fields to change for each Cassandra configuration file
 
     any-node:~$ sudo nano /usr/local/cassandra/conf/cassandra.yaml
 
 
-See below for which sections you should change:
+See below for which sections in `/usr/local/cassandra/conf/cassandra.yaml` you should change:
 
     # The name of the cluster. This is mainly used to prevent machines in
     # one logical cluster from joining another.
@@ -60,11 +60,11 @@ See below for which sections you should change:
           parameters:
               # seeds is actually a comma-delimited list of addresses.
               # Ex: "<ip1>,<ip2>,<ip3>"
-**Change this section**
+**Change:**
 
               - seeds: "<seed-private-ip>" # Will be the same across all nodes.</b></pre>
     E.g., format “1.2.3.4”
-
+... 
     …
     …
     # You _must_ change this if you want multiple nodes to be able to communicate!
