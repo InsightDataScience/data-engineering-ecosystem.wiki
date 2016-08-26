@@ -61,7 +61,7 @@ seed_provider:
       parameters:
           # seeds is actually a comma-delimited list of addresses.
           # Ex: "&lt;ip1&tt;,&lt;ip2&gt;,&lt;ip3&gt;"
-          - seeds: "&lt;seed-private-ip&gt;" # Will be the same across all nodes. e.g., format “1.2.3.4” 
+          <b>- seeds: "&lt;seed-private-ip&gt;"  # Will be the same across all nodes. e.g., format “1.2.3.4” </b>
 …
 # You _must_ change this if you want multiple nodes to be able to communicate!
 #
@@ -79,10 +79,13 @@ seed_provider:
 # you can specify which should be chosen using listen_interface_prefer_ipv6. If false the first ipv4
 # address will be used. If true the first ipv6 address will be used. Defaults to false preferring
 # ipv4. If there is only one address it will be selected regardless of ipv4/ipv6.
-<b>listen_address: &lt;local-private-ip&gt; # E.g. format: 1.2.3.4</b>
-# No quotations around the dns and you don’t need the tailing .us-west-2.compute.internal 
+
+<b>listen_address: &lt;local-private-ip&gt; # E.g. format: 1.2.3.4
+# No quotations around the DNS and you don’t need the tailing .us-west-2.compute.internal 
+</b>
 …
 …
+
 # The address or interface to bind the Thrift RPC service and native transport
 # server to.
 #
@@ -102,8 +105,8 @@ seed_provider:
 # address will be used. If true the first ipv6 address will be used. Defaults to false preferring
 # ipv4. If there is only one address it will be selected regardless of ipv4/ipv6.
 
-<b>rpc_address: 0.0.0.0</b>  #Set this line to 0.0.0.0
-
+<b>rpc_address: 0.0.0.0  #Set this line to 0.0.0.0
+</b>
 # rpc_interface: eth1
 # rpc_interface_prefer_ipv6: false
     
@@ -115,8 +118,9 @@ rpc_port: 9160
 # rpc_address. If rpc_address is set to 0.0.0.0, broadcast_rpc_address must
 # be set.
     
-<b>broadcast_rpc_address: &lt;local-private-ip&gt;</b> # E.g. format: 1.2.3.4**
+<b>broadcast_rpc_address: &lt;local-private-ip&gt; # E.g. format: 1.2.3.4**
 # No quotations around the dns and you don’t need the tailing .us-west-2.compute.internal     
+</b>
 …
 …
 # endpoint_snitch -- Set this to a class that implements
@@ -169,7 +173,8 @@ rpc_port: 9160
 #
 # You can use a custom Snitch by setting this to the full class name
 # of the snitch, which will be assumed to be on your classpath.
-endpoint_snitch: Ec2Snitch**
+
+<b>endpoint_snitch: Ec2Snitch</b>
 …
 …
 </pre>
