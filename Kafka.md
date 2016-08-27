@@ -74,12 +74,12 @@ We will grab the kafka 0.8.2.1 version and save it to a Downloads folder. Next w
 ## Configure Kafka
 The broker ID must be specified in the Kafka configuration file along with the Zookeeper servers.
 <pre>
-> Change bolded text in 
+> Change bolded text in
 /usr/local/kafka/config/server.properties
 
 ############################# Server Basics #############################
 # The id of the broker. This must be set to a unique integer for each broker.
-broker.id=**0** 
+broker.id=<b>0</b> 
 > increment this number for each node. e.g. If you are on the first node broker.id=0, if you’re on the second node broker.id=1 and so on.
 
 ############################# Socket Server Settings #########################
