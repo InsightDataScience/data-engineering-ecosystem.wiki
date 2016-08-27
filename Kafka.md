@@ -77,25 +77,25 @@ The broker ID must be specified in the Kafka configuration file along with the Z
 > Change bolded text in 
 /usr/local/kafka/config/server.properties
 
-\############################# Server Basics #############################
-\# The id of the broker. This must be set to a unique integer for each broker.
+############################# Server Basics #############################
+# The id of the broker. This must be set to a unique integer for each broker.
 broker.id=**0** 
 > increment this number for each node. e.g. If you are on the first node broker.id=0, if you’re on the second node broker.id=1 and so on.
 
-\############################# Socket Server Settings #########################
+############################# Socket Server Settings #########################
 …
 …
 …
-\# Zookeeper connection string (see zookeeper docs for details).
-\# This is a comma separated host:port pairs, each corresponding to a zk
-\# server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".
-\# You can also append an optional chroot string to the urls to specify the
-\# root directory for all kafka znodes.
+# Zookeeper connection string (see zookeeper docs for details).
+# This is a comma separated host:port pairs, each corresponding to a zk
+# server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".
+# You can also append an optional chroot string to the urls to specify the
+# root directory for all kafka znodes.
 zookeeper.connect=**localhost:2181**    
 > change this to a list of zookeeper node addresses with the zookeeper port. 
 e.g. <public_dns_1>:2181,<public_dns_2>:2181,<public_dns_3>:2181
 
-\# Timeout in ms for connecting to zookeeper
+# Timeout in ms for connecting to zookeeper
 …
 …
 …
@@ -106,9 +106,9 @@ Setup JMX port in /usr/local/kafka/bin/kafka-server-start.sh
 
 > Add the following on the top of the file after all the comments
 
-\# …
-\# …
-\# …
+# …
+# …
+# …
 
 export JMX_PORT=${JMX_PORT:-9999}
 …
@@ -226,15 +226,15 @@ Java 8
 …
 …
 
-\# Secret key
-\# ~~~~~
-\# The secret key is used to secure cryptographics functions.
-\# If you deploy your application to several instances be sure to use the same key!
+# Secret key
+# ~~~~~
+# The secret key is used to secure cryptographics functions.
+# If you deploy your application to several instances be sure to use the same key!
 application.secret="changeme"
 application.secret=${?APPLICATION_SECRET}
 
-\# The application languages
-\# ~~~~~
+# The application languages
+# ~~~~~
 application.langs="en"
 …
 …
