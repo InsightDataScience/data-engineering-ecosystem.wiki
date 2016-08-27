@@ -102,7 +102,7 @@ Scroll down to the <configuration> tag and add the following between the <config
    &lt;value>hdfs://<b>namenode-public-dns</b>:9000&lt;/value&gt;
 &lt;property&gt; 
 
-Be sure to also change the n<b>namenode-public-dns</b> to your namenode's AWS public DNS
+Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS public DNS
 
 Configure yarn-site.xml
 <b>name-or-data-node</b>$ sudo nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
