@@ -11,7 +11,7 @@ This contains documentation for different technologies - these documents will be
 
 **Ingestion**
 
-* Kafka
+* [Kafka](kafka)
 * Kafka - Advanced
 * Camus
 * Secor
