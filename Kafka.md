@@ -308,7 +308,8 @@ export KAFKA_MANAGER_HOME=/usr/local/kafka-manager
 <b>node</b>:~$ $KAFKA_MANAGER_HOME/bin/kafka-manager -Dhttp.port=9001
 
 <blockquote><b>
-Note that we start on port 9001 because the default port is likely already bound by one of the other technologies we've setup.
+Note that we start on port 9001 because the default port is likely already 
+bound by one of the other technologies we've setup.
 </blockquote></b>
 </pre>
 You can check the UI on **\<public-dns>:9001**
@@ -319,7 +320,7 @@ It will look as follows:
 Click on **Cluster** in the navigation pane -> then click on **Add Cluster**
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/kafka/kafka-manager-add-cluster.png)
 
-Name your cluster and type in the zookeeper hosts as localhost:2181 -> select the correct Kafka version -> Select both the checkboxes (Enable JMX Polling & Enable Logkafka) -> save. Now, click on clusters and you will see your cluster there with the number of topics and brokers. 
+Name your cluster and type in the zookeeper hosts as **localhost:2181 -> select the correct Kafka version -> Select both the checkboxes (Enable JMX Polling & Enable Logkafka) -> save**. Now, click on clusters and you will see your cluster there with the number of topics and brokers. 
 
 Click on those numbers and you will see more details.
 
