@@ -27,7 +27,7 @@ Add the following Cassandra environment variables to your `.profile`.
     export CASSANDRA_HOME=/usr/local/cassandra
     export PATH=$PATH:$CASSANDRA_HOME/bin
 
-Then source `profile`:
+Then source `.profile`:
 
     any-node:~$ . ~/.profile
 
@@ -181,7 +181,7 @@ We can now start the Cassandra cluster starting with the seed node you chose. Th
 
     any-node:~$ cassandra
 
-After all nodes have started the Cassandra service, you can check the Cassanda ring with the following command:
+After all nodes have started the Cassandra service, you can check the Cassandra ring with the following command:
 
     any-node:~$ nodetool status
 
@@ -191,7 +191,7 @@ Removing a Cassandra node is quite simple using the nodetool. First we need to k
 
     any-node:~$ nodetool status
 
-![](data-engineering-devs/img/cassandra/cassandra1.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/img/cassandra/cassandra1.png)
 
 The Status of the node is on the left most column. We can see that the last node shows DN which means it is down. We will use the Host ID to remove this from the cluster
 
@@ -199,7 +199,7 @@ The Status of the node is on the left most column. We can see that the last node
 
 Afterwards you can check the nodes in the ring again. The data should now be redistributed amongst the remaining nodes.
 
-![](data-engineering-devs/img/cassandra/cassandra2.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/img/cassandra/cassandra2.png)
 
 # Getting started with Cassandra 
 
