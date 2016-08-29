@@ -69,9 +69,10 @@ You can check if your standalone cluster is up and running by checking the WebUI
 
 # Word Count problem with the spark-shell REPL on the master node
 ## Make example text file and load it onto HDFS
+```
 master-node$ mkdir ~/spark-examples
 master-node$ nano ~/spark-examples/test.txt
-
+```
 and insert the following text:
 
 Alice sits drowsily by a riverbank, bored by the book her older sister reads to her.
@@ -80,20 +81,23 @@ The Rabbit pulls a watch out of his waistcoat pocket
 and runs across the field and down a hole.
 
 We can now copy this onto HDFS so all the worker nodes can access the file. If the user folder has not been created yet, please make it on HDFS
+```
 master-node$ hdfs dfs -mkdir /user
 master-node$ hdfs dfs -copyFromLocal ~/spark-examples/test.txt /user/test.txt
-
+```
 ## Start the Spark shell
 Run the following to start the REPL. master-hostname refers to the hostname of your master node. You can find the hostname of your master node with the following command.
+```
 master-node$ hostname
 ip-172-31-8-228
-
+```
+```
 master-node$ $SPARK_HOME/bin/spark-shell --master spark://master-hostname:7077
-
+```
 or if you want to use PySpark
-
+```
 master-node$ $SPARK_HOME/bin/pyspark --master spark://master-hostname:7077
-
+```
 
 You should see an output with the Spark ASCII art and ending with the scala> or >>> prompt.  
 Note: The Spark REPL interprets file paths from the directory that you launched from, which is why we changed to the HOME(a.k.a. ~) directory before launching.  If you’re in a different directory, modify the file path accordingly or use CTRL + d to exit, change directories and launch the REPL again.  However, keep in mind that all values and variables are lost when you restart the REPL.
