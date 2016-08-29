@@ -41,7 +41,7 @@ This contains documentation for different technologies - these documents will be
 * [Cassandra Dev](cassandra)
 * HBase Dev 
 * [Elasticsearch Dev](elasticsearch)
-* Redis Dev
+* [Redis Dev](Redis)
 
 **Web Framework**
 
