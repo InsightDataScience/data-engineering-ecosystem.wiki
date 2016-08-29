@@ -15,6 +15,7 @@
 ##Batch Processing
 
 * [Hadoop Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/hadoop-intro)
+* [Spark Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-intro)
 * [Presto](https://github.com/InsightDataScience/data-engineering-devs/wiki/presto)
 
 ##Stream Processing
