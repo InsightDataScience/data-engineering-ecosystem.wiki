@@ -94,7 +94,9 @@ Change bolded text in
 # The id of the broker. This must be set to a unique integer for each broker.
 broker.id=<b>0</b> 
 <blockquote><b>
-increment this number for each node. e.g. If you are on the first node broker.id=0, if you’re on the second node broker.id=1 and so on.
+increment this number for each node. 
+e.g. If you are on the first node broker.id=0, 
+if you’re on the second node broker.id=1 and so on.
 </blockquote></b>
 
 ############################# Socket Server Settings #########################
@@ -106,12 +108,11 @@ increment this number for each node. e.g. If you are on the first node broker.id
 # server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".
 # You can also append an optional chroot string to the urls to specify the
 # root directory for all kafka znodes.
-zookeeper.connect=**localhost:2181**    
+zookeeper.connect=<b>localhost:2181</b>
 <blockquote><b>
 change this to a list of zookeeper node addresses with the zookeeper port.
-</blockquote></b> 
-e.g. <public_dns_1>:2181,<public_dns_2>:2181,<public_dns_3>:2181
-
+e.g. &lt;public_dns_1&gt;:2181,&lt;public_dns_1&gt;:2181,&lt;public_dns_1&gt;:2181
+</blockquote></b>
 # Timeout in ms for connecting to zookeeper
 …
 …
@@ -212,7 +213,7 @@ Topic:my-topic   PartitionCount:2   ReplicationFactor:3    Configs:
 This is my first message!
 </pre>
 
-### [IMPORTANT] 
+### IMPORTANT
 Kafka clients are available in various languages. You can find links to each of them [here](https://cwiki.apache.org/confluence/display/KAFKA/Clients). You will be writing your producer/consumer codes using these clients - choose the client based on your language of preference.
 
 For Kafka -> HDFS consumer, check out Camus dev.
@@ -267,11 +268,11 @@ application.langs="en"
 
 logger.application=DEBUG
 
-kafka-manager.zkhosts=**"kafka-manager-zookeeper:2181"**
+kafka-manager.zkhosts=<b>"kafka-manager-zookeeper:2181"</b>
 
 <blockquote><b>
 change this to a list of zookeeper node addresses with the zookeeper port. 
-e.g. <public_dns_1>:2181,<public_dns_2>:2181,<public_dns_3>:2181
+e.g. &lt;public_dns_1&gt;:2181,&lt;public_dns_1&gt;:2181,&lt;public_dns_1&gt;:2181
 </blockquote></b>
 
 kafka-manager.zkhosts=${?ZK_HOSTS}
