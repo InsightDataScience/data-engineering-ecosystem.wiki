@@ -98,18 +98,18 @@ master-node$ $SPARK_HOME/bin/pyspark --master spark://master-hostname:7077
 You should see an output with the Spark ASCII art and ending with the scala> or >>> prompt.  
 Note: The Spark REPL interprets file paths from the directory that you launched from, which is why we changed to the HOME(a.k.a. ~) directory before launching.  If you’re in a different directory, modify the file path accordingly or use CTRL + d to exit, change directories and launch the REPL again.  However, keep in mind that all values and variables are lost when you restart the REPL.
 
-You can also go to master-public-dns:4040 and check to see that you have the expected number of executors while running the Spark shell
+You can also go to `master-public-dns:4040` and check to see that you have the expected number of executors while running the Spark shell
 
 We can now write WordCount in Scala or Python by executing three concise commands:
-
+```
 scala> val file = sc.textFile("hdfs://<public_dns>:9000/user/test.txt")
 scala> val counts = file.flatMap(line => line.split(" "))
    .map(word => (word, 1))
    .reduceByKey(_ + _)
 scala> counts.collect().mkString("\n")
-
+```
 or if you want to use PySpark
-
+```
 >>> file = sc.textFile("hdfs://<public_dns>:9000/user/test.txt")
 >>> counts = file.flatMap(lambda line: line.split(" "))\
            .map(lambda word: (word, 1))\
@@ -117,7 +117,7 @@ or if you want to use PySpark
 >>> res = counts.collect()
 >>> for val in res:
 >>>     print val
-
+```
 
 The first line simply loads the text file into a value named file using the special sc object, which stands for SparkContext and is used for interacting with the file system, similar to Hadoop’s Context class.  
 
@@ -139,30 +139,35 @@ You can enter CTRL + C to exit the REPL.
 Playing with the spark shell is great for prototyping, but normally an application is preferred such that it can periodically run and update values in databases. We will now run through an example which will involve performing some cleaning of the data. We will be writing the application in Scala, compile the code into a jar and then submit it to Spark. This current example also assumes that you have Hadoop installed on the cluster.
 
 First download the dataset from the Google Drive link to your local machine:
-https://drive.google.com/open?id=0B9BcjDEfpflMfnFlUVQtSDIzT0FxbzNkSFF1OWptQkpQTVpfRlJnSU45VHY3X0hLdDQ0clE&authuser=0
+[price data](https://drive.google.com/open?id=0B9BcjDEfpflMfnFlUVQtSDIzT0FxbzNkSFF1OWptQkpQTVpfRlJnSU45VHY3X0hLdDQ0clE&authuser=0)
 
 The data is a couple days of tick level Gold Futures data from the CME Group. Each row contains a date, the last price at that time, and the number of contracts (or volume) traded at that price. The date is in the format of:
+```
 Schema:
 <year><month><day> <hour><minute><seconds>; <price>; <volume>
 
 Example:
 20140602 22:34:12; 1250.5; 12  
-
+```
 Let’s now transfer these files over to your Hadoop cluster and load it onto HDFS into the folder ‘user’
+```
 local_machine:~$ scp -r -i <my-personal.pem> <path of folder containing files> ubuntu@<public_dns_of_namenode>:~/price_data
 
 master-node:~$ hdfs dfs -mkdir -p /user/price_data
 master-node:~$ hdfs dfs -copyFromLocal ~/price_data/*.txt /user/price_data
-
+```
 We would like to compute the average price and total volume traded at each 30 minute interval. To do this we will need to map each timestamp to a 30 minute time slot. Next we will perform an average on the price and a sum of the contracts traded in each 30 minute time slot.
 
 Let’s setup the project directory as well from the home directory on the Spark master node
+```
 master-node:~$ mkdir -p my-project/src/main/scala
-
+```
 Next we will create an sbt file named exercise.sbt in the project folder
+```
 master-node:~$ nano my-project/exercise.sbt
-
+```
 Place the following into exercise.sbt. This will be used later when we compile our scala application.
+```
 name := "price_data"
 
 version := "1.0"
@@ -172,11 +177,13 @@ scalaVersion := "2.10.4"
 libraryDependencies ++= Seq(
 "org.apache.spark" %% "spark-core" % "1.4.1" % "provided"
 )
-
+```
 Now create a file under my-project/src/main/scala named price_data.scala. This will be our main scala application which will compute the average price and total volume for each 30 minute period.
+```
 master-node:~$ nano my-project/src/main/scala/price_data.scala
-
+```
 You can paste the following into price_data.scala
+```
 import org.apache.spark.SparkContext
 import org.apache.spark.SparkContext._
 import org.apache.spark.SparkConf
@@ -233,27 +240,27 @@ object price_data {
    price_vol_min30.saveAsTextFile("hdfs://<public_dns>:9000/user/price_data_output_scala")
  }
 }
-
+```
 The scala application can be built by moving into the projects folder and compiling the application using sbt. The jar file will be created under the target folder. We can submit this to the Spark driver by calling spark-submit. The master_hostname should be only the hostname of your master node
+```
 master-node:~$ cd my-project
 master-node:~/my-project$ sbt package
 master-node:~/my-project$ spark-submit --class price_data --master spark://master_hostname:7077 target/scala-2.10/price_data_2.10-1.0.jar
-
+```
 You will notice that the output file is actually split into two parts for this example. This is because Spark read the file in as two partitions by default. If you wanted a single file out in the end, you could call the .collect() on the last RDD price_vol_min30 before saving it to HDFS.
+```
 master-node:~$ hdfs dfs -ls /user/price_data_output_scala
 
 -rw-r--r--   3 ubuntu supergroup          0 2015-05-21 21:50 /user/price_data_spark_output/_SUCCESS
 -rw-r--r--   3 ubuntu supergroup       1074 2015-05-21 21:50 /user/price_data_spark_output/part-00000
 -rw-r--r--   3 ubuntu supergroup       1037 2015-05-21 21:50 /user/price_data_spark_output/part-00001
-
+```
 
 The output for this dataset should look somewhat similar to the following by executing the following command:
 master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00000
 
-
-
+```
 master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00001
-
-
+```
 
 We can see here that the date times have been changed to 30 minute windows and the price is now a floating point number. Volume is larger resulting in the sum of all traded volume in these time periods.
