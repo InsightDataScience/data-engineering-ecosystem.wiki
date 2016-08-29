@@ -1,15 +1,16 @@
-Introduction
+# Introduction
 
 Spark is a general computation engine that uses distributed memory to perform fault-tolerant computations with a cluster.  Even though Spark is relatively new, it’s one of the hottest open-source technologies at the moment and has begun to surpass Hadoop’s MapReduce model.  This is partly because Spark’s Resilient Distributed Dataset (RDD) model can do everything the MapReduce paradigm can, and more.  In addition, Spark can perform iterative computations at scale, which opens up the possibility of performing machine learning algorithms (with the Spark MLlib tool) much, much quicker than with Hadoop alone.
 
-Dependencies
+# Dependencies
 AWS Instances - minimum t2.medium due to memory usage
 Hadoop 2.4 or higher
 
-Setup Spark standalone
+# Setup Spark standalone
 Spark will be installed on the master and all the workers. The workers will be then configured by modifying the spark-env.sh on the master node.
 
 Run the following on the master and all workers by SSH-ing into each node:
+```
 Install java-development-kit and scala
 master-slave-node$ sudo apt-get update
 master-slave-node$ sudo apt-get install openjdk-7-jdk scala
@@ -43,9 +44,11 @@ Add the following to the spark-env.sh
 export JAVA_HOME=/usr
 export SPARK_PUBLIC_DNS="<public-dns>"
 export SPARK_WORKER_CORES=$(echo $(nproc)*3 | bc)
+```
 
-Configure worker nodes on master
-SSH into the master node and run the following
+## Configure worker nodes on master
+SSH into the master node and run the following:
+```
 SSH into master node
 localhost$ ssh -i ~/.ssh/personal_aws.pem ubuntu@master-public-dns
 
@@ -57,15 +60,15 @@ master-node$ echo <slave-public-dns> | cat >> $SPARK_HOME/conf/slaves
 
 Start Spark on master
 master-node$ $SPARK_HOME/sbin/start-all.sh
-
+```
 You can check if your standalone cluster is up and running by checking the WebUI at master-public-dns:8080. The webpage should look like the following. Be sure the number of workers available matches what you expect. The example below is a cluster of 4 nodes with 3 acting as workers.
 
 
 
 
 
-Word Count problem with the spark-shell REPL on the master node
-Make example text file and load it onto HDFS
+# Word Count problem with the spark-shell REPL on the master node
+## Make example text file and load it onto HDFS
 master-node$ mkdir ~/spark-examples
 master-node$ nano ~/spark-examples/test.txt
 
@@ -79,7 +82,8 @@ and runs across the field and down a hole.
 We can now copy this onto HDFS so all the worker nodes can access the file. If the user folder has not been created yet, please make it on HDFS
 master-node$ hdfs dfs -mkdir /user
 master-node$ hdfs dfs -copyFromLocal ~/spark-examples/test.txt /user/test.txt
-Start the Spark shell
+
+## Start the Spark shell
 Run the following to start the REPL. master-hostname refers to the hostname of your master node. You can find the hostname of your master node with the following command.
 master-node$ hostname
 ip-172-31-8-228
@@ -130,7 +134,8 @@ Note that you can track this job using the WebUI at master-public-dns:4040
 
 
 You can enter CTRL + C to exit the REPL.
-Writing a Spark standalone application
+
+# Writing a Spark standalone application
 Playing with the spark shell is great for prototyping, but normally an application is preferred such that it can periodically run and update values in databases. We will now run through an example which will involve performing some cleaning of the data. We will be writing the application in Scala, compile the code into a jar and then submit it to Spark. This current example also assumes that you have Hadoop installed on the cluster.
 
 First download the dataset from the Google Drive link to your local machine:
