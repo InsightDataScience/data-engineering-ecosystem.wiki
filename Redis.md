@@ -42,6 +42,7 @@ Start Redis server
 
 You can interact with Redis through a Python client by installing the following package
 
+    node$ sudo apt-get install python-pip
     node$ sudo pip install redis
 
 We can test out the installation and connection to the Redis server with the following:
