@@ -90,27 +90,29 @@ Change bolded text in
 /usr/local/kafka/config/server.properties
 </blockquote></b>
 
-\############################# Server Basics #############################
-\# The id of the broker. This must be set to a unique integer for each broker.
-broker.id=**0** 
+############################# Server Basics #############################
+# The id of the broker. This must be set to a unique integer for each broker.
+broker.id=<b>0</b> 
 <blockquote><b>
 increment this number for each node. e.g. If you are on the first node broker.id=0, if you’re on the second node broker.id=1 and so on.
 </blockquote></b>
 
-\############################# Socket Server Settings #########################
+############################# Socket Server Settings #########################
 …
 …
 …
-\# Zookeeper connection string (see zookeeper docs for details).
-\# This is a comma separated host:port pairs, each corresponding to a zk
-\# server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".
-\# You can also append an optional chroot string to the urls to specify the
-\# root directory for all kafka znodes.
+# Zookeeper connection string (see zookeeper docs for details).
+# This is a comma separated host:port pairs, each corresponding to a zk
+# server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".
+# You can also append an optional chroot string to the urls to specify the
+# root directory for all kafka znodes.
 zookeeper.connect=**localhost:2181**    
-> change this to a list of zookeeper node addresses with the zookeeper port. 
+<blockquote><b>
+change this to a list of zookeeper node addresses with the zookeeper port.
+</blockquote></b> 
 e.g. <public_dns_1>:2181,<public_dns_2>:2181,<public_dns_3>:2181
 
-\# Timeout in ms for connecting to zookeeper
+# Timeout in ms for connecting to zookeeper
 …
 …
 …
@@ -119,11 +121,13 @@ Setup JMX port in /usr/local/kafka/bin/kafka-server-start.sh
 <pre>
 <b>node</b>:~$ sudo nano /usr/local/kafka/bin/kafka-server-start.sh 
 
-> Add the following on the top of the file after all the comments
+<blockquote><b>
+Add the following on the top of the file after all the comments
+</blockquote></b>
 
-\# …
-\# …
-\# …
+# …
+# …
+# …
 
 export JMX_PORT=${JMX_PORT:-9999}
 …
@@ -168,7 +172,9 @@ Next let’s publish some messages on a different node.
 
 [2015-05-19 23:45:37,947] WARN Property topic is not valid (kafka.utils.VerifiableProperties)
 …
-> Now enter the following text and press enter
+<blockquote><b>
+Now enter the following text and press enter
+</blockquote></b>
 
 This is my first message!
 </pre>
@@ -232,24 +238,28 @@ Java 8
 <pre>
 <b>node</b>:~$ git clone https://github.com/yahoo/kafka-manager.git
 
-> Change the conf file in kafka-manager/conf/application.conf
+<blockquote><b>
+Change the conf file in kafka-manager/conf/application.conf
+</blockquote></b>
 
 <b>node</b>:~$ nano ./kafka-manager/conf/application.conf
-> Modify the bolded text
+<blockquote><b>
+Modify the bolded text
+</blockquote></b>
 
 …
 …
 …
 
-\# Secret key
-\# ~~~~~
-\# The secret key is used to secure cryptographics functions.
-\# If you deploy your application to several instances be sure to use the same key!
+# Secret key
+# ~~~~~
+# The secret key is used to secure cryptographics functions.
+# If you deploy your application to several instances be sure to use the same key!
 application.secret="changeme"
 application.secret=${?APPLICATION_SECRET}
 
-\# The application languages
-\# ~~~~~
+# The application languages
+# ~~~~~
 application.langs="en"
 …
 …
@@ -259,8 +269,10 @@ logger.application=DEBUG
 
 kafka-manager.zkhosts=**"kafka-manager-zookeeper:2181"**
 
-> change this to a list of zookeeper node addresses with the zookeeper port. 
+<blockquote><b>
+change this to a list of zookeeper node addresses with the zookeeper port. 
 e.g. <public_dns_1>:2181,<public_dns_2>:2181,<public_dns_3>:2181
+</blockquote></b>
 
 kafka-manager.zkhosts=${?ZK_HOSTS}
 pinned-dispatcher.type="PinnedDispatcher"
@@ -275,14 +287,17 @@ This will generate a zip file which will be in **/home/ubuntu/kafka-manager/targ
 <pre>
 <b>node</b>:~$ cd /home/ubuntu/kafka-manager/target/universal/
 node:~$ sudo mv kafka-manager-1.3.0.4.zip /usr/local/
-> Install zip if the system doesn’t have zip installed 
+<blockquote><b>
+Install zip if the system doesn’t have zip installed 
+</blockquote></b>
 
 <b>node</b>:~$ sudo apt-get install zip
 <b>node</b>:~$ unzip /usr/local/kafka-manager-1.3.0.4.zip -d .
 <b>node</b>:~$ sudo mv ./kafka-manager-* /usr/local/kafka-manager
 <b>node</b>:~$ nano ~/.profile
-> Add this at the bottom
-
+<blockquote><b>
+Add this at the bottom
+</blockquote></b>
 …
 …
 
@@ -291,7 +306,9 @@ export KAFKA_MANAGER_HOME=/usr/local/kafka-manager
 <b>node</b>:~$ . ~/.profile
 <b>node</b>:~$ $KAFKA_MANAGER_HOME/bin/kafka-manager -Dhttp.port=9001
 
-> Note that we start on port 9001 because the default port is likely already bound by one of the other technologies we've setup.
+<blockquote><b>
+Note that we start on port 9001 because the default port is likely already bound by one of the other technologies we've setup.
+</blockquote></b>
 </pre>
 You can check the UI on **\<public-dns>:9001**
 It will look as follows:

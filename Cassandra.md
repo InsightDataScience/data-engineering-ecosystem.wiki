@@ -7,9 +7,7 @@ Cassandra delivers continuous availability, linear scalability, and operational 
 An AWS cluster of 3 nodes or more
 
 # Dependencies
-Java 8 is required for Cassandra 3.0
-
-Install Java if it isn’t installed on all nodes:
+Java 8 is required for Cassandra 3.0. Install Java, if it isn’t installed, on all nodes:
 
     node:~$ sudo add-apt-repository ppa:webupd8team/java
     node:~$ sudo apt-get update
@@ -24,12 +22,12 @@ We will grab the Cassandra 3.0.8 version and save it to a Downloads folder. Next
     any-node:~$ sudo mv ~/Downloads/dsc-cassandra-* /usr/local/cassandra
     any-node:~$ nano ~/.profile
 
-Add the following for the Cassandra environment variables
+Add the following Cassandra environment variables to your `.profile`.
 
     export CASSANDRA_HOME=/usr/local/cassandra
     export PATH=$PATH:$CASSANDRA_HOME/bin
 
-Then source the file:
+Then source `.profile`:
 
     any-node:~$ . ~/.profile
 
@@ -37,7 +35,7 @@ Then source the file:
 
 If the Cassandra cluster is within the same AWS region the configuration file will be essentially the same across all nodes. 
 
-For the purposes of this set-up, designate one of your nodes the "seed." So for your cluster, the configuration file on each node will have the same <seed-private-ip> but the <local-private-ip> should be set to the private IP address for that node. The following shows the fields to change for each Cassandra configuration file
+For the purposes of this set-up, designate one of your nodes the "seed." So for your cluster, the configuration file on each node will have the same &lt;seed-private-ip&gt; but the &lt;local-private-ip&gt; should be set to the private IP address for that node. The following shows the fields to change for each node's Cassandra configuration file:
 
     any-node:~$ sudo nano /usr/local/cassandra/conf/cassandra.yaml
 
@@ -183,7 +181,7 @@ We can now start the Cassandra cluster starting with the seed node you chose. Th
 
     any-node:~$ cassandra
 
-After all nodes have started the Cassandra service, you can check the Cassanda ring with the following command:
+After all nodes have started the Cassandra service, you can check the Cassandra ring with the following command:
 
     any-node:~$ nodetool status
 
@@ -193,7 +191,7 @@ Removing a Cassandra node is quite simple using the nodetool. First we need to k
 
     any-node:~$ nodetool status
 
-![](data-engineering-devs/img/cassandra/cassandra1.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/img/cassandra/cassandra1.png)
 
 The Status of the node is on the left most column. We can see that the last node shows DN which means it is down. We will use the Host ID to remove this from the cluster
 
@@ -201,7 +199,7 @@ The Status of the node is on the left most column. We can see that the last node
 
 Afterwards you can check the nodes in the ring again. The data should now be redistributed amongst the remaining nodes.
 
-![](data-engineering-devs/img/cassandra/cassandra2.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/img/cassandra/cassandra2.png)
 
 # Getting started with Cassandra 
 
