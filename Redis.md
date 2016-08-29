@@ -2,7 +2,7 @@
 
 Redis is an open source, BSD licensed, advanced key-value cache and store. It is often referred to as a data structure server since keys can contain strings, hashes, lists, sets, sorted sets, bitmaps and hyperloglogs. Deployment on a cluster involves modifying the redis.config file. Redis uses a sharded strategy with replication. 
 
-Each node:port can be the master or the replica of a shard. Since the default number of masters is minimum of 3, having a single replica would mean that we would need at least 6 nodes to run Redis distributed. Theoretically you can have a node take care of two shards, by having both shards go to different ports. If anyone wishes to deploy Redis distributed, please come talk to me about it.
+Each node:port can be the master or the replica of a shard. Since the default number of masters is minimum of 3, having a single replica would mean that we would need at least 6 nodes to run Redis distributed. Theoretically, you can have a node take care of two shards, by having both shards go to different ports. 
 
 #Setup Redis
 Redis will be installed on a single node.
@@ -35,6 +35,7 @@ Compile the Redis source files
     node$ sudo make
 
 Start Redis server
+
     node$ sudo $REDIS_HOME/src/redis-server $REDIS_HOME/redis.conf &
 
 #Python Redis Client
