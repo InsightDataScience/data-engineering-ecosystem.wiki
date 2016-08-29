@@ -38,7 +38,7 @@ The partitions in the log serve several purposes. First, they allow the log to s
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/kafka/producer_consumer.png)
 
-## A very simple use case-
+## Simple use case
 Consider that we are using Twitter data and we are interested in two specific hashtags - #stream (for stream processing) and #batch (for batch processing). The producer in this case would be a program that we write that collects tweets with these hashtags from Twitter API. The producer (program) will connect to the Kafka brokers and send the messages (tweets) to a particular topic. Now, say that we want to keep the tweets with the two hashtags independent of each other and that we have different consumers for each. For which, we create two topics in Kafka: topic-stream and topic-batch. 
 
 Say we want all the tweets from #stream consumed in the order they arrive from the producer, for which we create only one partition and we will have a stream processing technology as a consumer (Storm or Spark Streaming) to consume messages from topic topic-stream. 
