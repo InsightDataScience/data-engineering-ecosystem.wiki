@@ -25,6 +25,7 @@
 
 * [Cassandra](https://github.com/InsightDataScience/data-engineering-devs/wiki/Cassandra)
 * [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/elasticsearch)
+* [Redis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Redis)
 
 ##Other
 
