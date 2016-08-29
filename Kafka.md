@@ -1,3 +1,13 @@
+# Table of Contents
+1. [Introduction](#introduction)
+2. [Simple Use Case](#simple-use-case)
+3. [Requirements](#requirements)
+4. [Dependencies](#dependencies)
+5. [Install Kafka](#install-kafka)
+6. [Configure Kafka](#configure-kafka)
+7. [Check Kafka Configuration](#check-kafka-configuration)
+8. [Kafka Manager](#kafka-manager)
+
 # Introduction
 Kafka is one of the most popular ingestion technologies (quickly becoming an industry standard now). It is a publish-subscribe message passing system in which the elementary unit of transmission is a single message. Messages are the smallest unit of data sent to Kafka. Basic messaging terminology is as follows-
 
@@ -72,15 +82,20 @@ We will grab the kafka 0.8.2.1 version and save it to a Downloads folder. Next w
 </pre>
 
 ## Configure Kafka
+
 The broker ID must be specified in the Kafka configuration file along with the Zookeeper servers.
 <pre>
-> Change bolded text in 
+<blockquote><b> 
+Change bolded text in 
 /usr/local/kafka/config/server.properties
+</blockquote></b>
 
 \############################# Server Basics #############################
 \# The id of the broker. This must be set to a unique integer for each broker.
 broker.id=**0** 
-> increment this number for each node. e.g. If you are on the first node broker.id=0, if you’re on the second node broker.id=1 and so on.
+<blockquote><b>
+increment this number for each node. e.g. If you are on the first node broker.id=0, if you’re on the second node broker.id=1 and so on.
+</blockquote></b>
 
 \############################# Socket Server Settings #########################
 …
