@@ -65,5 +65,173 @@ becomes 1 when [modded](https://en.wikipedia.org/wiki/Modulo_operation) by 3 (fo
 
 3. <b>Reducer</b> - This is the important “business logic” of the Reduce Phase where a user-defined Reduce function is applied to the key-value pairs.  Specifically the reduce function groups, filters, or aggregates the key-value pairs.  In our example, any duplicate words on a given machine will be summed up, so (Make, 1) and (Make, 1) will be reduced to just (Make, 2).  Note that in this example, this is the exact same code as the Combiner, but now all of the same keys are guaranteed to be on the same machines from the Partition and Shuffle phases.
 
-
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr8.png)
+
+4. <b>Output Format</b> - Finally, the output format sorts all the key-value pairs from each machine and writes them to HDFS.  While the Output Format can be customized, the default is to list all the keys on a newline with the values separated by a tab.  Note that sorting all the keys is much simpler since the keys are already sorted on each machine. 
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr9.png)
+
+We’re now ready to look at the WordCount MapReduce in Hadoop’s native language, Java.  There are three components: the driver, the mapper, and the reducer; the rest will be taken care of by Hadoop.  
+
+Below is the standard MapReduce [code for WordCount.java](https://github.com/InsightDataScience/hadoop/blob/trunk/hadoop-mapreduce-project/hadoop-mapreduce-examples/src/main/java/org/apache/hadoop/examples/WordCount.java).
+
+Driver:
+We’ll start with the simplest part, the driver, which is mostly generic, boiler-plate code that configures the various parts of the MapReduce job.
+
+First is some standard Java and Hadoop libraries:
+
+    import java.io.IOException;
+    import java.util.StringTokenizer;
+
+    import org.apache.hadoop.conf.Configuration;
+    import org.apache.hadoop.fs.Path;
+    import org.apache.hadoop.io.IntWritable;
+    import org.apache.hadoop.io.Text;
+    import org.apache.hadoop.mapreduce.Job;
+    import org.apache.hadoop.mapreduce.Mapper;
+    import org.apache.hadoop.mapreduce.Reducer;
+    import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+    import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+    import org.apache.hadoop.util.GenericOptionsParser;
+
+Note the 2nd and 3rd to last lines are where the standard `InputFormat` (for the `RecordReader`) and `OutputFormat` are set.  Next we’ll look at the beginning of the `WordCount` class:
+
+    public class WordCount {
+
+      public static class TokenizerMapper 
+           extends Mapper<Object, Text, Text, IntWritable>{
+      }
+  
+      public static class IntSumReducer 
+           extends Reducer<Text,IntWritable,Text,IntWritable> {
+      }
+
+These are place holders for the Mapper and Reducer functions, we’ll return to them later.  The next part of the driver is beginning the `main` function, which will read in the command line arguments and give usage instructions.
+
+    public static void main(String[] args) throws Exception {
+        Configuration conf = new Configuration();
+        String[] otherArgs = new GenericOptionsParser(conf, args).getRemainingArgs();
+        if (otherArgs.length < 2) {
+          System.err.println("Usage: wordcount <in> [<in>...] <out>");
+          System.exit(2);
+    }
+
+The rest of the driver creates a Job configuration where the jar, mapper, combiner, reducer, and output key-value classes are set.
+
+    Job job = new Job(conf, "word count");
+    job.setJarByClass(WordCount.class);
+    job.setMapperClass(TokenizerMapper.class);
+    job.setCombinerClass(IntSumReducer.class);
+    job.setReducerClass(IntSumReducer.class);
+    job.setOutputKeyClass(Text.class);
+    job.setOutputValueClass(IntWritable.class);
+    for (int i = 0; i < otherArgs.length - 1; ++i) {
+      FileInputFormat.addInputPath(job, new Path(otherArgs[i]));
+    }
+    FileOutputFormat.setOutputPath(job,
+      new Path(otherArgs[otherArgs.length - 1]));
+    System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+    }
+
+Note that the Mapper is set to the `TokenizerMapper` class and both the Combiner and Reducer are set to the same `IntSumReduce` class.  These are the names for the Mapper and Reducer classes that we’ll write below.  This is also where we specify that the output key-value pairs will be a `Text` and `IntWritable`, corresponding to pairs like (Make, 1).  The last few lines specify that the output will be written to the location specified at the end of the command line.
+
+<i>Note: Hadoop uses a special class known as Writables for some of its variables. The advantages of Writables are not important at this level, so it is fine to consider an IntWritable as the Hadoop version of an Int.</i>
+
+We’re now ready to look at the content of the Mapper class from above:
+
+    public static class TokenizerMapper 
+       extends Mapper<Object, Text, Text, IntWritable>{
+    }
+
+This class extends the more general Mapper class and has the following syntax:
+<pre>
+Mapper&lt;(input key class)(input value class)(output key class)(output value class)&gt;
+</pre>
+
+where the input is from the `RecordReader` and the output is from the Mapper (i.e. the intermediate key-value pairs).  The input key is usually left as a generic `Object`, and the value is `Text` because it contains a line like “Get everyone out”.  The output key is `Text` because it’s a word like “everyone” and the output value is an `IntWritable`, specifically 1.
+
+The entire content of the Mapper class fits in a few lines:
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text word = new Text();
+      
+    public void map(Object key, Text value, Context context
+                    ) throws IOException, InterruptedException {
+      StringTokenizer itr = new StringTokenizer(value.toString());
+      while (itr.hasMoreTokens()) {
+        word.set(itr.nextToken());
+        context.write(word, one);
+      }
+    }
+
+First, a static `IntWritable` with the value 1 is initialized (for the value of the pairs), then a word variable is created to hold each word.  In the map function, each word is tokenized (i.e. segmented) until the all the words have been processed.  The special context variable is used for writing to an actual file; the last line writes the intermediate key-value pair (word, one) to a file.
+
+The last remaining part is the Reducer class:
+
+    public static class IntSumReducer 
+       extends Reducer<Text,IntWritable,Text,IntWritable> {
+    }
+
+which has a similar syntax as the Mapper except the first two are the classes for the intermediate key-value pair [e.g. (Get, 1)], and the last two are the classes for the output key-value pair to the `OutputFormat` [e.g. (Who, 2)].  The contents of the Reducer class are:
+
+    private IntWritable result = new IntWritable();
+
+    public void reduce(Text key, Iterable<IntWritable> values, 
+                       Context context
+                       ) throws IOException, InterruptedException {
+      int sum = 0;
+      for (IntWritable val : values) {
+        sum += val.get();
+      }
+      result.set(sum);
+      context.write(key, result);
+    }
+
+It begins by initializing the `result` variable to hold the final word count for the various words.  Then the reduce function simply sums up the values for each key and finishes by writing the corresponding (key, result) to a file with the context variable.
+
+<pre>
+Note: The majority of the code is boiler-plate that repeats for most MapReduce programs; the “business logic” is contained in a couple lines.  You can get around this by using higher-level technologies like Pig, Hive, and Scalding, but it’s nice to be familiar with a few  low-level examples.  You can find many more examples that will help you learn Java MapReduce by looking at [MapReduce Design Patterns](http://shop.oreilly.com/product/0636920025122.do).
+</pre>
+
+#Running the word count example
+
+You can run the word count example jar (this assumes that you have installed Hadoop on your node and have uploaded the Who.txt in the examples directory):
+
+    $namenode: hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordcount /examples/ /examples/word_count_example_output
+
+You should see 93 bytes written at the end of the output.  If so, view the resulting file with:
+
+    $namenode: hdfs dfs -cat /examples/word_count_example_output/part-r-00000
+
+You should see the same output as below.
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr10.png)
+
+#Job History Tracker for Troubleshooting
+
+You can also see the JobHistory (assuming you started YARN and the JobHistory Server from the Hadoop Intro Dev) by going to port 8088 of your NameNode’s Public DNS on your browser
+
+    NameNode-Public-DNS:8088
+
+This is really useful for troubleshooting jobs that don’t work.
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr11.png)
+
+#Alternatives to Hadoop MR
+Most data engineers never write low-level Java MapReduce code because, as you saw, there is so much boilerplate code to do simple task.  Luckily there are many alternatives available, a few are listed below:
+
+##Pig
+Pig is a high-level language that resemble Python in many ways.  It’s very useful for cleaning data and we’ll be learning more about it in the next Dev.
+
+##Hive
+Hive is a high-level language that resembles SQL, albeit with a few less features in its Hive Query Language (HQL).  It’s very useful for cleaning and processing structured, tabular data and we’ll be learning more about it in a future Dev.
+
+##Hadoop Streaming (Piping)
+Hadoop Streaming (which is NOT real-time like Spark Streaming) is a tool that allows you to write the Map and Reduce functions in any language.  The only constraint is that the input and output have to be simple text, much like piping in a Bash terminal.
+
+##Cascalog and JCascalog
+Cascalog and JCascalog are higher-level libraries written in Clojure and Java respectively by Nathan Marz.  They offer a simpler way to think about MapReduce jobs and are described in detail in Chapters 6 and 7 of Nathan Marz’s Big Data book.
+
+##Cascading and Scalding
+Cascading is a high level tool for reducing boiler-plate code, written in Java.  Scalding is an extension on top of Cascading that allows developers to use Scala rather than Java.  You can learn more about them [here](http://www.cascading.org/).
