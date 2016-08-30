@@ -100,7 +100,7 @@ You should see an output with the Spark ASCII art and ending with the scala> or 
 Note: The Spark REPL interprets file paths from the directory that you launched from, which is why we changed to the HOME(a.k.a. ~) directory before launching.  If you’re in a different directory, modify the file path accordingly or use CTRL + d to exit, change directories and launch the REPL again.  However, keep in mind that all values and variables are lost when you restart the REPL.
 
 You can also go to `master-public-dns:4040` and check to see that you have the expected number of executors while running the Spark shell
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_executor_uis.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_executors_ui.png)
 
 We can now write WordCount in Scala or Python by executing three concise commands:
 ```
