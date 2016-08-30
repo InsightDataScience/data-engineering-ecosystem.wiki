@@ -11,10 +11,12 @@
 
 * [HDFS](https://github.com/InsightDataScience/data-engineering-devs/wiki/HDFS)
 * [S3](https://github.com/InsightDataScience/data-engineering-devs/wiki/AWS-Simple-Storage-Service-(S3))
+* [Alluxio](https://github.com/InsightDataScience/data-engineering-devs/wiki/Alluxio)
 
 ##Batch Processing
 
 * [Hadoop Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/hadoop-intro)
+* [Hive](https://github.com/InsightDataScience/data-engineering-devs/wiki/hive)
 * [Spark Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-intro)
 * [Presto](https://github.com/InsightDataScience/data-engineering-devs/wiki/presto)
 
