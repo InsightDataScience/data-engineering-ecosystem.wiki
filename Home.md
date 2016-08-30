@@ -12,9 +12,9 @@ This contains documentation for different technologies - these documents will be
 **Ingestion**
 
 * [Kafka](Kafka)
-* [Kafka - Advanced](kafka-advanced)
-* [Camus](#camus)
-* [Secor](#secor)
+* [Kafka - Advanced](Kafka-advanced)
+* [Camus](Camus)
+* [Secor](Secor)
 
 **File Systems**
 
