@@ -1,5 +1,3 @@
-# Neo4j
-
 Native graph databases provide a flexible and efficient way to store and query complex graph relations.
 The tutorial below was executed on an Ubuntu Server 14.04 LTS.
 
