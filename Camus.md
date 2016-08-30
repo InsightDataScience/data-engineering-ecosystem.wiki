@@ -43,9 +43,9 @@ Here we set up the HDFS path and configure the Kafka broker ports
 <b>node</b>:~$ cd /usr/local/camus/camus-example/src/main/resources/
 <b>node</b>:~$ vim camus.properties
 <blockquote><b>
-Change bolded text in 
+Change bolded italic text in 
 /usr/local/camus/camus-example/src/main/resources/camus.properties
-</blockuote></b>
+</b></blockquote>
 ############################################################################
 …
 …
@@ -53,15 +53,15 @@ Change bolded text in
 
 # final top-level data output directory, sub-directory will be dynamically created for each topic pulled
 
-etl.destination.path=<b>hdfs://<HDFS-namenode-public-dns>:9000/camus/topics</b>
+etl.destination.path=<b><i>hdfs://<HDFS-namenode-public-dns>:9000/camus/topics </i></b>
 
 # HDFS location where you want to keep execution files, i.e. offsets, error logs, and count files
 
-etl.execution.base.path=<b>hdfs://<HDFS-namenode-public-dns>:9000/camus/exec</b>
+etl.execution.base.path=<b><i>hdfs://<HDFS-namenode-public-dns>:9000/camus/exec </i></b>
 
 # where completed Camus job output directories are kept, usually a sub-dir in the base.path
 
-etl.execution.history.path=<b>hdfs://<HDFS-namenode-public-dns>:9000/camus/exec/history</b>
+etl.execution.history.path=<b><i>hdfs://<HDFS-namenode-public-dns>:9000/camus/exec/history </i></b>
 …
 …
 <blockquote><b>
@@ -72,14 +72,14 @@ Comment the following line
 <blockquote><b>
 Add the following two lines 
 </blockquote></b>
-<b>camus.message.decoder.class=com.linkedin.camus.etl.kafka.coders.JsonStringMessageDecoder</b>
+<b><i>camus.message.decoder.class=com.linkedin.camus.etl.kafka.coders.JsonStringMessageDecoder </i></b>
 
-<b>etl.record.writer.provider.class=com.linkedin.camus.etl.kafka.common.StringRecordWriterProvider</b>
+<b><i>etl.record.writer.provider.class=com.linkedin.camus.etl.kafka.common.StringRecordWriterProvider </i></b>
 …
 …
 …
-<b>kafka.brokers=</b>
-</blockquote></b>
+<b><i>kafka.brokers= </i></b>
+<blockquote><b>
 add a list of kafka broker node addresses with the kafka port.
 e.g. kafka.brokers=<public_dns_1>:9092,<public_dns_2>:9092,<public_dns_3>:9092 
 No spaces between the commas or ‘=’ sign
@@ -87,7 +87,7 @@ No spaces between the commas or ‘=’ sign
 …
 …
 …
-etl.output.codec=<b>gzip</b>
+etl.output.codec=<b><i>gzip</i></b>
 </pre>
 After the configuration file is set, we need to have the camus jar and log4j.xml in hadoop’s path.
 <pre>
