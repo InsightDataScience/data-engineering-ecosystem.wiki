@@ -27,7 +27,7 @@ This contains documentation for different technologies - these documents will be
 * [Hadoop Intro](hadoop-intro)
 * Hadoop MapReduce
 * [Hive](hive)
-* Pig
+* [Pig](pig)
 * [Spark Intro](spark-intro)
 * [Presto](presto)
 
