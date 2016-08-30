@@ -90,7 +90,7 @@ done
 
 call the script with the following:
 <pre>
-<b>localhost</b>:~$ bash spawn\_kafka_streams.sh <b>&lt;KAFKA\_BROKER\_PUBLIC\_IP&gt; &lt;NUM\_SPAWNS&gt; &lt;SESSION\_NAME&gt;</b>
+<b>localhost</b>:~$ bash spawn_kafka_streams.sh <b>&lt;KAFKA_BROKER_PUBLIC_IP&gt; &lt;NUM_SPAWNS&gt; &lt;SESSION_NAME&gt;</b>
 
 e.g. 
 <b>localhost</b>:~$ bash spawn_kafka_streams.sh 52.26.67.30 8 k1
@@ -101,7 +101,7 @@ If you want to see your existing sessions you can type the following
 </pre>
 You can attach to a tmux session with the following command
 <pre>
-<b>localhost</b>:~$ tmux a -t <b>&lt;SESSION\_NAME&gt;:&lt;WINDOW\_NAME&gt;</b>
+<b>localhost</b>:~$ tmux a -t <b>&lt;SESSION_NAME&gt;:&lt;WINDOW_NAME&gt;</b>
 
 e.g.
 <b>localhost</b>:~$ tmux a -t k1
