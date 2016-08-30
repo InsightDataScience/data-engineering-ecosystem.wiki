@@ -15,10 +15,11 @@ Hadoop (must have run the following start-dfs.sh, start-yarn, mr-jobhistory-daem
 This installation process only needs to be executed on the Master/Namenode.
 
 We will grab the pig 0.14.0 version and save it to a Downloads folder. Next we will install it into our /usr/local directory and rename the folder to simply ‘pig’
+```
 namenode:~$ wget http://mirror.tcpdiag.net/apache/pig/pig-0.14.0/pig-0.14.0.tar.gz -P ~/Downloads
 namenode:~$ sudo tar zxvf ~/Downloads/pig-*.tar.gz -C /usr/local
 namenode:~$ sudo mv /usr/local/pig-* /usr/local/pig
-
+```
 Set Environment Variables
 We will next add the Pig environment variables in the ~/.profile
 ```
