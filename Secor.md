@@ -1,4 +1,10 @@
 # Table of Contents
+1. [Introduction](#introduction)
+2. [Requirements](#requirements)
+3. [Dependencies](#dependencies)
+4. [Clone Secor](#clone-secor)
+5. [Configure Secor](#configure-secor)
+6. [Run Secor](#run-secor)
 
 # Introduction
 [Secor](https://github.com/pinterest/secor) is a horizontally scalable consumer service, written in Java, developed by Pinterest to consume and upload Kafka messages to S3, Google Cloud Storage or OpenStack Swift. For the purposes of the program, this tutorial will go through configuring Secor for S3.
