@@ -100,7 +100,7 @@ You should see an output with the Spark ASCII art and ending with the scala> or 
 Note: The Spark REPL interprets file paths from the directory that you launched from, which is why we changed to the HOME(a.k.a. ~) directory before launching.  If you’re in a different directory, modify the file path accordingly or use CTRL + d to exit, change directories and launch the REPL again.  However, keep in mind that all values and variables are lost when you restart the REPL.
 
 You can also go to `master-public-dns:4040` and check to see that you have the expected number of executors while running the Spark shell
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_executor_ui.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_executor_uis.png)
 
 We can now write WordCount in Scala or Python by executing three concise commands:
 ```
@@ -129,10 +129,11 @@ You may have noticed that reading the file in and performing the flatmap on the 
 
 Your output should look like the following:
 Scala              Python
+
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/scala_output.png) ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/python_output.png)        
 
 Note that you can track this job using the WebUI at master-public-dns:4040
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_job_ui.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_jobs_ui.png)
 
 You can enter CTRL + C to exit the REPL.
 
@@ -264,4 +265,5 @@ master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00000
 master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00001
 ```
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/price_output2.png)
+
 We can see here that the date times have been changed to 30 minute windows and the price is now a floating point number. Volume is larger resulting in the sum of all traded volume in these time periods.
