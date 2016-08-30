@@ -116,9 +116,9 @@ Detaching from a session can be done with the following
 Ctrl-b d    detach from session
 ```
 If you wish to kill all producers spawned in the tmux session you can call the following
-```
+<pre>
 <b>localhost</b>:~$ tmux kill-session -t <SESSION_NAME>
-```
+</pre>
 We can now monitor keyed messages on all 4 nodes
 <pre>
 <b>node1</b>:~$ /usr/local/kafka/bin/kafka-simple-consumer-shell.sh --broker-list localhost:9092 --topic price_data_part4 --partition <b>0</b>
