@@ -37,8 +37,11 @@ namenode:~$ . ~/.profile
 # Bring up WebUIs
 Let’s open the WebUI to view the Hadoop cluster and the jobs that are submitted to the cluster. This can be viewed at `public_dns_of_namenode:8088`. The UI should look like the following:
 
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/pig/pig_web_ui.png)
 
 We should also view the job history UI to see previous MapReduce jobs that we’ve run on the cluster. This can be seen at `public_dns_of_namenode:19888`. It should look like the following:
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/pig/pig_job_history.png)
 
 The example shows jobs that have been run, but if this is your first time, there should be no Retired Jobs in the Job History WebUI. We will now run through an example of writing a Pig script to compute some aggregate functions on a sample dataset.
 
@@ -114,6 +117,8 @@ While the job is running you can go to public_dns_of_namenode:8088 and view the 
 ```
 namenode:~$ hdfs dfs -cat /user/price_data_output_pig/part-r-00000
 ```
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/pig/pig_output.png)
+
 We can see here that the date times have been changed to 30 minute windows and the price is now a floating point number. Volume is larger resulting in the sum of all traded volume in these time periods.
 
 Bonus: How do the run times compare between Pig and Hive? How about ease of programming.
