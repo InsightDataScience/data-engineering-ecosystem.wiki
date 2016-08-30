@@ -62,10 +62,7 @@ Start Spark on master
 master-node$ $SPARK_HOME/sbin/start-all.sh
 ```
 You can check if your standalone cluster is up and running by checking the WebUI at master-public-dns:8080. The webpage should look like the following. Be sure the number of workers available matches what you expect. The example below is a cluster of 4 nodes with 3 acting as workers.
-
-
-
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_master_ui.png)
 
 # Word Count problem with the spark-shell REPL on the master node
 ## Make example text file and load it onto HDFS
@@ -74,12 +71,12 @@ master-node$ mkdir ~/spark-examples
 master-node$ nano ~/spark-examples/test.txt
 ```
 and insert the following text:
-
+```
 Alice sits drowsily by a riverbank, bored by the book her older sister reads to her.
 Out of nowhere, a White Rabbit runs past her, fretting that he will be late.
 The Rabbit pulls a watch out of his waistcoat pocket
 and runs across the field and down a hole.
-
+```
 We can now copy this onto HDFS so all the worker nodes can access the file. If the user folder has not been created yet, please make it on HDFS
 ```
 master-node$ hdfs dfs -mkdir /user
@@ -103,6 +100,7 @@ You should see an output with the Spark ASCII art and ending with the scala> or 
 Note: The Spark REPL interprets file paths from the directory that you launched from, which is why we changed to the HOME(a.k.a. ~) directory before launching.  If you’re in a different directory, modify the file path accordingly or use CTRL + d to exit, change directories and launch the REPL again.  However, keep in mind that all values and variables are lost when you restart the REPL.
 
 You can also go to `master-public-dns:4040` and check to see that you have the expected number of executors while running the Spark shell
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_executor_ui.png)
 
 We can now write WordCount in Scala or Python by executing three concise commands:
 ```
@@ -131,11 +129,10 @@ You may have noticed that reading the file in and performing the flatmap on the 
 
 Your output should look like the following:
 Scala              Python
-        
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/scala_output.png) ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/python_output.png)        
 
 Note that you can track this job using the WebUI at master-public-dns:4040
-
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_job_ui.png)
 
 You can enter CTRL + C to exit the REPL.
 
@@ -262,9 +259,9 @@ master-node:~$ hdfs dfs -ls /user/price_data_output_scala
 
 The output for this dataset should look somewhat similar to the following by executing the following command:
 master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00000
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/price_output.png)
 ```
 master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00001
 ```
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/price_output2.png)
 We can see here that the date times have been changed to 30 minute windows and the price is now a floating point number. Volume is larger resulting in the sum of all traded volume in these time periods.
