@@ -128,7 +128,8 @@ The second command creates a value named counts that creates the key-value pairs
 You may have noticed that reading the file in and performing the flatmap on the RDD was fairly fast to execute. Spark actually perform lazy evaluations which means it will not actually compute the output until a specific action is performed. Most of the functions in Spark can be classified as either a transformation or an action. When you pipe transformations together, such as flatmap and reduce, you are in fact creating a Directed Acyclic Graph (DAG) for the tasks to be performed. It is only when you call a function such as saveAsTextFile or collect that Spark will perform the full operation and send the data through the DAG. The purpose for this is that Spark will do its best to optimize this DAG for performance.
 
 Your output should look like the following:
-Scala              Python
+
+Scala ************* Python *************
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/scala_output.png) ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/python_output.png)        
 
@@ -259,7 +260,9 @@ master-node:~$ hdfs dfs -ls /user/price_data_output_scala
 ```
 
 The output for this dataset should look somewhat similar to the following by executing the following command:
+```
 master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00000
+```
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/price_output.png)
 ```
 master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00001
