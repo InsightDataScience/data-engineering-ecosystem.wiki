@@ -25,7 +25,7 @@ This contains documentation for different technologies - these documents will be
 **Batch Processing**
 
 * [Hadoop Intro](hadoop-intro)
-* Hadoop MapReduce
+* [Hadoop MapReduce](Hadoop-MapReduce)
 * [Hive](hive)
 * [Pig](pig)
 * [Spark Intro](spark-intro)
@@ -41,6 +41,7 @@ This contains documentation for different technologies - these documents will be
 * [Cassandra Dev](cassandra)
 * HBase Dev 
 * [Elasticsearch Dev](elasticsearch)
+* [Neo4j](neo4j)
 * [Redis Dev](Redis)
 
 **Web Framework**
