@@ -1,8 +1,8 @@
 # Increasing throughput for Kafka producer on a single node
 
 # Table of Contents
-1. [Create Kafka Topic](create-kafka-topic)
-2. [Create a Kafka Producer on your local machine](create-a-kafka-producer-on-your-local-machine)
+1. [Create Kafka Topic](#create-kafka-topic)
+2. [Create a Kafka Producer on your local machine](#create-a-kafka-producer-on-your-local-machine)
 
 ## Create Kafka Topic
 First let’s create a topic where all the data will be streamed to. Here we will have a topic with 4 partitions to increase parallelized reads and writes.
