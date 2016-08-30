@@ -26,9 +26,8 @@ Let’s first install the Kafka Python package
 <b>localhost</b>:~$ sudo pip install kafka-python
 </pre>
 
-```python
 Next let’s create a file named kafka_producer.py and paste the following into the file. The current script will provide a ticker that performs a random walk and tag the data with a key. 
-<pre>
+```python
 import random
 import sys
 import six
