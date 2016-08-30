@@ -11,7 +11,7 @@
 
 * [HDFS](https://github.com/InsightDataScience/data-engineering-devs/wiki/HDFS)
 * [S3](https://github.com/InsightDataScience/data-engineering-devs/wiki/AWS-Simple-Storage-Service-(S3))
-* [Tachyon](https://github.com/InsightDataScience/data-engineering-devs/wiki/Tachyon)
+* [Alluxio](https://github.com/InsightDataScience/data-engineering-devs/wiki/Alluxio)
 
 ##Batch Processing
 
