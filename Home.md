@@ -13,8 +13,8 @@ This contains documentation for different technologies - these documents will be
 
 * [Kafka](Kafka)
 * [Kafka - Advanced](kafka-advanced)
-* Camus
-* Secor
+* [Camus](#camus)
+* [Secor](#secor)
 
 **File Systems**
 
