@@ -61,7 +61,7 @@ master-node$ echo <slave-public-dns> | cat >> $SPARK_HOME/conf/slaves
 Start Spark on master
 master-node$ $SPARK_HOME/sbin/start-all.sh
 ```
-You can check if your standalone cluster is up and running by checking the WebUI at master-public-dns:8080. The webpage should look like the following. Be sure the number of workers available matches what you expect. The example below is a cluster of 4 nodes with 3 acting as workers.
+You can check if your standalone cluster is up and running by checking the WebUI at `master-public-dns:8080`. The webpage should look like the following. Be sure the number of workers available matches what you expect. The example below is a cluster of 4 nodes with 3 acting as workers.
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_master_ui.png)
 
 # Word Count problem with the spark-shell REPL on the master node
@@ -133,7 +133,7 @@ Scala ************* Python *************
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/scala_output.png) ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/python_output.png)        
 
-Note that you can track this job using the WebUI at master-public-dns:4040
+Note that you can track this job using the WebUI at `master-public-dns:4040`
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_jobs_ui.png)
 
 You can enter CTRL + C to exit the REPL.
