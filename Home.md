@@ -20,7 +20,7 @@ This contains documentation for different technologies - these documents will be
 
 * [HDFS](HDFS)
 * [AWS S3] (aws-simple-storage-service-(s3))
-* Tachyon
+* [Alluxio](Alluxio)
 
 **Batch Processing**
 
@@ -28,7 +28,7 @@ This contains documentation for different technologies - these documents will be
 * Hadoop MapReduce
 * Hive
 * Pig
-* Spark Intro
+* [Spark Intro](spark-intro)
 * [Presto](presto)
 
 **Stream Processing**
