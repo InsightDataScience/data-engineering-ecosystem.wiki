@@ -20,7 +20,7 @@ namenode:~$ wget http://mirror.tcpdiag.net/apache/pig/pig-0.14.0/pig-0.14.0.tar.
 namenode:~$ sudo tar zxvf ~/Downloads/pig-*.tar.gz -C /usr/local
 namenode:~$ sudo mv /usr/local/pig-* /usr/local/pig
 ```
-Set Environment Variables
+# Set Environment Variables
 We will next add the Pig environment variables in the ~/.profile
 ```
 …
