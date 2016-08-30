@@ -19,10 +19,13 @@ Topic:price_data_part4  PartitionCount:4  ReplicationFactor:2  Configs:
   Topic: price_data_part4 Partition: 2 Leader: 2 Replicas: 2,1 Isr: 2,1
   Topic: price_data_part4 Partition: 3 Leader: 3 Replicas: 3,2 Isr: 3,2
 </pre>
+
 ##Create a Kafka Producer on your local machine
 Let’s first install the Kafka Python package
 <pre>
 <b>localhost</b>:~$ sudo pip install kafka-python
+</pre>
+
 ```python
 Next let’s create a file named kafka_producer.py and paste the following into the file. The current script will provide a ticker that performs a random walk and tag the data with a key. 
 <pre>
@@ -71,6 +74,7 @@ Example:
 1;20140602 22:34:12; 1250.5; 12  
 </pre>
 Let’s now spawn 8 producers from your machine all in parallel. This simulates 8 different data sources. This can be done with the use of tmux. The following script spawn_kafka_streams.sh will help you perform the task. Feel free to tailor this to your use case. This will create a new session that also contains N number of windows based on the argument you send into the script.
+
 ``` bash
 #!/bin/bash
 IP_ADDR=$1
