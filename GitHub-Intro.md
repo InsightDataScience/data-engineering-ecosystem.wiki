@@ -66,9 +66,11 @@ It’s nice to have a credential helper so you only need to enter your Github pa
 Also, you can setup your Git Workspace by following the directions [here](https://www.google.com/url?q=https%3A%2F%2Fwww.udacity.com%2Fcourse%2Fviewer%23!%2Fc-ud775%2Fl-2980038599%2Fm-3333158951&sa=D&sntz=1&usg=AFQjCNF1TCSBblmmqVJSZ9jMysnVZX1XhQ) which would give more context in navigating through a repo and also make your terminal look better. Below is an example of how the Git workspace (and terminal) would look before and after the configuration.
 
 **Before**
+
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git2.png)
 
 **After**
+
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git3.png)
 
 > Pro-tip: If you don’t know where a program (like Git for example) is installed, simply type
@@ -250,6 +252,7 @@ $ git commit -m ‘added my name to the readme’
 $ git push
 
 You can now go to Github and issue a pull request to have your changes incorporated in the main repo. Go back to [https://github.com/InsightDataScience/fork-example.git](https://github.com/InsightDataScience/fork-example.git) and click “Pull Requests” on the right menu:
+
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git9.png)
 
 Click “New pull request”
