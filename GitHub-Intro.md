@@ -116,6 +116,8 @@ You can use the git status command to see what changes are staged and ready to b
 ```
 $ git status
 ```
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git0.png)
+
 Let’s make one more change by creating a csv (comma separated value) called test.csv the that directory using your favorite editor with the following text:
 ```
 1, 2, 3
