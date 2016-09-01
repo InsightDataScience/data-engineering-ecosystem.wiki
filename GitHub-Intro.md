@@ -1,13 +1,39 @@
 ## DEV - GitHub and Git
 
+##### Table of Contents
+1 [Get a GitHub account](#get-account)
+
+2 [Install Git](#install-git)
+   2.1 [MacOSX](#mac)
+   2.2 [Linux - Ubuntu](#linux)
+
+3 [Configuring Git](#configure)
+
+4 [Create a Repo](#create-repo)
+
+5 [Commit a Push](#commit)
+
+6 [Fork our Repo](#fork)
+
+7 [Issue a Pull Request](#pull-request)
+
+8 [Creating a new branch](#new-branch)
+
+9 [Merging the branches](#merge-branch)
+
+10 [Return to a previous version](#return-previous-version)
+
 In this Developmental Setup we’ll be setting up Github and getting used to basic features of Git.  You may be able to skip many parts of this - feel free to help others!
 
+<a name="get-account"/>
 ## Get a GitHub account
 
 Go to [github.com](github.com) and sign up for an account if you don’t already have one (choose the free option and there’s no need to set up an organization.  We’ll be using this account throughout the session, and you’ll eventually show the project repos to Mentor Companies, so make sure everything is presentable (e.g. appropriate account names).  
 
+<a name="install-git"/>
 ## Install Git
 
+<a name="mac"/>
 ### MacOSX
 On OSX 10.9 and above, Git should already be installed.  You can check by opening up a Terminal and typing:
 
@@ -16,6 +42,7 @@ $ git version
 ```
 If you don’t have Git, you can install it as part of the [XCode](https://www.google.com/url?q=https%3A%2F%2Fdeveloper.apple.com%2Fxcode%2Fdownloads%2F&sa=D&sntz=1&usg=AFQjCNGpm5al5_2khOzts-z1davclkteLQ) or directly from the Git [page](http://www.google.com/url?q=http%3A%2F%2Fsourceforge.net%2Fprojects%2Fgit-osx-installer%2Ffiles%2F&sa=D&sntz=1&usg=AFQjCNGzHPzCmKBtw0AO8ZVsV43s6PEIrg) on SourceForge.  For the SourceForge package, just click thru the directions or refer to the README.  If you run into a warning about security, you can get around this by going to System Preferences, then Security & Privacy.
 
+<a name="linux"/>
 ### Linux - Ubuntu
 You should be able to install git thru the apt-get package manager.  Make sure it’s updated by opening up a Terminal and entering:
 ```
@@ -28,6 +55,7 @@ $ sudo apt-get install git
 ```
 > Pro-tip: Don’t forget the apt-cache search command when you don’t know the exact name of the package you want, > and use yum on Fedora systems.
 
+<a name="configure"/>
 ## Configuring Git
 It’s nice to have a credential helper so you only need to enter your Github password once when using a repo.  You can configure this pretty easily by following the directions [here](https://www.google.com/url?q=https%3A%2F%2Fhelp.github.com%2Farticles%2Fcaching-your-github-password-in-git%2F&sa=D&sntz=1&usg=AFQjCNHkrrY0v-Qcx13TUwOvEUhZ06vOYw).  
 
@@ -38,6 +66,7 @@ Also, you can setup your Git Workspace by following the directions [here](https:
 > $ which git
 > in the Terminal (without the $, of course).
 
+<a name="create-repo"/>
 ## Create a Repo
 
 Start by creating a repo from the Github website.  This will just be an example repo that you can delete later if you want.  When you’re creating it, be sure to initialize a README.md file, but don’t worry about a .gitignore or license for now.
@@ -57,6 +86,7 @@ $ git clone <paste your clone URL here>
 ```
 If you use the `ls` (with the `-a` option for hidden files) you should now see a directory with a `README.md` file and a hidden `.git` directory (plus the standard . and .. aliases for the current and parent directories).  The `.git` directory contains all the files used for version control, feel free to explore it, but be careful not to alter any files.
 
+<a name="commit"/>
 ## Commit a Push
 
 Now we can edit the README markdown and push the changes to our repo.  Use your favorite editor (I like Sublime Text 2) to open README.md in your newly cloned directory.  Make the README a little nicer by updating the title, and adding a few of the features seen [here](https://www.google.com/url?q=https%3A%2F%2Fhelp.github.com%2Farticles%2Fmarkdown-basics%2F&sa=D&sntz=1&usg=AFQjCNEoJW67aLDZEqL-_oHXD2iyJt1rKQ).  For example, I added a link to the Insight DE page by adding the following line:
@@ -168,6 +198,7 @@ $ git commit -m “testing my ignore file”
 
 (Note: you could use git add -A instead of git add .)  Git will add only the README.md file.
 
+<a name="fork"/>
 ## Fork our Repo
 
 Now go to [this repo](https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2FInsightDataScience%2Ffork-example&sa=D&sntz=1&usg=AFQjCNHr5_rw_5nz4qkouQWJRt51tSi4VQ) on Github.  You could simply clone the directory by copying the HTTP URL and entering:
@@ -185,6 +216,7 @@ After a few seconds, you can refresh and should see that repo has been transferr
 $ git clone <insert the HTTPS URL for your forked repo>
 ```
 
+<a name="pull-request"/>
 ## Issue a Pull Request
 
 
@@ -215,6 +247,7 @@ You’ll be directed to a new page where you can edit some comments. Click on �
 
 Congratulations, you’ve created a pull request, which the owner of the base fork (ddrum001) will be able to approve. The code changes will then be incorporated into the the base fork ddrum001/fork-example.
 
+<a name="new-branch"/>
 ## Creating a new branch
 
 
@@ -264,6 +297,7 @@ Now, if you go to Github, you can see the 2 branches in the “branch” menu an
 You’ll see different files on the two different branches now.
 
 
+<a name="merge-branch"/>
 ## Merging the branches
 
 Let’s move back to the master branch:
@@ -288,6 +322,7 @@ $ git push
 
 You can that the code has changed on Github too now.
 
+<a name="return-previous-version"/>
 ## Return to a previous version
 
 Use `git log --oneline --graph --all --decorate` to find the commit hash for the version that you want to return to. 
