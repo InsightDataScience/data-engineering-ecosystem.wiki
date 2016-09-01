@@ -66,9 +66,11 @@ Once `WordCount.java` has been distributed, the following steps begin
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr7.png)
 
+
  3. <b>Reducer</b> - This is the important “business logic” of the Reduce Phase where a user-defined Reduce function is applied to the key-value pairs. Specifically the reduce function groups, filters, or aggregates the key-value pairs. In our example, any duplicate words on a given machine will be summed up, so (Make, 1) and (Make, 1) will be reduced to just (Make, 2). Note that in this example, this is the exact same code as the Combiner, but now all of the same keys are guaranteed to be on the same machines from the Partition and Shuffle phases.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr8.png)
+
 
  4. <b>Output Format</b> - Finally, the output format sorts all the key-value pairs from each machine and writes them to HDFS. While the Output Format can be customized, the default is to list all the keys on a newline with the values separated by a tab. Note that sorting all the keys is much simpler since the keys are already sorted on each machine. 
 
@@ -112,30 +114,30 @@ Note the 2nd and 3rd to last lines are where the standard `InputFormat` (for the
 
 These are place holders for the Mapper and Reducer functions, we’ll return to them later.  The next part of the driver is beginning the `main` function, which will read in the command line arguments and give usage instructions.
 
-    public static void main(String[] args) throws Exception {
+     public static void main(String[] args) throws Exception {
         Configuration conf = new Configuration();
         String[] otherArgs = new GenericOptionsParser(conf, args).getRemainingArgs();
         if (otherArgs.length < 2) {
           System.err.println("Usage: wordcount <in> [<in>...] <out>");
           System.exit(2);
-    }
+     }
 
 The rest of the driver creates a Job configuration where the jar, mapper, combiner, reducer, and output key-value classes are set.
 
-    Job job = new Job(conf, "word count");
-    job.setJarByClass(WordCount.class);
-    job.setMapperClass(TokenizerMapper.class);
-    job.setCombinerClass(IntSumReducer.class);
-    job.setReducerClass(IntSumReducer.class);
-    job.setOutputKeyClass(Text.class);
-    job.setOutputValueClass(IntWritable.class);
-    for (int i = 0; i < otherArgs.length - 1; ++i) {
-      FileInputFormat.addInputPath(job, new Path(otherArgs[i]));
-    }
-    FileOutputFormat.setOutputPath(job,
-      new Path(otherArgs[otherArgs.length - 1]));
-    System.exit(job.waitForCompletion(true) ? 0 : 1);
-    }
+     Job job = new Job(conf, "word count");
+     job.setJarByClass(WordCount.class);
+     job.setMapperClass(TokenizerMapper.class);
+     job.setCombinerClass(IntSumReducer.class);
+     job.setReducerClass(IntSumReducer.class);
+     job.setOutputKeyClass(Text.class);
+     job.setOutputValueClass(IntWritable.class);
+     for (int i = 0; i < otherArgs.length - 1; ++i) {
+       FileInputFormat.addInputPath(job, new Path(otherArgs[i]));
+     }
+     FileOutputFormat.setOutputPath(job,
+       new Path(otherArgs[otherArgs.length - 1]));
+     System.exit(job.waitForCompletion(true) ? 0 : 1);
+     }
     }
 
 Note that the Mapper is set to the `TokenizerMapper` class and both the Combiner and Reducer are set to the same `IntSumReduce` class.  These are the names for the Mapper and Reducer classes that we’ll write below.  This is also where we specify that the output key-value pairs will be a `Text` and `IntWritable`, corresponding to pairs like (Make, 1).  The last few lines specify that the output will be written to the location specified at the end of the command line.
@@ -207,7 +209,7 @@ Next, create the `Who.txt` file:
     namenode$ mkdir ~/hadoop-examples
     namenode$ nano ~/hadoop-examples/Who.txt
 
-and copy the following text into it
+and copy the following text into it:
 
     So call a big meeting
     Get everyone out out
@@ -227,7 +229,7 @@ You should see 93 bytes written at the end of the output. If so, view the result
 
     $namenode: hdfs dfs -cat /examples/word_count_example_output/part-r-00000
 
-You should see the same output as below.
+Should result in the following output:
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr10.png)
 
@@ -244,11 +246,15 @@ This is really useful for troubleshooting jobs that don’t work.
 #Alternatives to Hadoop MR
 Most data engineers never write low-level Java MapReduce code because, as you saw, there is so much boilerplate code to do simple task. Luckily there are many alternatives available, a few are listed below:
 
+##Spark
+[Spark](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-intro) is a general batch processing engine that can perform iterative computations at scale through the use of resilient distributed datasets.
+
 ##Pig
-Pig is a high-level language that resemble Python in many ways.  It’s very useful for cleaning data and we’ll be learning more about it in the next Dev.
+[Pig](https://github.com/InsightDataScience/data-engineering-devs/wiki/pig) is a high-level language that resemble Python in many ways.  It’s very useful for cleaning data and we’ll be learning more about it in the next Dev.
+
 
 ##Hive
-Hive is a high-level language that resembles SQL, albeit with a few less features in its Hive Query Language (HQL).  It’s very useful for cleaning and processing structured, tabular data and we’ll be learning more about it in a future Dev.
+[Hive](https://github.com/InsightDataScience/data-engineering-devs/wiki/hive) is a high-level language that resembles SQL, albeit with a few less features in its Hive Query Language (HQL).  It’s very useful for cleaning and processing structured, tabular data and we’ll be learning more about it in a future Dev.
 
 ##Hadoop Streaming (Piping)
 Hadoop Streaming (which is NOT real-time like Spark Streaming) is a tool that allows you to write the Map and Reduce functions in any language.  The only constraint is that the input and output have to be simple text, much like piping in a Bash terminal.
