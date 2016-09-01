@@ -13,6 +13,7 @@ This contains documentation for different technologies - these documents will be
 
 * [Kafka](Kafka)
 * [Kafka - Advanced](Kafka-advanced)
+* [Kinesis](Kinesis)
 * [Camus](Camus)
 * [Secor](Secor)
 
