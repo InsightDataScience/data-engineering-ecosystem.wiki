@@ -43,7 +43,7 @@ Once `WordCount.java` has been distributed, the following steps begin
  ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr4.png)
 
 
-4. <b>Partitioner</b> - The partitioner is the hand-off between the Map and Reduce phases. Specifically the partitioner splits the intermediate key-value pairs into separate “shards” so they can be processed by the Reduce phase.  
+4. <b>Partitioner</b> - The partitioner is the hand-off between the Map and Reduce phases. Specifically the partitioner splits the intermediate key-value pairs into separate “shards” so they can be processed by the Reduce phase. 
 
 After the Map phase is fully completed, the three TaskTrackers that were handling the Map phase begin handling the Reduce phase. In order for the data to be correctly Reduced, any duplicate keys on the cluster must be Reduced on the same machine. For example, the (Make, 1) from the blue machine and the (Make, 1) from the orange machine must be put together on the same machine for the Reduce phase. At the same time, the most efficient way to process the data is to distribute the workload in a roughly even manner.
 
@@ -153,7 +153,7 @@ This class extends the more general Mapper class and has the following syntax:
 Mapper&lt;(input key class)(input value class)(output key class)(output value class)&gt;
 </pre>
 
-where the input is from the `RecordReader` and the output is from the Mapper (i.e. the intermediate key-value pairs).  The input key is usually left as a generic `Object`, and the value is `Text` because it contains a line like “Get everyone out”.  The output key is `Text` because it’s a word like “everyone” and the output value is an `IntWritable`, specifically 1.
+where the input is from the `RecordReader` and the output is from the Mapper (i.e. the intermediate key-value pairs). The input key is usually left as a generic `Object`, and the value is `Text` because it contains a line like “Get everyone out”. The output key is `Text` because it’s a word like “everyone” and the output value is an `IntWritable`, specifically 1.
 
 The entire content of the Mapper class fits in a few lines:
 
@@ -169,7 +169,7 @@ The entire content of the Mapper class fits in a few lines:
       }
     }
 
-First, a static `IntWritable` with the value 1 is initialized (for the value of the pairs), then a word variable is created to hold each word.  In the map function, each word is tokenized (i.e. segmented) until the all the words have been processed.  The special context variable is used for writing to an actual file; the last line writes the intermediate key-value pair (word, one) to a file.
+First, a static `IntWritable` with the value 1 is initialized (for the value of the pairs), then a word variable is created to hold each word. In the map function, each word is tokenized (i.e. segmented) until the all the words have been processed. The special context variable is used for writing to an actual file; the last line writes the intermediate key-value pair (word, one) to a file.
 
 The last remaining part is the Reducer class:
 
@@ -177,7 +177,7 @@ The last remaining part is the Reducer class:
        extends Reducer<Text,IntWritable,Text,IntWritable> {
     }
 
-which has a similar syntax as the Mapper except the first two are the classes for the intermediate key-value pair [e.g. (Get, 1)], and the last two are the classes for the output key-value pair to the `OutputFormat` [e.g. (Who, 2)].  The contents of the Reducer class are:
+which has a similar syntax as the Mapper except the first two are the classes for the intermediate key-value pair [e.g. (Get, 1)], and the last two are the classes for the output key-value pair to the `OutputFormat` [e.g. (Who, 2)]. The contents of the Reducer class are:
 
     private IntWritable result = new IntWritable();
 
@@ -192,10 +192,10 @@ which has a similar syntax as the Mapper except the first two are the classes fo
       context.write(key, result);
     }
 
-It begins by initializing the `result` variable to hold the final word count for the various words.  Then the reduce function simply sums up the values for each key and finishes by writing the corresponding (key, result) to a file with the context variable.
+It begins by initializing the `result` variable to hold the final word count for the various words. Then the reduce function simply sums up the values for each key and finishes by writing the corresponding (key, result) to a file with the context variable.
 
 <pre>
-Note: The majority of the code is boiler-plate that repeats for most MapReduce programs; the “business logic” is contained in a couple lines.  You can get around this by using higher-level technologies like Pig, Hive, and Scalding, but it’s nice to be familiar with a few  low-level examples.  You can find many more examples that will help you learn Java MapReduce by looking at [MapReduce Design Patterns](http://shop.oreilly.com/product/0636920025122.do).
+Note: The majority of the code is boiler-plate that repeats for most MapReduce programs; the “business logic” is contained in a couple lines. You can get around this by using higher-level technologies like Pig, Hive, and Scalding, but it’s nice to be familiar with a few  low-level examples. You can find many more examples that will help you learn Java MapReduce by looking at [MapReduce Design Patterns](http://shop.oreilly.com/product/0636920025122.do).
 </pre>
 
 #Running the word count example
@@ -204,7 +204,7 @@ You can run the word count example jar (this assumes that you have installed Had
 
     $namenode: hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-*.jar wordcount /examples/ /examples/word_count_example_output
 
-You should see 93 bytes written at the end of the output.  If so, view the resulting file with:
+You should see 93 bytes written at the end of the output. If so, view the resulting file with:
 
     $namenode: hdfs dfs -cat /examples/word_count_example_output/part-r-00000
 
@@ -223,7 +223,7 @@ This is really useful for troubleshooting jobs that don’t work.
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr11.png)
 
 #Alternatives to Hadoop MR
-Most data engineers never write low-level Java MapReduce code because, as you saw, there is so much boilerplate code to do simple task.  Luckily there are many alternatives available, a few are listed below:
+Most data engineers never write low-level Java MapReduce code because, as you saw, there is so much boilerplate code to do simple task. Luckily there are many alternatives available, a few are listed below:
 
 ##Pig
 Pig is a high-level language that resemble Python in many ways.  It’s very useful for cleaning data and we’ll be learning more about it in the next Dev.
