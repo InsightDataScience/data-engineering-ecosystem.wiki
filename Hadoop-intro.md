@@ -159,7 +159,7 @@ Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS pub
 
 ### SSH into the namenode
 ```
-<b>localhost<b>$ ssh -i ~/.ssh/<b>personal-aws.pem</b> ubuntu@<b>namenode-public-dns</b>
+<b>localhost</b>$ ssh -i ~/.ssh/<b>personal-aws.pem</b> ubuntu@<b>namenode-public-dns</b>
 ```
 
 ### Add to hosts
