@@ -6,7 +6,7 @@ Traditionally, most computations operated on a model where the data is brought f
 
 For example, when a MapReduce job like grep or word count is performed, the program is taken from the NameNode (which is called the JobTracker in the MapReduce context) to the DataNodes (which are called the TaskTracker in the MapReduce context) where the relevant data blocks are located.  Hadoop is relatively efficient about balancing the workload, but the [details](http://bradhedlund.com/2011/09/10/understanding-hadoop-clusters-and-the-network/) aren’t too important at this point.
 
-Let’s dig a bit deeper into the various stages of a MapReduce job, by looking at the standard “Hello World” program in Data Engineering, the word count.  Even though it’s cliche, we’ll return to it several times since it’s very useful to see the same program repeated with different languages and tools.  Additionally, it’s become a standard question for Data Engineering interviews.
+Let’s dig a bit deeper into the various stages of a MapReduce job, by looking at the data engineering version of the “Hello World” program -- the word count task.  Even though it’s cliche, we’ll return to it several times since it’s very useful to see the same program repeated with different languages and tools. Additionally, it’s become a standard question for data engineering interviews.
 
 Before we look at the code, let’s review the various stages of MapReduce to see how the data transforms at each stage.  For this example, let’s assume that the following text:
 
@@ -15,11 +15,11 @@ Before we look at the code, let’s review the various stages of MapReduce to se
     Make every Who holler
     Make every Who shout shout
 
-is already copied into HDFS on a cluster with a NameNode and 12 DataNodes.  For pedagogical reasons, let’s also assume that the data has been split into 3 blocks:
+is already copied into HDFS on a cluster with a NameNode and 12 DataNodes.  For pedagogical reasons, let’s also assume that the data has been split into three blocks:
 
-<table><tr><th>Block A</th><th>Block B</th><th>Block C</th></tr><tr><td>So call a big meeting</td><td>Get everyone out out Make every Who holler</td><td>Make every Who shout shout</td></tr></table>
+<table><tr><th>Block A</th><th>Block B</th><th>Block C</th></tr><tr><td>So call a big meeting</td><td>Get everyone out out<br> Make every Who holler</td><td>Make every Who shout shout</td></tr></table>
 
-with each block replicated 3 times and distributed throughout the DataNodes.
+with each block replicated three times and distributed throughout the DataNodes.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr1.png)
 
