@@ -16,6 +16,7 @@
 ##Batch Processing
 
 * [Hadoop Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/hadoop-intro)
+* [Hadoop MapReduce](https://github.com/InsightDataScience/data-engineering-devs/wiki/Hadoop-MapReduce)
 * [Hive](https://github.com/InsightDataScience/data-engineering-devs/wiki/hive)
 * [Pig](https://github.com/InsightDataScience/data-engineering-devs/wiki/pig)
 * [Spark Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-intro)
