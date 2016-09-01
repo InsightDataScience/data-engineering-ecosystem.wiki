@@ -6,7 +6,7 @@ Traditionally, most computations operated on a model where the data is brought f
 
 For example, when a MapReduce job like grep or word count is performed, the program is taken from the NameNode (which is called the JobTracker in the MapReduce context) to the DataNodes (which are called the TaskTracker in the MapReduce context) where the relevant data blocks are located.  Hadoop is relatively efficient about balancing the workload, but the [details](http://bradhedlund.com/2011/09/10/understanding-hadoop-clusters-and-the-network/) aren’t too important at this point.
 
-Let’s dig a bit deeper into the various stages of a MapReduce job, by looking at the data engineering version of the “Hello World” program -- the word count.  Even though it’s cliche, we’ll return to it several times because it’s useful to see the same program repeated with different languages and tools. Additionally, it’s become a standard question for data engineering interviews.
+Let’s dig a bit deeper into the various stages of a MapReduce job, by looking at the data engineering version of the “Hello World” program -- the word count.  Even though it’s cliche, we’ll return to this example several times because it’s useful to see the same program repeated with different languages and tools. Additionally, it’s become a standard question for data engineering interviews.
 
 Before we look at the code, let’s review the various stages of MapReduce to see how the data transforms at each stage.  For this example, let’s assume that the following text:
 
@@ -23,7 +23,7 @@ with each block replicated three times and distributed throughout the DataNodes.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr1.png)
 
-When the MapReduce job begins, the JobTracker brings the WordCount.java program to the DataNodes.  Only three of the TaskTrackers will receive the program (one per block of data) but the remaining TaskTrackers will be ready to execute the program from the beginning if one of the original TaskTrackers fails in the middle of the job.
+When the MapReduce job begins, the JobTracker brings the `WordCount.java` program to the DataNodes.  Only three of the TaskTrackers will receive the program (one per block of data) but the remaining TaskTrackers will be ready to execute the program from the beginning if one of the original TaskTrackers fails in the middle of the job.
 
 Once `WordCount.java` has been distributed, the following steps begin
 
