@@ -42,6 +42,8 @@ $ git version
 ```
 If you don’t have Git, you can install it as part of the [XCode](https://www.google.com/url?q=https%3A%2F%2Fdeveloper.apple.com%2Fxcode%2Fdownloads%2F&sa=D&sntz=1&usg=AFQjCNGpm5al5_2khOzts-z1davclkteLQ) or directly from the Git [page](http://www.google.com/url?q=http%3A%2F%2Fsourceforge.net%2Fprojects%2Fgit-osx-installer%2Ffiles%2F&sa=D&sntz=1&usg=AFQjCNGzHPzCmKBtw0AO8ZVsV43s6PEIrg) on SourceForge.  For the SourceForge package, just click thru the directions or refer to the README.  If you run into a warning about security, you can get around this by going to System Preferences, then Security & Privacy.
 
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git1.png)
+
 <a name="linux"/>
 ### Linux - Ubuntu
 You should be able to install git thru the apt-get package manager.  Make sure it’s updated by opening up a Terminal and entering:
@@ -61,6 +63,11 @@ It’s nice to have a credential helper so you only need to enter your Github pa
 
 Also, you can setup your Git Workspace by following the directions [here](https://www.google.com/url?q=https%3A%2F%2Fwww.udacity.com%2Fcourse%2Fviewer%23!%2Fc-ud775%2Fl-2980038599%2Fm-3333158951&sa=D&sntz=1&usg=AFQjCNF1TCSBblmmqVJSZ9jMysnVZX1XhQ) which would give more context in navigating through a repo and also make your terminal look better. Below is an example of how the Git workspace (and terminal) would look before and after the configuration.
 
+**Before**
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git2.png)
+
+**After**
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git3.png)
 
 > Pro-tip: If you don’t know where a program (like Git for example) is installed, simply type
 > $ which git
@@ -73,6 +80,7 @@ Start by creating a repo from the Github website.  This will just be an example 
 
 Once the repo has been created on Github, clone it by copying the HTTPS clone url in the bottom right of the repo page to your clipboard
 
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git4.png)
 
 
 Decide which directory you want to clone your repo into and change to that directory from your Terminal.  I personally prefer cloning into my HOME directory so I use:
@@ -84,6 +92,9 @@ Now clone it with the git clone command:
 ```
 $ git clone <paste your clone URL here>
 ```
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git5.png)
+
+
 If you use the `ls` (with the `-a` option for hidden files) you should now see a directory with a `README.md` file and a hidden `.git` directory (plus the standard . and .. aliases for the current and parent directories).  The `.git` directory contains all the files used for version control, feel free to explore it, but be careful not to alter any files.
 
 <a name="commit"/>
@@ -137,6 +148,8 @@ $ git push
 
 You may be prompted for a username and password depending on your configuration, but you should only have to do this once.  You should also only have to enter the above command once per branch.  Now refresh the Github repo to see the changes you’ve made.
 
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git6.png)
+
 You can also see what changes you’ve made to your GitHub repo using 
 
 ```
@@ -164,6 +177,8 @@ $ git add .gitignore
 $ git commit -m ‘ignore csv files’
 $ git push
 ```
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git7.png)
 
 If you check your GitHub repo, you’ll still see the csv file because the .gitignore only ignore future commits.  Let’s remove it with:
 
@@ -208,7 +223,7 @@ $ git clone https://github.com/InsightDataScience/fork-example.git
 ```
 
 but then you wouldn’t be able to push any changes since you don’t own this.  Instead fork the directory from Github by clicking the forking button in the top right of my repo.
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git8.png)
 
 After a few seconds, you can refresh and should see that repo has been transferred to you.  You can now clone it on to your machine by copying the HTTPS URL and using the command (make sure you cd into whatever directory you want to clone into first) :
 
@@ -231,16 +246,17 @@ $ git commit -m ‘added my name to the readme’
 $ git push
 
 You can now go to Github and issue a pull request to have your changes incorporated in the main repo. Go back to [https://github.com/InsightDataScience/fork-example.git](https://github.com/InsightDataScience/fork-example.git) and click “Pull Requests” on the right menu:
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git9.png)
 
 Click “New pull request”
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git10.png)
 
 
 Click on “compare across forks”.
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git11.png)
 
 Select the fork that you want to become to new base fork.
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git12.png)
 
 Click on “Create pull request”.
 You’ll be directed to a new page where you can edit some comments. Click on “Create pull request”. It will be on the right side.
@@ -293,7 +309,7 @@ $ git push -u origin add-excitement
 ```
 
 Now, if you go to Github, you can see the 2 branches in the “branch” menu and you can select the branch that you’d like to see on the website:
-
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/github/git13.png)
 You’ll see different files on the two different branches now.
 
 
