@@ -7,6 +7,10 @@
 * [AWS @ Insight](https://github.com/InsightDataScience/data-engineering-devs/wiki/AWS)
 * [Adding Volume to AWS EC2 Instances](https://github.com/InsightDataScience/data-engineering-devs/wiki/adding-volume)
 
+##Ingestion
+
+*[Kinesis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kinesis)
+
 ##File Systems
 
 * [HDFS](https://github.com/InsightDataScience/data-engineering-devs/wiki/HDFS)
