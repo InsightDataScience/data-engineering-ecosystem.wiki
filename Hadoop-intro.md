@@ -178,26 +178,162 @@ The namenode and datanodes will be added to this list in the format of the publi
 
 
 ### Configure hdfs-site.xml
+<pre>
+
+<b>namenode</b>$ sudo nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
+
+Scroll down to the <configuration> tag and add the following between the <configuration> tags
+
+&lt;property&gt;
+   &lt;name&gt;dfs.replication&lt;/name&gt;
+   &lt;value&gt;3&lt;/value&gt;
+&lt;/property&gt;
+
+&lt;property&gt;
+   &lt;name&gt;dfs.namenode.name.dir&lt;/name&gt;
+   &lt;value&gt;file:///usr/local/hadoop/hadoop_data/hdfs/namenode&lt;/value&gt;
+&lt;/property&gt;
+
+<b>namenode</b>$ sudo mkdir -p $HADOOP_HOME/hadoop_data/hdfs/namenode
+
+Change ownership of the newly created directory in the Hadoop folder
+namenode$ sudo chown -R ubuntu $HADOOP_HOME
+</pre>
 
 ### Add namenode and datanode names to masters and slaves files
+<pre>
+<b>namenode</b>$ sudo nano $HADOOP_HOME/etc/hadoop/masters
+
+Add the first part of the namenode’s private DNS
+
+e.g. private-dns: ip-172-31-41-148.us-west-2.compute.internal
+
+ip-172-31-41-148
+
+<b>namenode</b>$ sudo nano $HADOOP_HOME/etc/hadoop/slaves
+Delete the localhost and replace with the datanode private DNS names
+
+
+e.g. If you have 3 datanodes with
+private-dns-1: ip-172-31-41-149.us-west-2.compute.internal
+private-dns-1: ip-172-31-41-150.us-west-2.compute.internal
+private-dns-1: ip-172-31-41-151.us-west-2.compute.internal
+
+you'll add the following:
+
+ip-172-31-41-149
+ip-172-31-41-150
+ip-172-31-41-151
+</pre>
 
 ## Configure Datanodes
+This must be done on each datanode you have in your Hadoop cluster
 
 ### SSH into the datanodes
+<pre>
+<b>localhost</b>$ ssh -i ~/.ssh/<b>personal-aws.pem</b> ubuntu@<b>datanode-public-dns</b>
+</pre>
 
 ### Configure hdfs-site.xml
+<pre>
+<b>datanode</b>$ sudo nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
+
+Scroll down to the <configuration> tag and add the following between the <configuration> tags
+
+&lt;property&gt;
+   &lt;name&gt;dfs.replication&lt;/name&gt;
+   &lt;value&gt;3&lt;/value&rt;
+&lt;/property&gt;
+
+&lt;property&gt;
+   &lt;name&gt;dfs.datanode.data.dir&lt;/name&gt;
+   &lt;value&gt;file:///usr/local/hadoop/hadoop_data/hdfs/datanode&lt;/value&gt;
+&lt;/property&gt;
+
+<b>datanode</b>$ sudo mkdir -p $HADOOP_HOME/hadoop_data/hdfs/datanode
+
+Change ownership of the newly created directory in the Hadoop folder
+<b>datanode</b>$ sudo chown -R ubuntu $HADOOP_HOME
+</pre>
+
 
 ## Start Hadoop services
 
 ### SSH into the namenode
+<pre>
+<b>localhost</b>$ ssh -i ~/.ssh/<b>personal-aws.pem</b> ubuntu@<b>namenode-public-dns</b>
+</pre>
 
 ### Start HDFS
+<b>namenode</b>$ hdfs namenode -format
+<b>namenode</b>$ $HADOOP_HOME/sbin/start-dfs.sh
+When asked “The authenticity of host ‘Some Node’ can’t be established. Are you sure you want to continue connecting (yes/no)?” type yes and press enter. **Even if there is no new prompt, you may need to do this several times - keep typing yes, then enter** since it’s the first time for Hadoop to log into each of the datanodes. 
+
+You can go to **namenode-public-dns**:50070 in your browser to check if all datanodes are online. If the webUI does not display, check to make sure your EC2 instances have security group settings that include All Traffic and not just SSH.
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs/hadoop-webui.png)
 
 ### Start YARN
+<pre>
+<b>namenode</b>$ $HADOOP_HOME/sbin/start-yarn.sh
+</pre>
 
 ### Start Job History Server
+<pre>
+<b>namenode</b>$ $HADOOP_HOME/sbin/mr-jobhistory-daemon.sh start historyserver
+</pre>
 
+You can check if all the processes are running on the namenode by running
+<pre>
+<b>namenode</b>$ jps
+10595 NameNode
+10231 JobHistoryServer
+11193 Jps
+10944 ResourceManager
+10810 SecondaryNamenode
+</pre>
 ## Common HDFS command
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hdfs/hdfs-common-commands.png)
 
 ### Example of working with HDFS
+<pre>
+# create local dummy file to place on HDFS
+<b>namenode</b>$ echo “Hello this will be my first distributed and fault-tolerant data set\!” | cat >> my_file.txt
 
+# list directories from top level of HDFS
+<b>namenode</b>$ hdfs dfs -ls /
+… should display nothing but the /tmp directory
+
+# create /user directory on HDFS
+<b>namenode</b>$ hdfs dfs -mkdir /user
+<b>namenode</b>$ hdfs dfs -ls /
+
+Found 2 items
+drwxrwx---   - ubuntu supergroup          0 2015-09-13 19:25 /tmp
+drwxr-xr-x   - ubuntu supergroup          0 2015-09-13 19:28 /user
+
+# copy local file a few times onto HDFS
+<b>namenode</b>$ hdfs dfs -copyFromLocal ~/my_file.txt /user
+<b>namenode</b>$ hdfs dfs -copyFromLocal ~/my_file.txt /user/my_file2.txt
+<b>namenode</b>$ hdfs dfs -copyFromLocal ~/my_file.txt /user/my_file3.txt
+
+# list files in /user directory
+<b>namenode</b>$ hdfs dfs -ls /user
+
+Found 3 items
+-rw-r--r--   3 ubuntu supergroup       50 2015-05-06 22:43 /user/my_file.txt
+-rw-r--r--   3 ubuntu supergroup       50 2015-05-06 22:43 /user/my_file2.txt
+-rw-r--r--   3 ubuntu supergroup       50 2015-05-06 22:43 /user/my_file3.txt
+
+# clear all data and folders on HDFS
+<b>namenode</b>$ hdfs dfs -rm /user/my_file*
+
+15/05/06 22:49:06 INFO fs.TrashPolicyDefault: Namenode trash configuration: Deletion interval = 0 minutes, Emptier interval = 0 minutes.
+Deleted /user/my_file.txt
+15/05/06 22:49:06 INFO fs.TrashPolicyDefault: Namenode trash configuration: Deletion interval = 0 minutes, Emptier interval = 0 minutes.
+Deleted /user/my_file2.txt
+15/05/06 22:49:06 INFO fs.TrashPolicyDefault: Namenode trash configuration: Deletion interval = 0 minutes, Emptier interval = 0 minutes.
+Deleted /user/my_file3.txt
+
+<b>namenode</b>$ hdfs dfs -rmdir /user
+</pre>
