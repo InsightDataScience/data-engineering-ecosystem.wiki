@@ -148,38 +148,33 @@ Install Python Cassandra driver
 Let’s query the Cassandra table we created in the [Cassandra Dev](https://github.com/InsightDataScience/data-engineering-devs/wiki/cassandra).
 Edit your `app/views.py` to be following:
 
-<pre>
+    from flask import jsonify
+    #jsonify creates a json representation of the response
 
-from flask import jsonify
-#jsonify creates a json representation of the response
+    from app import app
+    from cassandra.cluster import Cluster
+    #importing Cassandra modules from the driver we just installed
 
-from app import app
-from cassandra.cluster import Cluster
-#importing Cassandra modules from the driver we just installed
+    # setting up connections to cassandra
+    cluster = Cluster(['<seed-node-public-dns>'])
+    #change the bolded text to your seed node public dns (no < or > symbols but keep quotations. Be careful to copy quotations as it might copy it as a special character and throw an error. Just delete the quotations and type them in and it should be fine.
+    session = cluster.connect('<keyspace>')
+    #change the bolded text to the keyspace which has the table you want to query. Same as above for < or > and quotations. In this case, it will be ‘playground’.
 
-# setting up connections to cassandra
-cluster = Cluster(['<seed-node-public-dns>'])
-#change the bolded text to your seed node public dns (no < or > symbols but keep quotations. Be careful to copy quotations as it might copy it as a special character and throw an error. Just delete the quotations and type them in and it should be fine.
-session = cluster.connect('<keyspace>')
-#change the bolded text to the keyspace which has the table you want to query. Same as above for < or > and quotations. In this case, it will be ‘playground’.
+    @app.route('/')
+    @app.route('/index')
+    def index():
+      return "Hello, World!"
 
-
-@app.route('/')
-@app.route('/index')
-def index():
-  return "Hello, World!"
-
-@app.route('/api/<email>/<date>')
-def get_email(email, date):
-       stmt = "SELECT * FROM email WHERE id=%s and date=%s"
-       response = session.execute(stmt, parameters=[email, date])
-       response_list = []
-       for val in response:
-            response_list.append(val)
-       jsonresponse = [{"first name": x.fname, "last name": x.lname, "id": x.id, "message": x.message, "time": x.time} for x in response_list]
-       return jsonify(emails=jsonresponse)
-
-</pre>
+    @app.route('/api/<email>/<date>')
+    def get_email(email, date):
+           stmt = "SELECT * FROM email WHERE id=%s and date=%s"
+           response = session.execute(stmt, parameters=[email, date])
+           response_list = []
+           for val in response:
+                response_list.append(val)
+           jsonresponse = [{"first name": x.fname, "last name": x.lname, "id": x.id, "message": x.message, "time": x.time} for x in response_list]
+           return jsonify(emails=jsonresponse)
 
 Now, if you go to your browser on `http://node-public-dns/api/david@insightdataengineering.com/2015-09-01` and you will see the json response with emails from `david@insightdataengineering.com` on `2015-09-01`. Like this, you can basically create an api catering to your own application.
 
