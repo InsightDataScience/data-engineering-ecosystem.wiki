@@ -9,7 +9,7 @@
 
 ##Ingestion
 
-*[Kinesis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kinesis)
+* [Kinesis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kinesis)
 
 ##File Systems
 
