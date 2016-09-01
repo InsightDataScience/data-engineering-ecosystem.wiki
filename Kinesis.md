@@ -6,6 +6,8 @@ Kinesis is a popular ingestion tool developed by Amazon.  It is a service manage
 
 * **A shard**:  A stream can be composed of one or more shards.  One shard is able can read data at a rate of up to 2 MB/sec and can write up to 1,000 records/sec up to a max of 1 MB/sec.  A user should specify the number of shards that coincides with the amount of data expected to be present in their system.  
 
+* **Partition Key**: The Partition Key is a string that is hashed to determine which shard the record goes to.  For instance, given record `r = {name: 'Jane', city: 'New York'}` one can, for example, specify the Partition Key as `r["city"]` which will send all the records with the same city to the same shard.  
+
 * **Producer**: A producer is a source of data, typically generated external to your system in real-world applications (e.g. user click data)
 
 * **Consumer**: Once the data is placed in a stream, it can be processed and stored somewhere (e.g. on HDFS or a database).  Anything that reads in data from a stream is said to be a consumer.  
