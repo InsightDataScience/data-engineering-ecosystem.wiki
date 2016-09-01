@@ -56,6 +56,7 @@ Once `WordCount.java` has been distributed, the following steps begin
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr5.png)
 
+
 ##Reduce Phase
 
 1. <b>Shuffler</b> - The Shuffler moves the intermediate key-value pairs to the machine where they will be reduced. Specifically, the pairs written to HDFS are moved to the actual TaskTracker that the Partitioner assigned them to. This is when the cluster’s network throughput peaks and can be a bottleneck in the MapReduce job.
@@ -63,8 +64,7 @@ Once `WordCount.java` has been distributed, the following steps begin
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr6.png)
 
-
-  2. <b>Sort</b> - The sort phase simply sorts the key-value pairs on each machine (alphabetically with upper-case preceding lower-case). This makes it easier for the Reducer to process since duplicate keys will be placed next to each other.
+2. <b>Sort</b> - The sort phase simply sorts the key-value pairs on each machine (alphabetically with upper-case preceding lower-case). This makes it easier for the Reducer to process since duplicate keys will be placed next to each other.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hadoop_mr/hmr7.png)
 
