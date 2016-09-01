@@ -2,7 +2,7 @@
 Hadoop installed with one NameNode and at least three DataNodes
 
 #MapReduce
-Traditionally, most computations operated on a model where the data is brought from a external database to the machine that has the program on it.  In addition to the parallelization that occurs from the MapReduce paradigm, Hadoop also reverses the traditional model by bringing the program to the data.
+Traditionally, most computations operated on a model where the data is brought from a external database to the machine that has the program on it.  In addition to the parallelization that occurs from the MapReduce paradigm, Hadoop reverses the traditional model by bringing the program to the data.
 
 For example, when a MapReduce job like grep or word count is performed, the program is taken from the NameNode (which is called the JobTracker in the MapReduce context) to the DataNodes (which are called the TaskTracker in the MapReduce context) where the relevant data blocks are located.  Hadoop is relatively efficient about balancing the workload, but the [details](http://bradhedlund.com/2011/09/10/understanding-hadoop-clusters-and-the-network/) aren’t too important at this point.
 
