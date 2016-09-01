@@ -4,7 +4,9 @@
 1 [Get a GitHub account](#get-account)
 
 2 [Install Git](#install-git)
+
    2.1 [MacOSX](#mac)
+
    2.2 [Linux - Ubuntu](#linux)
 
 3 [Configuring Git](#configure)
