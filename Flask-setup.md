@@ -150,19 +150,20 @@ Let’s query the Cassandra table we created in the [Cassandra Dev](https://gith
 
 Edit your `app/views.py` to be following:
 
+    # jsonify creates a json representation of the response
     from flask import jsonify
-    #jsonify creates a json representation of the response
-
+    
     from app import app
+
+    # importing Cassandra modules from the driver we just installed
     from cassandra.cluster import Cluster
-    #importing Cassandra modules from the driver we just installed
+    
+    # Setting up connections to cassandra
 
-    # setting up connections to cassandra
-
-    #change the bolded text to your seed node public dns (no < or > symbols but keep quotations. Be careful to copy quotations as it might copy it as a special character and throw an error. Just delete the quotations and type them in and it should be fine.
+    # Change the bolded text to your seed node public dns (no < or > symbols but keep quotations. Be careful to copy quotations as it might copy it as a special character and throw an error. Just delete the quotations and type them in and it should be fine. Also delete this comment line
     cluster = Cluster(['<seed-node-public-dns>'])
     
-    #change the bolded text to the keyspace which has the table you want to query. Same as above for < or > and quotations. 
+    # Change the bolded text to the keyspace which has the table you want to query. Same as above for < or > and quotations. Also delete this comment line
     session = cluster.connect('<keyspace>')
     
     @app.route('/')
@@ -200,10 +201,13 @@ Let's write our first template in a new file `app/templates/index.html` :
 
 We just wrote a mostly standard HTML page, with the only difference that there are some placeholders for the dynamic content enclosed in {{ ... }} sections.
 
-Now let's edit the index function in file `app/views.py` to the following:
+Now let's edit the index function in file `app/views.py` to demonstrate this.
+
+Add the following module:
 
     from flask import render_template
-    # import render_template. Let other things be as they are and just edit the index function.
+
+Now find the `index` module and replace its functionality with:
 
     def index():
       user = { 'nickname': 'Miguel' } # fake user
