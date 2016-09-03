@@ -298,7 +298,7 @@ Copy these directories into your app/static folder.
     node:~$ cp -R bootstrap-3.3.7-dist/* app/static
 
 Let’s create an html template in the `app/templates` folder. This time, we’re going to use Twitter Bootstrap to make stuff pretty. Let’s use the Starter Template. Check out this [set of templates](http://getbootstrap.com/getting-started/#template) and select the Starter Template.
-View the page source (right-click in Chrome for example) and [copy that] (view-source:http://getbootstrap.com/examples/starter-template/) into a new file called `templates/base.html` on your node.
+View the page source (right-click in Chrome for example) and [copy that] (http://getbootstrap.com/examples/starter-template/) into a new file called `app/templates/base.html` on your node.
 
 Copy the contents at [this link](http://getbootstrap.com/examples/starter-template/starter-template.css) into a file named `app/static/css/starter-template.css` 
 
