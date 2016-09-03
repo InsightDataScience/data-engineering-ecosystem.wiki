@@ -341,7 +341,7 @@ Now, run the application (`sudo -E python tornadoapp.py` or refresh the page if 
 # Template Inheritance
 For most web app, the headers, navigation bars and footers stay the same. So, instead of creating a template for every page from scratch, we can inherit this base.html. First, let’s edit the base.html template as follows:
 
-Let’s display the data that we fetched from Cassandra table on the `email.html` template and instead of an API, let’s have a textbox with a button to type in queries. Edit the `base.html` as follows
+Let’s display the data that we fetched from Cassandra table on the `email.html` template and instead of an API, let’s have a textbox with a button to type in queries. For this example, make a copy of `base.html` and name it `mybase.html`
 
     <h1>Bootstrap starter template</h1>
            <p class="lead">Use this document as a way to quickly start any new project.<br> All you get is this text and a mostly barebones HTML document.</p>
@@ -352,7 +352,7 @@ Now, let’s create a new template to have a textbox with a button:
 
 Add the following lines to the html file
 
-    {% extends "base.html" %} <!--this means that you are extending the base tempate -->
+    {% extends "mybase.html" %} <!--this means that you are extending the base tempate -->
     {% block emailid %} <!-- this is the name of the block below -->
            <div class="row" style="height:100vh;">
                    <div class="col-md-4 col-md-offset-4" style="margin-top:10vh;">
@@ -389,15 +389,15 @@ Now, let’s edit the email view in app/views.py as follows :
      emailid = request.form["emailid"]
      date = request.form["date"]
 
-    #email entered is in emailid and date selected in dropdown is in date varible respecetively
+     #email entered is in emailid and date selected in dropdown is in date variable respectively
 
      stmt = "SELECT * FROM email WHERE id=%s and date=%s"
-         response = session.execute(stmt, parameters=[emailid, date])
-         response_list = []
-         for val in response:
-             response_list.append(val)
-         jsonresponse = [{"fname": x.fname, "lname": x.lname, "id": x.id, "message": x.message, "time": x.time} for x in response_list]
-         return render_template("emailop.html", output=jsonresponse)
+     response = session.execute(stmt, parameters=[emailid, date])
+     response_list = []
+     for val in response:
+        response_list.append(val)
+     jsonresponse = [{"fname": x.fname, "lname": x.lname, "id": x.id, "message": x.message, "time": x.time} for x in response_list]
+     return render_template("emailop.html", output=jsonresponse)
 
 We will now create `emailop.html` to display the results:
 
@@ -405,8 +405,8 @@ We will now create `emailop.html` to display the results:
 
 Add the following code to it
 
-    {% extends "base.html" %}
-    {% block email %}
+    {% extends "mybase.html" %}
+    {% block emailop %}
     <div class="container">
          <div class="starter-template">
            <div class="row" style="height:100vh;">
@@ -439,17 +439,17 @@ Add the following code to it
        </div>
     {% endblock %}
 
-Since, we are extending base.html, we need to add the following lines to it
+Since, we are extending `mybase.html`, we need to add the following lines to it
 
     …
     </nav>
 
-    {% block email %}{% endblock %}
+    {% block emailid %}{% endblock %}
     {% block emailop %}{% endblock %}
 
     …
 
-Now go to this url: `http://node-public-dns/base`
+Now go to this url: `http://node-public-dns/email`
 
 #Using JQuery/AJAX for a Live Updating Site
 
