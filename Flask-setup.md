@@ -228,7 +228,7 @@ Under the covers, the `render_template` function invokes the Jinja2 templating e
 
 Sometimes, if no data is passed in `render_template` then you can have a default text to be displayed by using `if` statements in your HTML template:
 
-Let’s edit our `index.html` to the following:
+Let’s edit our `app/templates/index.html` to the following:
 
     <html>
     <head>
