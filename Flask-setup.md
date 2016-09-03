@@ -158,11 +158,13 @@ Edit your `app/views.py` to be following:
     #importing Cassandra modules from the driver we just installed
 
     # setting up connections to cassandra
-    cluster = Cluster(['<seed-node-public-dns>'])
-    #change the bolded text to your seed node public dns (no < or > symbols but keep quotations. Be careful to copy quotations as it might copy it as a special character and throw an error. Just delete the quotations and type them in and it should be fine.
-    session = cluster.connect('<keyspace>')
-    #change the bolded text to the keyspace which has the table you want to query. Same as above for < or > and quotations. In this case, it will be ‘playground’.
 
+    #change the bolded text to your seed node public dns (no < or > symbols but keep quotations. Be careful to copy quotations as it might copy it as a special character and throw an error. Just delete the quotations and type them in and it should be fine.
+    cluster = Cluster(['<seed-node-public-dns>'])
+    
+    #change the bolded text to the keyspace which has the table you want to query. Same as above for < or > and quotations. 
+    session = cluster.connect('<keyspace>')
+    
     @app.route('/')
     @app.route('/index')
     def index():
