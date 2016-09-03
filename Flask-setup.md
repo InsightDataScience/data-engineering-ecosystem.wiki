@@ -2,7 +2,7 @@
 
 The Flask micro-web framework for Python and Twitter’s Bootstrap is a really easy way to build an API on a web-server.  This setup assumes you’ve already instantiated a web server on AWS - if not, refer to the [AWS setup Dev](https://github.com/InsightDataScience/data-engineering-devs/wiki/aws).  
 
-We highly recommend you follow the section in the AWS Dev on creating your own free t2.micro instance(not on Insight's AWS account) so you can keep the website up after Insight officially ends (You should used a Ubuntu 14.04 server with EBS).  This will also give you a chance to get familiar with AWS in case you want to use it in the future.
+We highly recommend you follow the section in the AWS Dev on creating your own free t2.micro instance (not on Insight's AWS account) so you can keep the website up after Insight officially ends (You should used a Ubuntu 14.04 server with EBS).  This will also give you a chance to get familiar with AWS in case you want to use it in the future.
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/flask/flask1.png)
 
