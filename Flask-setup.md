@@ -336,9 +336,9 @@ Let’s edit the `app/views.py` file to create a new view for this template. Add
     def email():
      return render_template("base.html")
 
-Now, if you run the application (refresh the page if the application is already running) and go to `http://node-public-dns/base`.
+Now, run the application (`sudo -E python tornadoapp.py` or refresh the page if the application is already running) and go to `http://node-public-dns/email`.
 
-#Template Inheritance
+# Template Inheritance
 For most web app, the headers, navigation bars and footers stay the same. So, instead of creating a template for every page from scratch, we can inherit this base.html. First, let’s edit the base.html template as follows:
 
 Let’s display the data that we fetched from Cassandra table on the `email.html` template and instead of an API, let’s have a textbox with a button to type in queries. Edit the `base.html` as follows
