@@ -180,7 +180,11 @@ Edit your `app/views.py` to be following:
            jsonresponse = [{"first name": x.fname, "last name": x.lname, "id": x.id, "message": x.message, "time": x.time} for x in response_list]
            return jsonify(emails=jsonresponse)
 
-Now, if you go to your browser on `http://node-public-dns/api/david@insightdataengineering.com/2015-09-01` and you will see the json response with emails from `david@insightdataengineering.com` on `2015-09-01`. Like this, you can basically create an api catering to your own application.
+Now, restart your web server:
+
+    node:~$ sudo -E python tornadoapp.py
+
+If you now go to `http://node-public-dns/api/david@insightdataengineering.com/2015-09-01`, you will see the json response with emails from `david@insightdataengineering.com` on `2015-09-01`. Using this concept, you can create an api for your own application.
 
 ##Flask Templates
 Let's write our first template in a new file `app/templates/index.html` :
