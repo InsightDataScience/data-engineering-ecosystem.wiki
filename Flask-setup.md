@@ -244,7 +244,7 @@ Let’s edit our `app/templates/index.html` to the following:
     </html>
 
 
-The if statements basically checks if the user variable has been passed or not. Now, let’s edit our index function in `app/views.py` to the following:
+The if statements basically checks if the user variable has been passed or not. Now, let’s edit our `index` function in `app/views.py` to the following:
 
     def index():
       user = { 'nickname': 'Miguel' } # fake user
@@ -261,7 +261,7 @@ Many a times you will have a list that you would want to iterate through and pri
       mylist = [1,2,3,4]
       return render_template("index.html", title = 'Home', user = user, mylist = mylist)
 
-Now, we are sending an array to our template. Edit the index.html as below to render all the elements on the webpage.
+Now, we are sending an array to our template. Edit `app/templates/index.html` similar to below to render all the elements on the webpage.
 
     <html>
     <head>
@@ -282,9 +282,9 @@ Now, we are sending an array to our template. Edit the index.html as below to re
     </body>
     </html>
 
-#Twitter Bootstrap
+# Twitter Bootstrap
 
-Go to [http://getbootstrap.com/](http://getbootstrap.com/) to download Bootstrap.
+Download [Bootstrap](http://getbootstrap.com/):
 
     node:~$ wget https://github.com/twbs/bootstrap/releases/download/v3.3.7/bootstrap-3.3.7-dist.zip
     node:~$ sudo apt-get install unzip
