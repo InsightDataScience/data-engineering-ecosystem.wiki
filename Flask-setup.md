@@ -30,7 +30,7 @@ Go to the directory where you want have your Flask app and then create the follo
     node:~$ mkdir app/templates
     node:~$ mkdir tmp
 
-The app folder will be where we will put our application package. The static sub-folder is where we will store static files like images, javascripts, and stylesheets. The templates sub-folder is where our templates (html) files will go.
+The `app` folder will be where we will put our application package. The `static` sub-folder is where we will store static files like images, javascripts, and stylesheets. The `templates` sub-folder is where our templates (html) files will go.
 
 Make a new file called `app/__init__.py` with the following content:
 
@@ -71,7 +71,7 @@ Add the following code to it
     from app import app
     app.run(host='0.0.0.0', debug = True)
 
-The script simply imports the `app` variable from our `app` package and invokes its run method to start the server. Remember that the app variable holds the Flask instance, we created it above.
+The script simply imports the `app` variable from our `app` package and invokes its run method to start the server. Remember that the app variable holds the Flask instance we created above.
 
 Your directory structure should be as follows:
 
