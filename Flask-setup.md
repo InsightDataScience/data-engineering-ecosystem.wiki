@@ -201,9 +201,7 @@ Let's write our first template in a new file `app/templates/index.html` :
 
 We just wrote a mostly standard HTML page, with the only difference that there are some placeholders for the dynamic content enclosed in {{ ... }} sections.
 
-Now let's edit the index function in file `app/views.py` to demonstrate this.
-
-Add the following module:
+Now let's edit `app/views.py` to demonstrate this. Add this to the top:
 
     from flask import render_template
 
@@ -222,6 +220,7 @@ Go to `http://node-public-dns` and you will see -- `Hello Miguel!`
 Once you have the rendered page in your browser you may want to view the source HTML and compare it against the original template.
 
 To render the template we had to import a new function from the Flask framework called `render_template`. This function takes a template name and a variable list of template arguments and returns the rendered template, with all the arguments replaced.
+
 Under the covers, the `render_template` function invokes the Jinja2 templating engine that is part of the Flask framework. Jinja2 substitutes {{...}} blocks with the corresponding values provided as template arguments.
 
 ##Control Statements in Templates
@@ -309,7 +308,7 @@ Change this line:
 
     <link href="../../dist/css/bootstrap.min.css" rel="stylesheet">
 
-to be this:
+to:
 
     <link href="../static/css/bootstrap.min.css" rel="stylesheet">
 
@@ -317,7 +316,7 @@ Change this line:
 
     <link href="starter-template.css" rel="stylesheet">
 
-to be this:
+to:
 
     <link href="../static/css/starter-template.css" rel="stylesheet">
 
@@ -325,7 +324,7 @@ Change this line:
 
     <script src="../../dist/js/bootstrap.min.js"></script>
 
-to be this:
+to:
 
     <script src="../static/js/bootstrap.min.js"></script>
 
@@ -399,11 +398,15 @@ Also in `app/views.py`, add this near the top:
 
     from flask import request
 
+or, alternatively add the `request` module to a prior import statement instead:
+
+    from flask import render_template, request
+
 We will now create `emailop.html` to display the results:
 
     node:~$ nano app/templates/emailop.html
 
-Add the following code to it
+Add the following code to the file:
 
     {% extends "mybase.html" %}
     {% block emailop %}
@@ -453,7 +456,7 @@ Now edit `app/templates/mybase.html` in this section:
 
     </div><!-- /.container -->
 
-Make these changes in that section in order to extend `mybase.html` and add the two new elements to the template
+Make the following changes to that section in order to extend `mybase.html` and add the two new elements to the template:
 
     …
     </nav>
@@ -462,7 +465,7 @@ Make these changes in that section in order to extend `mybase.html` and add the 
 
     <div class="starter-template">
 
-    <h1>My new template</h1>
+    <h1>My new app</h1>
     
     {% block emailid %}{% endblock %}
     {% block emailop %}{% endblock %}
