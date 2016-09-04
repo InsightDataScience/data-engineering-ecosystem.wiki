@@ -243,7 +243,6 @@ Let’s edit our `app/templates/index.html` to the following:
     </body>
     </html>
 
-
 The if statements basically checks if the user variable has been passed or not. Now, let’s edit our `index` function in `app/views.py` to the following:
 
     def index():
@@ -339,12 +338,9 @@ Let’s edit the `app/views.py` file to create a new view for this template. Add
 Now, run the application (`sudo -E python tornadoapp.py` or refresh the page if the application is already running) and go to `http://node-public-dns/email`.
 
 # Template Inheritance
-For most web app, the headers, navigation bars and footers stay the same. So, instead of creating a template for every page from scratch, we can inherit this base.html. First, let’s edit the base.html template as follows:
+For most web app, the headers, navigation bars and footers stay the same. So, instead of creating a template for every page from scratch, we can inherit this base.html. 
 
-Let’s display the data that we fetched from Cassandra table on the `email.html` template and instead of an API, let’s have a textbox with a button to type in queries. For this example, make a copy of `base.html` and name it `mybase.html`
-
-    <h1>Bootstrap starter template</h1>
-           <p class="lead">Use this document as a way to quickly start any new project.<br> All you get is this text and a mostly barebones HTML document.</p>
+Let’s create a Flask webpage that displays the data that we fetched from Cassandra table on the `email.html` template, and instead of an API, let’s have a textbox with a button to type in queries. For this example, make a copy of `base.html` and name it `mybase.html`
 
 Now, let’s create a new template to have a textbox with a button:
 
@@ -378,7 +374,7 @@ Add the following lines to the html file
     {% endblock %}
 
 
-Now, let’s edit the email view in app/views.py as follows :
+Now, let’s edit the email view in `app/views.py` as follows :
 
     @app.route('/email')
     def email():
@@ -398,6 +394,10 @@ Now, let’s edit the email view in app/views.py as follows :
         response_list.append(val)
      jsonresponse = [{"fname": x.fname, "lname": x.lname, "id": x.id, "message": x.message, "time": x.time} for x in response_list]
      return render_template("emailop.html", output=jsonresponse)
+
+Also in `app/views.py`, add this near the top:
+
+    from flask import request
 
 We will now create `emailop.html` to display the results:
 
@@ -439,22 +439,45 @@ Add the following code to it
        </div>
     {% endblock %}
 
-Since, we are extending `mybase.html`, we need to add the following lines to it
+Now edit `app/templates/mybase.html` in this section:
 
     …
     </nav>
 
+    <div class="container">
+
+    <div class="starter-template">
+    <h1>Bootstrap starter template</h1>
+          <p class="lead">Use this document as a way to quickly start any new project.<br> All you get is this text and a mostly barebones HTML document.</p>
+    </div>
+
+    </div><!-- /.container -->
+
+Make these changes in that section in order to extend `mybase.html` and add the two new elements to the template
+
+    …
+    </nav>
+
+    <div class="container">
+
+    <div class="starter-template">
+
+    <h1>My new template</h1>
+    
     {% block emailid %}{% endblock %}
     {% block emailop %}{% endblock %}
 
+    </div>
+
+    </div><!-- /.container -->
     …
 
-Now go to this url: `http://node-public-dns/email`
+To test these changes, go to the url: `http://node-public-dns/email` and in the textbox, type david@insightdataengineering.com and choose the first date option.
 
 #Using JQuery/AJAX for a Live Updating Site
 
 
-You can make any Javascript function refresh live with Asynchronous Javascript (and XML), also known as AJAX. For example, create a new route in your `app/views.py` for a real-time page. add this to your `views.py`:
+You can make any Javascript function refresh live with Asynchronous Javascript (and XML), also known as AJAX. For example, create a new route in your `app/views.py`. For a page that changes in real-time add this to your `views.py`:
 
     @app.route('/realtime')
     def realtime():
@@ -515,4 +538,4 @@ The important part that updates automatically with AJAX (which you can recognize
 which simply calls anyFunction every 2000ms. Any function (or several functions) can be inserted here. In particular, this function can fetch results from an API endpoint with the latest data and display it on a graph.
 
 GitHub Repo
-You can verify the code from this repository: https://github.com/InsightDataScience/flask-dev
+Some of the code used in this dev can be found in this repository: https://github.com/InsightDataScience/flask-dev
