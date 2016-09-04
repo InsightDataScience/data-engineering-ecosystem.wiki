@@ -540,5 +540,5 @@ The important part that updates automatically with AJAX (which you can recognize
 
 which simply calls anyFunction every 2000ms. Any function (or several functions) can be inserted here. In particular, this function can fetch results from an API endpoint with the latest data and display it on a graph.
 
-GitHub Repo
+##GitHub Repo
 Some of the code used in this dev can be found in this repository: https://github.com/InsightDataScience/flask-dev
