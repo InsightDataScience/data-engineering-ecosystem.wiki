@@ -33,6 +33,7 @@
 ##Databases
 
 * [Cassandra](https://github.com/InsightDataScience/data-engineering-devs/wiki/Cassandra)
+* [DynamoDB](https://github.com/InsightDataScience/data-engineering-devs/wiki/DynamoDB)
 * [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/elasticsearch)
 * [Redis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Redis)
 
