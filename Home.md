@@ -44,6 +44,7 @@ This contains documentation for different technologies - these documents will be
 * [Elasticsearch Dev](elasticsearch)
 * [Neo4j](neo4j)
 * [Redis Dev](Redis)
+* [DynamoDB](DynamoDB)
 
 **Web Framework**
 
