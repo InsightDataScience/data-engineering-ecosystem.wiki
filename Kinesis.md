@@ -12,23 +12,58 @@ Kinesis is a popular ingestion tool developed by Amazon.  It is a service manage
 
 * **Consumer**: Once the data is placed in a stream, it can be processed and stored somewhere (e.g. on HDFS or a database).  Anything that reads in data from a stream is said to be a consumer.  
 
-## Example of creating a stream
-The `boto` library is a convenient way to write Python scripts to initialize and make use of AWS tools.  Using the boto libary one can create a kinesis stream in a few lines of code (need to clean....)
+## Preliminaries
+When using AWS managed services, the `boto` library for Python is a good tool to connect and setup AWS services.
+
+To install boto, run the command
+
+```
+pip install boto3
+```
+
+In order to not have your AWS credentials in your source code, `boto` allows you to store them in a file `~/.boto`, which you have to create.
+
+```
+## copy and paste the three lines (modified with your AWS keys) into ~/.boto
+[Credentials]
+aws_access_key_id=XXXXX
+aws_secret_access_key=XXXxxxXXX/XXXxxxXX
+```
+
+## Example of creating a stream and putting data into the stream
+Using the boto libary, one can easily create and feed data into a Kinesis stream.  In the following example, the `json` library is used, which can be installed via
+
+```
+ pip install simplejson
+```
+
+The following script creates a Kinesis stream and puts in consecutive integers into the stream.  
 
 ```python
 
-import boto
-kinesis = kinesis.connect_to_region("us-east-1")
-streamName = "myStream"
-kinesis.create_stream(name = streamName, number_shards = 1)
+import boto3
+import json
+
+kinesis = boto3.client('kinesis')
+
+""" Create kinesis stream, and wait until it is active. 
+Without waiting, you will get errors when putting data into the stream
+"""
+
+stream = "myStream"
+kinesis = boto3.client('kinesis')
+if stream not in [f for f in kinesis.list_streams()['StreamNames']]:
+    print 'Creating Kinesis stream %s' %  stream
+    kinesis.create_stream(StreamName=stream, ShardCount=1)
+else:
+    print 'Kinesis stream %s exists' %  stream
+while kinesis.describe_stream(StreamName=stream)['StreamDescription']['StreamStatus'] == 'CREATING':
+    time.sleep(2)
+
 i = 0
-while(true):
-     kinesis.put_record(streamName, json.dumps(i), "partitionkey")
+while 1==1:
+     kinesis.put_record(StreamName=stream, Data=json.dumps(i), PartitionKey="partitionkey")
      i = i + 1
 ```
 
-## Example of placing data into a stream
-
 ## Example of consuming data from a stream
-
-
