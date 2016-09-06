@@ -67,3 +67,25 @@ while 1==1:
 ```
 
 ## Example of consuming data from a stream
+The boto library also allows one to read data already in a Kinesis stream.  A simple example to read the latest data from the stream we created above is
+
+```python
+import boto3
+import time
+import json
+
+kinesis = boto3.client("kinesis")
+shard_id = "shardId-000000000000" #we only have one shard!
+pre_shard_it = kinesis.get_shard_iterator(StreamName="myStream", ShardId=shard_id, ShardIteratorType="LATEST")
+
+shard_it = pre_shard_it["ShardIterator"]
+while 1==1:
+     out = kinesis.get_records(ShardIterator=shard_it, Limit=1)
+     shard_it = out["NextShardIterator"]
+     print out;
+     time.sleep(1.0)
+```
+
+The output should looks like below when the two scripts are run in separate terminal tabs (the script to create and feed data into a stream is called `ktest.py` in the below figure)
+
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/kinesis/kinesis-terminal.png)
