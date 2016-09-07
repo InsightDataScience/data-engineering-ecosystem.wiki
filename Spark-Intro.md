@@ -43,7 +43,7 @@ Set the Java path for spark-env
 Add the following to the spark-env.sh
 
 export JAVA_HOME=/usr
-export SPARK_PUBLIC_DNS="<public-dns>"
+export SPARK_PUBLIC_DNS="&lt;<b>public-dns</b>&gt;"
 export SPARK_WORKER_CORES=$(echo $(nproc)*3 | bc)
 
 ## Configure worker nodes on master
@@ -56,7 +56,7 @@ Create a slaves file under $SPARK_HOME/conf
 <b>master-node</b>$ touch $SPARK_HOME/conf/slaves
 
 Add each worker’s public dns to the slaves configuration file
-<b>master-node</b>$ echo <slave-public-dns> | cat >> $SPARK_HOME/conf/slaves
+<b>master-node</b>$ echo &lt;<b>slave-public-dns</b>&gt; | cat >> $SPARK_HOME/conf/slaves
 
 Start Spark on master
 <b>master-node</b>$ $SPARK_HOME/sbin/start-all.sh
