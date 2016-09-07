@@ -40,11 +40,11 @@ This contains documentation for different technologies
 **Databases**
 
 * [Cassandra Dev](cassandra)
-* [HBase Dev](hbase)
+* [DynamoDB](DynamoDB)
 * [Elasticsearch Dev](elasticsearch)
+* [HBase Dev](hbase)
 * [Neo4j](neo4j)
 * [Redis Dev](Redis)
-* [DynamoDB](DynamoDB)
 
 **Web Framework**
 
