@@ -9,9 +9,9 @@
 
 ##Ingestion
 
-* [Kinesis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kinesis)
 * [Kafka](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kafka)
 * [Kafka-advanced](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Kafka-advanced)
+* [Kinesis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kinesis)
 * [Camus](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Camus)
 * [Secor](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Secor)
 
@@ -38,9 +38,9 @@
 ##Databases
 
 * [Cassandra](https://github.com/InsightDataScience/data-engineering-devs/wiki/Cassandra)
-* [HBase](https://github.com/InsightDataScience/data-engineering-devs/wiki/HBase)
 * [DynamoDB](https://github.com/InsightDataScience/data-engineering-devs/wiki/DynamoDB)
 * [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/elasticsearch)
+* [HBase](https://github.com/InsightDataScience/data-engineering-devs/wiki/HBase)
 * [Neo4j](https://github.com/InsightDataScience/data-engineering-devs/wiki/neo4j)
 * [Redis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Redis)
 
