@@ -50,7 +50,7 @@ Latest Presto version requires Java 8. If Java 8 is not installed on all the mac
 <b>node:</b>~$ sudo apt-get install oracle-java8-installer
 </pre>
 
-<a name="isntall"/>
+<a name="install"/>
 ### Install Presto
 
 This installation process needs to be executed on all nodes you want to setup your Presto cluster on.

@@ -24,13 +24,19 @@
 ##Stream Processing
 
 * [Spark Streaming](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-streaming)
+* [Storm](https://github.com/InsightDataScience/data-engineering-devs/wiki/storm)
 
 ##Databases
 
 * [Cassandra](https://github.com/InsightDataScience/data-engineering-devs/wiki/Cassandra)
+* [HBase](https://github.com/InsightDataScience/data-engineering-devs/wiki/HBase)
 * [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/elasticsearch)
+* [Neo4j](https://github.com/InsightDataScience/data-engineering-devs/wiki/neo4j)
 * [Redis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Redis)
 
 ##Other
 
+* [Zookeeper](https://github.com/InsightDataScience/data-engineering-devs/wiki/zookeeper)
+* [Supervisor](https://github.com/InsightDataScience/data-engineering-devs/wiki/supervisor)
 * [GitHub Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/GitHub-Intro)
+* [CDH5](https://github.com/InsightDataScience/data-engineering-devs/wiki/cdh5)
