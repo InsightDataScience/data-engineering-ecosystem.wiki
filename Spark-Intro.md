@@ -10,6 +10,7 @@ Hadoop 2.4 or higher
 Spark will be installed on the master and all the workers. The workers will be then configured by modifying the spark-env.sh on the master node.
 
 Run the following on the master and all workers by SSH-ing into each node:
+
 <pre>
 Install java-development-kit and scala
 <b>master-slave-node</b>$ sudo apt-get update
@@ -33,7 +34,7 @@ Add the following to ~/.profile and source it
 export SPARK_HOME=/usr/local/spark
 export PATH=$PATH:$SPARK_HOME/bin
 
-master-slave-node$ . ~/.profile
+<b>master-slave-node</b>$ . ~/.profile
 
 Set the Java path for spark-env
 <b>master-slave-node</b>$ cp $SPARK_HOME/conf/spark-env.sh.template $SPARK_HOME/conf/spark-env.sh
@@ -44,32 +45,34 @@ Add the following to the spark-env.sh
 export JAVA_HOME=/usr
 export SPARK_PUBLIC_DNS="<public-dns>"
 export SPARK_WORKER_CORES=$(echo $(nproc)*3 | bc)
-```
 
 ## Configure worker nodes on master
 SSH into the master node and run the following:
 </pre>
+
 SSH into master node
-localhost$ ssh -i ~/.ssh/personal_aws.pem ubuntu@master-public-dns
+<pre>
+<b>localhost</b>$ ssh -i ~/.ssh/personal_aws.pem ubuntu@master-public-dns
 
 Create a slaves file under $SPARK_HOME/conf
-master-node$ touch $SPARK_HOME/conf/slaves
+<b>master-node</b>$ touch $SPARK_HOME/conf/slaves
 
 Add each worker’s public dns to the slaves configuration file
-master-node$ echo <slave-public-dns> | cat >> $SPARK_HOME/conf/slaves
+<b>master-node</b>$ echo <slave-public-dns> | cat >> $SPARK_HOME/conf/slaves
 
 Start Spark on master
-master-node$ $SPARK_HOME/sbin/start-all.sh
-```
+<b>master-node</b>$ $SPARK_HOME/sbin/start-all.sh
+</pre>
+
 You can check if your standalone cluster is up and running by checking the WebUI at `master-public-dns:8080`. The webpage should look like the following. Be sure the number of workers available matches what you expect. The example below is a cluster of 4 nodes with 3 acting as workers.
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/spark_master_ui.png)
 
 # Word Count problem with the spark-shell REPL on the master node
 ## Make example text file and load it onto HDFS
-```
-master-node$ mkdir ~/spark-examples
-master-node$ nano ~/spark-examples/test.txt
-```
+<pre>
+<b>master-node</b>$ mkdir ~/spark-examples
+<b>master-node</b>$ nano ~/spark-examples/test.txt
+</pre>
 and insert the following text:
 ```
 Alice sits drowsily by a riverbank, bored by the book her older sister reads to her.
@@ -78,23 +81,23 @@ The Rabbit pulls a watch out of his waistcoat pocket
 and runs across the field and down a hole.
 ```
 We can now copy this onto HDFS so all the worker nodes can access the file. If the user folder has not been created yet, please make it on HDFS
-```
-master-node$ hdfs dfs -mkdir /user
-master-node$ hdfs dfs -copyFromLocal ~/spark-examples/test.txt /user/test.txt
-```
+<pre>
+<b>master-node</b>$ hdfs dfs -mkdir /user
+<b>master-node</b>$ hdfs dfs -copyFromLocal ~/spark-examples/test.txt /user/test.txt
+</pre>
 ## Start the Spark shell
 Run the following to start the REPL. master-hostname refers to the hostname of your master node. You can find the hostname of your master node with the following command.
-```
-master-node$ hostname
+<pre>
+<b>master-node</b>$ hostname
 ip-172-31-8-228
-```
-```
-master-node$ $SPARK_HOME/bin/spark-shell --master spark://master-hostname:7077
-```
+</pre>
+<pre>
+<b>master-node</b>$ $SPARK_HOME/bin/spark-shell --master spark://master-hostname:7077
+</pre>
 or if you want to use PySpark
-```
-master-node$ $SPARK_HOME/bin/pyspark --master spark://master-hostname:7077
-```
+<pre>
+<b>master-node</b>$ $SPARK_HOME/bin/pyspark --master spark://master-hostname:7077
+</pre>
 
 You should see an output with the Spark ASCII art and ending with the scala> or >>> prompt.  
 Note: The Spark REPL interprets file paths from the directory that you launched from, which is why we changed to the HOME(a.k.a. ~) directory before launching.  If you’re in a different directory, modify the file path accordingly or use CTRL + d to exit, change directories and launch the REPL again.  However, keep in mind that all values and variables are lost when you restart the REPL.
@@ -153,22 +156,22 @@ Example:
 20140602 22:34:12; 1250.5; 12  
 ```
 Let’s now transfer these files over to your Hadoop cluster and load it onto HDFS into the folder ‘user’
-```
-local_machine:~$ scp -r -i <my-personal.pem> <path of folder containing files> ubuntu@<public_dns_of_namenode>:~/price_data
+<pre>
+<b>local_machine:~</b>$ scp -r -i <my-personal.pem> <path of folder containing files> ubuntu@<public_dns_of_namenode>:~/price_data
 
-master-node:~$ hdfs dfs -mkdir -p /user/price_data
-master-node:~$ hdfs dfs -copyFromLocal ~/price_data/*.txt /user/price_data
-```
+<b>master-node:~</b>$ hdfs dfs -mkdir -p /user/price_data
+<b>master-node:~</b>$ hdfs dfs -copyFromLocal ~/price_data/*.txt /user/price_data
+</pre>
 We would like to compute the average price and total volume traded at each 30 minute interval. To do this we will need to map each timestamp to a 30 minute time slot. Next we will perform an average on the price and a sum of the contracts traded in each 30 minute time slot.
 
 Let’s setup the project directory as well from the home directory on the Spark master node
-```
-master-node:~$ mkdir -p my-project/src/main/scala
-```
+<pre>
+<b>master-node:~</b>$ mkdir -p my-project/src/main/scala
+</pre>
 Next we will create an sbt file named exercise.sbt in the project folder
-```
-master-node:~$ nano my-project/exercise.sbt
-```
+<pre>
+<b>master-node:~</b>$ nano my-project/exercise.sbt
+</pre>
 Place the following into exercise.sbt. This will be used later when we compile our scala application.
 ```
 name := "price_data"
@@ -182,9 +185,9 @@ libraryDependencies ++= Seq(
 )
 ```
 Now create a file under my-project/src/main/scala named price_data.scala. This will be our main scala application which will compute the average price and total volume for each 30 minute period.
-```
-master-node:~$ nano my-project/src/main/scala/price_data.scala
-```
+<pre>
+<b>master-node:~</b>$ nano my-project/src/main/scala/price_data.scala
+</pre>
 You can paste the following into price_data.scala
 ```
 import org.apache.spark.SparkContext
@@ -245,28 +248,28 @@ object price_data {
 }
 ```
 The scala application can be built by moving into the projects folder and compiling the application using sbt. The jar file will be created under the target folder. We can submit this to the Spark driver by calling spark-submit. The master_hostname should be only the hostname of your master node
-```
-master-node:~$ cd my-project
-master-node:~/my-project$ sbt package
-master-node:~/my-project$ spark-submit --class price_data --master spark://master_hostname:7077 target/scala-2.10/price_data_2.10-1.0.jar
-```
+<pre>
+<b>master-node:~</b>$ cd my-project
+<b>master-node:~/my-project</b>$ sbt package
+<b>master-node:~/my-project</b>$ spark-submit --class price_data --master spark://master_hostname:7077 target/scala-2.10/price_data_2.10-1.0.jar
+</pre>
 You will notice that the output file is actually split into two parts for this example. This is because Spark read the file in as two partitions by default. If you wanted a single file out in the end, you could call the .collect() on the last RDD price_vol_min30 before saving it to HDFS.
-```
-master-node:~$ hdfs dfs -ls /user/price_data_output_scala
+<pre>
+<b>master-node:~</b>$ hdfs dfs -ls /user/price_data_output_scala
 
 -rw-r--r--   3 ubuntu supergroup          0 2015-05-21 21:50 /user/price_data_spark_output/_SUCCESS
 -rw-r--r--   3 ubuntu supergroup       1074 2015-05-21 21:50 /user/price_data_spark_output/part-00000
 -rw-r--r--   3 ubuntu supergroup       1037 2015-05-21 21:50 /user/price_data_spark_output/part-00001
-```
+</pre>
 
 The output for this dataset should look somewhat similar to the following by executing the following command:
-```
-master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00000
-```
+<pre>
+<b>master-node:~</b>$ hdfs dfs -cat /user/price_data_output_scala/part-00000
+</pre>
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/price_output.png)
-```
-master-node:~$ hdfs dfs -cat /user/price_data_output_scala/part-00001
-```
+<pre>
+<b>master-node:~</b>$ hdfs dfs -cat /user/price_data_output_scala/part-00001
+</pre>
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/spark_intro/price_output2.png)
 
 We can see here that the date times have been changed to 30 minute windows and the price is now a floating point number. Volume is larger resulting in the sum of all traded volume in these time periods.
