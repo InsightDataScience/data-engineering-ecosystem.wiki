@@ -47,7 +47,7 @@ node:~$ sudo supervisorctl status
 
 you can see the process ids and uptime.  If you try to kill the process without using supervisorctl, it will restart itself automatically (which is the whole point of Supervisor!)
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/supervisor_images/supervisor1.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/supervisor/supervisor1.png)
 
 You may find it useful to see the tail of a given log with:
 
@@ -59,7 +59,7 @@ Supervisor is useful for many applications like Kafka, Storm, or even running yo
 
 If you have the WebUI enabled, you can view and control Supervisor more conveniently by going to `http://<node’s-public-dns>:9002`.  In particular, the “Clear Log” and “Tail -f” features are really nice for debugging.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/supervisor_images/supervisor2.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/supervisor/supervisor2.png)
 
 <a name="running"/>
 ## Running Zookeeper with Supervisor

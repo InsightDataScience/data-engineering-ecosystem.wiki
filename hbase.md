@@ -177,7 +177,7 @@ master-node:~$ sudo $HBASE_HOME/bin/start-hbase.sh
 
 You can go to <b>namenode-public-dns</b>:16010 in your browser to check if it’s working
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hbase_images/hbase1.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hbase/hbase1.png)
 
 <a name="using"/>
 ## Using HBase

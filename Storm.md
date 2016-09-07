@@ -134,7 +134,7 @@ master_node:~$ sudo $STORM_HOME/bin/storm ui &
 
 You can go to <b>namenode-public-dns:8090</b> in your browser to check if it’s working
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/storm_images/storm1.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/storm/storm1.png)
 
 When you’re done, you can bring these processes to the foreground with the `fg` command, and exit them with `CTRL+c`
 
@@ -204,7 +204,7 @@ single-machine:~$ mvn compile exec:java -Dstorm.topology=storm.starter.WordCount
 
 This runs WordCount locally with randomly generated words for 10 seconds before shutting down the topology.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/storm_images/storm2.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/storm/storm2.png)
 
 To deploy this on your cluster, package up the storm-starter and all the dependencies into an “uberjar” (also known as a “fat jar”).
 
@@ -226,7 +226,7 @@ master:~$ sudo $STORM_HOME/bin/storm jar ~/storm-starter-*.jar storm.starter.Wor
 
 If you now visit the Storm WebUI, you’ll see this Topology and can click on it to see various metrics, as well as deactivate, kill, or rebalance it.  You can also see the Topology Visualization, with the rough latency of each bolt.  See the documentation or Ch. 5.5 (pg. 116) of the Applied Storm book for more details on the WebUI.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/storm_images/storm3.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/storm/storm3.png)
 
 You can see that Word Count is done in under 2ms!
 

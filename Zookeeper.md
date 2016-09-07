@@ -127,18 +127,18 @@ node:~$ echo srvr | nc localhost 2181 | grep Mode
 
 The output on each node should look like the following.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/zookeeper_images/zookeeper1.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/zookeeper/zookeeper1.png)
 
 One of Zookeepers features is the ability to elect a new leader in the event of a node failure. We can simulate this by stopping the server on the leader node. After we shut the leader node server down, we can check the other node statuses again. You should notice that another node has been elected the leader.
 <pre>
 leader-node:~$ sudo /usr/local/zookeeper/bin/zkServer.sh stop
 </pre>
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/zookeeper_images/zookeeper2.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/zookeeper/zookeeper2.png)
 
 In the event that we recover the originally dead node it will come back as a follower. We do this by simply starting the zookeeper server on the node we had just stopped
 <pre>
 old-leader-node:~$ sudo /usr/local/zookeeper/bin/zkServer.sh start
 </pre>
 
-![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/zookeeper_images/zookeeper3.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/zookeeper/zookeeper3.png)
