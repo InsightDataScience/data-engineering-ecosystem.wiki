@@ -10,6 +10,10 @@
 ##Ingestion
 
 * [Kinesis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kinesis)
+* [Kafka](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kafka)
+* [Kafka-advanced](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Kafka-advanced)
+* [Camus](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Camus)
+* [Secor](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Secor)
 
 ##File Systems
 
