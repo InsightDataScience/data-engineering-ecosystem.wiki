@@ -57,3 +57,27 @@ The key features of this script are that it contains a key, 'myKey' this example
 Note that the last configs, 'ReadCapacityUnits' and 'WriteCapacityUnits' determine how many reads/writes are per second.  
 
 ## Example to write data into DynamoDB
+
+An example script to write data to the table we created is
+
+```python
+import boto3
+
+dynamodb = boto3.resource('dynamodb')
+
+table = dynamodb.Table('myTable')
+
+for i in range(0,100):
+        curKey = "key" + str(i)
+        curValue = "Hello World! This is data entry  " + str(i)
+        response = table.update_item(
+                Key={
+                        "myKey": curKey
+                },
+                UpdateExpression="set myValueString = :val",
+                ExpressionAttributeValues={
+                        ':val':curValue
+                },
+                ReturnValues="UPDATED_NEW"
+        )
+```
