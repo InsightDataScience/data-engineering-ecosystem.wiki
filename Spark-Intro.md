@@ -48,10 +48,8 @@ export SPARK_WORKER_CORES=$(echo $(nproc)*3 | bc)
 
 ## Configure worker nodes on master
 SSH into the master node and run the following:
-</pre>
 
 SSH into master node
-<pre>
 <b>localhost</b>$ ssh -i ~/.ssh/personal_aws.pem ubuntu@master-public-dns
 
 Create a slaves file under $SPARK_HOME/conf
