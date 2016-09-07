@@ -1,6 +1,6 @@
 Welcome to the data-engineering-devs wiki!
 
-This contains documentation for different technologies - these documents will be updated regularly, with new versions announced on the Slack 'de_issues' channel.
+This contains documentation for different technologies
 
 [Data Engineering Ecosystem](de-ecosystem)
 
