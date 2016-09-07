@@ -171,7 +171,7 @@ Next we will create an sbt file named exercise.sbt in the project folder
 <b>master-node:~</b>$ nano my-project/exercise.sbt
 </pre>
 Place the following into exercise.sbt. This will be used later when we compile our scala application.
-```
+```scala
 name := "price_data"
 
 version := "1.0"
@@ -187,7 +187,8 @@ Now create a file under my-project/src/main/scala named price_data.scala. This w
 <b>master-node:~</b>$ nano my-project/src/main/scala/price_data.scala
 </pre>
 You can paste the following into price_data.scala
-```
+
+```scala
 import org.apache.spark.SparkContext
 import org.apache.spark.SparkContext._
 import org.apache.spark.SparkConf
