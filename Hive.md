@@ -67,7 +67,7 @@ We would like to compute the average price and total volume traded at each 30 mi
 
 Mapping each time stamp to a 30 minute interval requires some string manipulation and can be done within a Hive query. Now we will create a Hive script named price_data.sql. Place the following into the file:
 <pre>
-namenode:~$ touch price_data.sql
+<b>namenode:~</b>$ touch price_data.sql
 
 DROP TABLE price_data;
 
@@ -79,17 +79,18 @@ DESCRIBE price_data;
 
 INSERT OVERWRITE DIRECTORY ‘/user/price_data_output_hive’
 SELECT min30, AVG(price), SUM(volume)
-FROM (SELECT concat(substr(time,1,11), if(substr(time,12,2)<”30”,”00”,”30”), “00”) AS min30, price, volume FROM price_data) compressed
+FROM (SELECT concat(substr(time,1,11), if(substr(time,12,2)&lt;”30”,”00”,”30”), “00”) AS min30, price, volume FROM price_data) compressed
 GROUP BY min30
 ORDER BY min30;
 </pre>
 
 The Hive script can be run with the following command:
+
 <pre>
 <b>namenode:~</b>$ hive -f price_data.sql
 </pre>
 
-While the job is running you can go to public_dns_of_namenode:8088 and view the job being submitted and its status. Once the job is finished, it will show up in the job history under public_dns_of_namenode:19888. The output for this dataset should look somewhat like the following by executing the following command:
+While the job is running you can go to `public_dns_of_namenode:8088` and view the job being submitted and its status. Once the job is finished, it will show up in the job history under `public_dns_of_namenode:19888`. The output for this dataset should look somewhat like the following by executing the following command:
 <pre>
 <b>namenode:~</b>$ hdfs dfs -cat /user/price_data_output_hive/part-r-00000
 </pre>
