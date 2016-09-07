@@ -10,24 +10,24 @@ Hadoop 2.4 or higher
 Spark will be installed on the master and all the workers. The workers will be then configured by modifying the spark-env.sh on the master node.
 
 Run the following on the master and all workers by SSH-ing into each node:
-```
+<pre>
 Install java-development-kit and scala
-master-slave-node$ sudo apt-get update
-master-slave-node$ sudo apt-get install openjdk-7-jdk scala
+<b>master-slave-node</b>$ sudo apt-get update
+<b>master-slave-node</b>$ sudo apt-get install openjdk-7-jdk scala
 
 Install sbt
-master-slave-node$ wget https://dl.bintray.com/sbt/debian/sbt-0.13.7.deb -P ~/Downloads
-master-slave-node$ sudo dpkg -i ~/Downloads/sbt-0.13.7.deb
-master-slave-node$ sudo apt-get install sbt
+<b>master-slave-node</b>$ wget https://dl.bintray.com/sbt/debian/sbt-0.13.7.deb -P ~/Downloads
+<b>master-slave-node</b>$ sudo dpkg -i ~/Downloads/sbt-0.13.7.deb
+<b>master-slave-node</b>$ sudo apt-get install sbt
 
 Install Spark
-master-slave-node$ wget http://apache.mirrors.tds.net/spark/spark-1.6.1/spark-1.6.1-bin-hadoop2.6.tgz -P ~/Downloads
-master-slave-node$ sudo tar zxvf ~/Downloads/spark-1.6.1-bin-hadoop2.6.tgz -C /usr/local
-master-slave-node$ sudo mv /usr/local/spark-1.6.1-bin-hadoop2.6 /usr/local/spark
-master-slave-node$ sudo chown -R ubuntu /usr/local/spark
+<b>master-slave-node</b>$ wget http://apache.mirrors.tds.net/spark/spark-1.6.1/spark-1.6.1-bin-hadoop2.6.tgz -P ~/Downloads
+<b>master-slave-node</b>$ sudo tar zxvf ~/Downloads/spark-1.6.1-bin-hadoop2.6.tgz -C /usr/local
+<b>master-slave-node</b>$ sudo mv /usr/local/spark-1.6.1-bin-hadoop2.6 /usr/local/spark
+<b>master-slave-node</b>$ sudo chown -R ubuntu /usr/local/spark
 
 Set the SPARK_HOME environment variable and add to PATH in .profile
-master-slave-node$ sudo nano ~/.profile
+<b>master-slave-node</b>$ sudo nano ~/.profile
 Add the following to ~/.profile and source it
 
 export SPARK_HOME=/usr/local/spark
@@ -36,9 +36,9 @@ export PATH=$PATH:$SPARK_HOME/bin
 master-slave-node$ . ~/.profile
 
 Set the Java path for spark-env
-master-slave-node$ cp $SPARK_HOME/conf/spark-env.sh.template $SPARK_HOME/conf/spark-env.sh
+<b>master-slave-node</b>$ cp $SPARK_HOME/conf/spark-env.sh.template $SPARK_HOME/conf/spark-env.sh
 
-master-slave-node$ sudo nano $SPARK_HOME/conf/spark-env.sh
+<b>master-slave-node</b>$ sudo nano $SPARK_HOME/conf/spark-env.sh
 Add the following to the spark-env.sh
 
 export JAVA_HOME=/usr
@@ -48,7 +48,7 @@ export SPARK_WORKER_CORES=$(echo $(nproc)*3 | bc)
 
 ## Configure worker nodes on master
 SSH into the master node and run the following:
-```
+</pre>
 SSH into master node
 localhost$ ssh -i ~/.ssh/personal_aws.pem ubuntu@master-public-dns
 
