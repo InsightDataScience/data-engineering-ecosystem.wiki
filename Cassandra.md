@@ -191,7 +191,7 @@ Removing a Cassandra node is quite simple using the nodetool. First we need to k
 
     any-node:~$ nodetool status
 
-![](https://github.com/InsightDataScience/data-engineering-devs/img/cassandra/cassandra1.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/raw/master/img/cassandra/cassandra1.png)
 
 The Status of the node is on the left most column. We can see that the last node shows DN which means it is down. We will use the Host ID to remove this from the cluster
 
@@ -199,7 +199,7 @@ The Status of the node is on the left most column. We can see that the last node
 
 Afterwards you can check the nodes in the ring again. The data should now be redistributed amongst the remaining nodes.
 
-![](https://github.com/InsightDataScience/data-engineering-devs/img/cassandra/cassandra2.png)
+![](https://github.com/InsightDataScience/data-engineering-devs/raw/master/img/cassandra/cassandra2.png)
 
 # Getting started with Cassandra 
 

@@ -10,11 +10,11 @@ Hadoop (must have run the following start-dfs.sh, start-yarn, mr-jobhistory-daem
 This installation process only needs to be executed on the Master/Namenode.
 
 We will grab the hive 1.2.0 version and save it to a Downloads folder. Next we will install it into our /usr/local directory and rename the folder to simply hive
-```
-namenode:~$ wget http://apache.mesi.com.ar/hive/stable/apache-hive-1.2.0-bin.tar.gz -P ~/Downloads
-namenode:~$ sudo tar zxvf ~/Downloads/apache-hive-*.tar.gz -C /usr/local
-namenode:~$ sudo mv /usr/local/apache-hive-* /usr/local/hive
-```
+<pre>
+<b>namenode:~</b>$ wget http://apache.mesi.com.ar/hive/stable/apache-hive-1.2.0-bin.tar.gz -P ~/Downloads
+<b>namenode:~</b>$ sudo tar zxvf ~/Downloads/apache-hive-*.tar.gz -C /usr/local
+<b>namenode:~</b>$ sudo mv /usr/local/apache-hive-* /usr/local/hive
+</pre>
 
 # Set Environment Variables
 We will next add the Hive environment variables in the ~/.profile
@@ -27,9 +27,9 @@ export PATH=$PATH:$HIVE_HOME/bin
 ```
 
 Source the file so the environment variables are in the current shell session.
-```
-namenode:~$ . ~/.profile
-```
+<pre>
+<b>namenode:~</b>$ . ~/.profile
+</pre>
 
 # Bring up WebUIs
 Let’s open the WebUI to view the Hadoop cluster and the jobs that are submitted to the custer. This can be viewed at public_dns_of_namenode:8088. The UI should look like the following:
@@ -56,18 +56,18 @@ Example:
 ```
 
 Let’s now transfer this file over to your Hadoop cluster and load it onto HDFS into the folder ‘user’
-```
-local_machine:~$ scp -i <my-personal.pem> <folder path of files> ubuntu@<public_dns_of_namenode>:~/
+<pre>
+<b>local_machine:~</b>$ scp -i <my-personal.pem> <folder path of files> ubuntu@<public_dns_of_namenode>:~/
 
-namenode:~$ hdfs dfs -mkdir /user
-namenode:~$ hdfs dfs -copyFromLocal ~/price_data*.txt /user
-```
+<b>namenode:~</b>$ hdfs dfs -mkdir /user
+<b>namenode:~</b>$ hdfs dfs -copyFromLocal ~/price_data*.txt /user
+</pre>
 
 We would like to compute the average price and total volume traded at each 30 minute interval. To do this we will need to map each timestamp to a 30 minute time slot. Next we will perform an average on the price and a sum of the contracts traded in each 30 minute time slot. 
 
 Mapping each time stamp to a 30 minute interval requires some string manipulation and can be done within a Hive query. Now we will create a Hive script named price_data.sql. Place the following into the file:
-```
-namenode:~$ touch price_data.sql
+<pre>
+<b>namenode:~</b>$ touch price_data.sql
 
 DROP TABLE price_data;
 
@@ -79,20 +79,21 @@ DESCRIBE price_data;
 
 INSERT OVERWRITE DIRECTORY ‘/user/price_data_output_hive’
 SELECT min30, AVG(price), SUM(volume)
-FROM (SELECT concat(substr(time,1,11), if(substr(time,12,2)<”30”,”00”,”30”), “00”) AS min30, price, volume FROM price_data) compressed
+FROM (SELECT concat(substr(time,1,11), if(substr(time,12,2)&lt;”30”,”00”,”30”), “00”) AS min30, price, volume FROM price_data) compressed
 GROUP BY min30
 ORDER BY min30;
-```
+</pre>
 
 The Hive script can be run with the following command:
-```
-namenode:~$ hive -f price_data.sql
-```
 
-While the job is running you can go to public_dns_of_namenode:8088 and view the job being submitted and its status. Once the job is finished, it will show up in the job history under public_dns_of_namenode:19888. The output for this dataset should look somewhat like the following by executing the following command:
-```
-namenode:~$ hdfs dfs -cat /user/price_data_output_hive/part-r-00000
-```
+<pre>
+<b>namenode:~</b>$ hive -f price_data.sql
+</pre>
+
+While the job is running you can go to `public_dns_of_namenode:8088` and view the job being submitted and its status. Once the job is finished, it will show up in the job history under `public_dns_of_namenode:19888`. The output for this dataset should look somewhat like the following by executing the following command:
+<pre>
+<b>namenode:~</b>$ hdfs dfs -cat /user/price_data_output_hive/part-r-00000
+</pre>
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/hive/hive_output.png)
 
@@ -102,8 +103,8 @@ Bonus: How do the run times compare between Pig and Hive? How about ease of prog
 
 # Hive CLI
 We will create a CSV file and populate it with some data. This should be done on the Hadoop namenode.
-```
-node:~$ nano user_info.csv
+<pre>
+<b>node:~</b>$ nano user_info.csv
 
 Add the following lines to the CSV file
 
@@ -113,21 +114,21 @@ Add the following lines to the CSV file
 4,Taylor,Lockwood,24,41000,Male
 5,Sanjiv,Singh,25,51000,Male
 
-node:~$ hdfs dfs -mkdir /data
-node:~$ hdfs dfs -copyFromLocal user_info.csv /data
-```
+<b>node:~</b>$ hdfs dfs -mkdir /data
+<b>node:~</b>$ hdfs dfs -copyFromLocal user_info.csv /data
+</pre>
 
 Start Hive on the namenode.
 
-```
-namenode:~$ hive
+<pre>
+<b>namenode:~</b>$ hive
 hive> create external table user_info2 (id INT, fname STRING, lname STRING, age INT, salary INT, gender STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
 hive> LOAD DATA INPATH '/data/user_info.csv' INTO TABLE user_info;
 
 Check the table contents
 
 hive> SELECT * FROM user_info;
-```
+</pre>
 
 It would look as follows:
 

@@ -13,6 +13,7 @@ This contains documentation for different technologies - these documents will be
 
 * [Kafka](Kafka)
 * [Kafka - Advanced](Kafka-advanced)
+* [Kinesis](Kinesis)
 * [Camus](Camus)
 * [Secor](Secor)
 
@@ -43,10 +44,11 @@ This contains documentation for different technologies - these documents will be
 * [Elasticsearch Dev](elasticsearch)
 * [Neo4j](neo4j)
 * [Redis Dev](Redis)
+* [DynamoDB](DynamoDB)
 
 **Web Framework**
 
-* Flask 
+* [Flask](Flask) 
 
 **Others**
 

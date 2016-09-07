@@ -7,6 +7,10 @@
 * [AWS @ Insight](https://github.com/InsightDataScience/data-engineering-devs/wiki/AWS)
 * [Adding Volume to AWS EC2 Instances](https://github.com/InsightDataScience/data-engineering-devs/wiki/adding-volume)
 
+##Ingestion
+
+* [Kinesis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kinesis)
+
 ##File Systems
 
 * [HDFS](https://github.com/InsightDataScience/data-engineering-devs/wiki/HDFS)
@@ -16,6 +20,7 @@
 ##Batch Processing
 
 * [Hadoop Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/hadoop-intro)
+* [Hadoop MapReduce](https://github.com/InsightDataScience/data-engineering-devs/wiki/Hadoop-MapReduce)
 * [Hive](https://github.com/InsightDataScience/data-engineering-devs/wiki/hive)
 * [Pig](https://github.com/InsightDataScience/data-engineering-devs/wiki/pig)
 * [Spark Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-intro)
@@ -30,6 +35,7 @@
 
 * [Cassandra](https://github.com/InsightDataScience/data-engineering-devs/wiki/Cassandra)
 * [HBase](https://github.com/InsightDataScience/data-engineering-devs/wiki/HBase)
+* [DynamoDB](https://github.com/InsightDataScience/data-engineering-devs/wiki/DynamoDB)
 * [Elasticsearch](https://github.com/InsightDataScience/data-engineering-devs/wiki/elasticsearch)
 * [Neo4j](https://github.com/InsightDataScience/data-engineering-devs/wiki/neo4j)
 * [Redis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Redis)
@@ -40,3 +46,4 @@
 * [Supervisor](https://github.com/InsightDataScience/data-engineering-devs/wiki/supervisor)
 * [GitHub Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/GitHub-Intro)
 * [CDH5](https://github.com/InsightDataScience/data-engineering-devs/wiki/cdh5)
+* [Flask](https://github.com/InsightDataScience/data-engineering-devs/wiki/Flask)
