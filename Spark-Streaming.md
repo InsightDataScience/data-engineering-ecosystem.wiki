@@ -77,7 +77,7 @@ addSbtPlugin("com.eed3si9n" % "sbt-assembly" % "0.12.0")
 
 Let’s now create the source file under the <b>src/main/scala</b> named <b>price_data.scala</b>. This file will compute the average price and total volume traded in the last 2 seconds for each data source by streaming data from the 4 Kafka partitions. Place the following into <b>price_data.scala</b>
 
-<pre>
+```scala
 import kafka.serializer.StringDecoder
 
 import org.apache.spark.streaming._
@@ -139,8 +139,7 @@ object SQLContextSingleton {
     instance
   }
 }
-</pre>
-
+```
 <a name="sparkjob"/>
 #### Compile and submit job to Spark
 
