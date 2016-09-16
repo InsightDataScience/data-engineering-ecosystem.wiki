@@ -81,7 +81,7 @@ Add the following two lines
 <b><i>kafka.brokers= </i></b>
 <blockquote><b>
 add a list of kafka broker node addresses with the kafka port.
-e.g. kafka.brokers=<public_dns_1>:9092,<public_dns_2>:9092,<public_dns_3>:9092 
+e.g. kafka.brokers=&lt;public_dns_1&gt;:9092,&lt;public_dns_1&gt;:9092,&lt;public_dns_1&gt;:9092:9092 
 No spaces between the commas or ‘=’ sign
 </blockquote></b>
 …
