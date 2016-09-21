@@ -52,8 +52,9 @@ This contains documentation for different technologies
 
 **Others**
 
-* [Zookeeper](zookeeper)
-* [Supervisor](supervisor)
-* [Github Intro](GitHub-Intro)
 * [CDH5](cdh5)
+* [Github Intro](GitHub-Intro)
+* [Maven](Maven)
+* [Supervisor](supervisor)
+* [Zookeeper](zookeeper)
 
