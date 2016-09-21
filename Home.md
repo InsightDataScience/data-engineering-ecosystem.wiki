@@ -53,6 +53,7 @@ This contains documentation for different technologies
 **Others**
 
 * [CDH5](cdh5)
+* [Flask](Flask)
 * [Github Intro](GitHub-Intro)
 * [Maven](Maven)
 * [Supervisor](supervisor)
