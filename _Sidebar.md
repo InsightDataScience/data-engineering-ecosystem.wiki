@@ -46,8 +46,9 @@
 
 ##Other
 
+* [CDH5](https://github.com/InsightDataScience/data-engineering-devs/wiki/cdh5)
+* [GitHub Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/GitHub-Intro)
+* [Flask](https://github.com/InsightDataScience/data-engineering-devs/wiki/Flask)
+* [Maven](https://github.com/InsightDataScience/data-engineering-devs/wiki/Maven)
 * [Zookeeper](https://github.com/InsightDataScience/data-engineering-devs/wiki/zookeeper)
 * [Supervisor](https://github.com/InsightDataScience/data-engineering-devs/wiki/supervisor)
-* [GitHub Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/GitHub-Intro)
-* [CDH5](https://github.com/InsightDataScience/data-engineering-devs/wiki/cdh5)
-* [Flask](https://github.com/InsightDataScience/data-engineering-devs/wiki/Flask)
