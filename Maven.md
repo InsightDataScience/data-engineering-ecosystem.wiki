@@ -59,22 +59,24 @@ mvn archetype:generate 								\
 does nothing more than create new project based off of the Maven Quickstart archetype, and we call the project "hello.world" and the output of a build of the code "hello-app".  **Note that the GroupId may not contain dashes, if the GroupId was `hello-world`, you would get errors later when trying to build your project.   The ArtifactId may contain dashes**
 
 ### Result of mvn archetype:generate
-After running the `mvn archetype:generate` command, a lot has taken place.  You now have a directory called `hello-app`.  That directory now has the structure
+After running the `mvn archetype:generate` command, a lot has taken place.  The directory of your project now has the structure
 
 ```
 ├── pom.xml
-└── src
-    ├── main
-    │   └── java
-    │       └── hello.world
-    │           └── App.java
-    └── test
-        └── java
-            └── hello-world
-                └── AppTest.java
+├── src
+│   ├── main
+│   │   └── java
+│   │       └── hello
+│   │           └── world
+│   │               └── App.java
+│   └── test
+│       └── java
+│           └── hello
+│               └── world
+│                   └── AppTest.java
 ```
 
-This directory structure is mainly determined by the archetyped that we specified, namely the Maven quickstart archetype.  Notice that the groupId `hello.world` appears in the directory structure and that `.` creates a directory between `hello` and `world` .  The files `App.java` and `AppTest.java` are from a simple "Hello World" example app.  
+This directory structure is mainly determined by the archetype that we specified, namely the Maven quickstart archetype.  Notice that the groupId `hello.world` appears in the directory structure and that `.` creates a directory between `hello` and `world` .  The files `App.java` and `AppTest.java` are from a simple "Hello World" example app.  
 
 #### The pom.xml file
 This contains all the meta data related to your project in XML format.  This will be modified later when adding in external dependencies to your project. 
