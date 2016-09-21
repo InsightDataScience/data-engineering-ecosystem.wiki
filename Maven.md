@@ -38,13 +38,13 @@ Each project will generate a primary artifact -- an artifact in software enginee
 ## Hello world example
 From the previous discussion, to create a new Maven project, one uses `archetype:generate` to create a project from one of the 1500+ templates Maven makes available.  To wrap your head around what goes into creating a Maven project, here is a summary
 
-> Each Maven project has a unique identifier, namely the GroupId.  
-> 
-> The primary "thing" or artifact resulting from the project is call the ArtifactId
-> 
-> Creating a new Maven project is done by specifying a template, or archetype, for the project
-> 
-> The archetype is a Maven project, and as such it has a GroupId and associated ArtifactId, and to specify which archetype you use, one specifies the archetypes GroupId and ArtifactId.  
+* Each Maven project has a unique identifier, namely the GroupId.  
+
+* The primary "thing" or artifact resulting from the project is call the ArtifactId
+
+* Creating a new Maven project is done by specifying a template, or archetype, for the project
+ 
+* The archetype is a Maven project, and as such it has a GroupId and associated ArtifactId, and to specify which archetype you use, one specifies the archetypes GroupId and ArtifactId.  
 
 Thus, the following command
 
