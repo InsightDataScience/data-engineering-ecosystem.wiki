@@ -35,7 +35,7 @@ The `GroupId` is a unique identifier for your project.  For example, Apache Flin
 
 Each project will generate a primary artifact -- an artifact in software engineering is loosely defined as a something produced by a code-base.  The `artifactId` is a unique identifier that you specify.  Typically, this will be a JAR file and have the form <artifactID><version>.jar.
 
-### Hello world example
+## Hello world example
 From the previous discussion, to create a new Maven project, one uses `archetype:generate` to create a project from one of the 1500+ templates Maven makes available.  To wrap your head around what goes into creating a Maven project, here is a summary
 
 > Each Maven project has a unique identifier, namely the GroupId.  
