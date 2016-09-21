@@ -44,7 +44,7 @@ From the previous discussion, to create a new Maven project, one uses `archetype
 > 
 > Creating a new Maven project is done by specifying a template, or archetype, for the project
 > 
-> The archetype is a Maven project, and as such it has a GroupId and associated ArtifactId, and specifying which archetype you use, you specify the archetypes GroupId and ArtifactId.  
+> The archetype is a Maven project, and as such it has a GroupId and associated ArtifactId, and to specify which archetype you use, one specifies the archetypes GroupId and ArtifactId.  
 
 Thus, the following command
 
