@@ -7,13 +7,13 @@ Flink is a distributed data processing tool that combines streaming and batch pr
 
 *  Event-time processing.  With caching state at the level of the stream processor, Flink is able to carry out queries on streams of data based on the timestamp in the data, as opposed to, e.g. processing that last second of data to enter your system.    
 
-* Flink has a Complex Event Processing (CEP) library.  Again, by caching the state of the stream, pattern matching becomes possible in Flink.  Flink has a nice example [here]() about how one can take temperature and power measurements of severs and if two consecutive temperature measurements above a threshold are observed, Flink creates an alert, and all without using an external database.  
+* Flink has a Complex Event Processing (CEP) library.  Again, by caching the state of the stream, pattern matching becomes possible in Flink.  Flink has a nice example [here](https://flink.apache.org/news/2016/04/06/cep-monitoring.html) about how one can take temperature and power measurements of severs and if two consecutive temperature measurements above a threshold are observed, Flink creates an alert, and all without using an external database.  
 
 * Flink has a graph (Gelly) and a machine learning (Flink-ML) libraries for batch processing, and has a DataSet API that allows for distributed data processing.
 
 ## Example of streaming job in Java
 
-The Following example is a simplified version of the example of sensor data found [here]().  
+The Following example is a simplified version of the example of sensor data found [here](blogposts).  
 
 ```java
 
@@ -99,13 +99,11 @@ The examle to generate data is below.  Note that this class is only used in this
 }
 ```
 ### Using Java 8
-The above example makes use of Java version 1.8, which allows for lambdas which, in this and many other examples, significantly reduces the lines of code needed.  
-
-We recommend installing Java 1.8 via (INSTRUCTION HERE)
+The above example makes use of Java version 1.8, which allows for lambdas which, in this and many other examples, significantly reduces the lines of code in the example.  
 
 ### Creating a Flink project in IntelliJ
 
-* Download the community edition of IntelliJ here (ADD LINK)
+* Download the community edition of IntelliJ [here](https://www.jetbrains.com/idea/#chooseYourEdition)
 * Click File -> New -> Project...
 * Click Maven and make sure your Project SDK is Java version 1.8.  Click on Next
 * Type in flink.example for the GroupID and flinkStreamExample for the ArtifactID
@@ -160,8 +158,7 @@ Running this program on your local machine is quite easy, namely
 
 * Click on Run -> Run -> streamExample
 
-After a few seconds have passed by, you should have a out/ directory in the base directory of the project.  This should contain two files, labeled 1 and 2 THAT CONTAIN.......
-
+After a few seconds have passed by, you should have a out/ directory in the base directory of the project.  This should contain two files, labeled 1 and 2 that contain the sum of each window of sensor readings.  
 
 ### Running locally using the command line
 To test your code locally, you can start Flink on your local machine via
@@ -184,10 +181,6 @@ To run in Flink, use the command
 
 
 ### Running on a cluster
-Assuming that you have a Flink cluster setup ETC ETC.
-
-Make sure that the following configs have been set, namely 
-(TASK SLOTS!)
 
 To build the project use the maven command
 
