@@ -32,6 +32,7 @@
 
 ##Stream Processing
 
+* [Flink](https://github.com/InsightDataScience/data-engineering-devs/wiki/flink)
 * [Spark Streaming](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-streaming)
 * [Storm](https://github.com/InsightDataScience/data-engineering-devs/wiki/storm)
 
