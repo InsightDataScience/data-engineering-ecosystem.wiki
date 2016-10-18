@@ -23,6 +23,7 @@ Table of Contents
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/ecosystem/eco1.png)
 
+
 <a name="ingestion"/>
 ###Data Ingestion
 
