@@ -1,16 +1,6 @@
 # Data Engineering Ecosystem
 
-
 Table of Contents
-
-1 Data Pipeline
-2 Data Ingestion
-3 Distributed File System
-4 Batch Processing
-5 Real-time Processing
-6 Data Stores
-7 Web Application Frameworks
-8 Visualization Tools
 
 1. [Data Pipeline](#pipeline)
 
@@ -29,12 +19,12 @@ Table of Contents
 8. [Visualization Tools](#vis)
  
 <a name="pipeline"/>
-### Data Pipeline
+###Data Pipeline
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/ecosystem/eco1.png)
 
 <a name="ingestion"/>
-### Data Ingestion
+###Data Ingestion
 
 Data ingestion is the first component in the process of building a big data pipeline. Ingestion technologies come into play when data must be collected from multiple sources in a distributed and reliable way.
 Most data ingestion technologies can be thought of as persistent queues that collect data from various sources, such as web logs and third party APIs, and deliver it to a centralized distributed file system, such as [HDFS](http://hortonworks.com/apache/hdfs/), or a real-time (stream) processing module, such as [Storm](http://storm.apache.org/releases/current/Tutorial.html), [Flink](http://flink.apache.org/features.html), [Spark Streaming](http://spark.apache.org/streaming/) and [Spark Structured Streaming](https://databricks.com/blog/2016/07/28/structured-streaming-in-apache-spark.html).
@@ -43,7 +33,7 @@ Most data ingestion technologies can be thought of as persistent queues that col
 
 Data ingestion can be categorized as follows:
 
-1. **Batch**: This refers to importing data in the form of files as a dump, transforming it as needed and delivering it to a distributed file system. An example could be any form of data dump like [Common Crawl]()https://commoncrawl.org/, [GitHub Archive](https://www.githubarchive.org/), etc. 
+1. **Batch**: This refers to importing data in the form of files as a dump, transforming it as needed and delivering it to a distributed file system. An example could be any form of data dump like [Common Crawl](https://commoncrawl.org/), [GitHub Archive](https://www.githubarchive.org/), etc. 
 
 2. **Real-time (Streaming)**: It refers to a continuous stream of real time data where each data item is ingested as it is emitted by the source. For example, Twitter, sensor data, Uber cab updates, etc. 
 
@@ -51,8 +41,10 @@ Data ingestion can be categorized as follows:
 
 Sometimes, data ingestion challenges go beyond funneling information from multiple specific sources into a single data store. Often, there may be several business problems at play: ​
 
-* Lots of different and/or disparate data coming from or residing on multiple systems
+* Lots of different and/or disparate data coming from or residing on multiple systems.
+
 * Structure and schema of the data differs depending on the source and both are subject to change over time.
+
 ​* Values also are often messy and contain unexpected content.
 
 In this [blog post](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying), Linkedin's Jay Kreps outlined how engineers used the concept behind log files to bridge the data integration gap. Apache Kafka was born from that work.
