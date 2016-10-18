@@ -95,11 +95,11 @@ export JAVA_HOME=/usr
 Configure core-site.xml
 <b>name-or-data-node</b>$ sudo nano $HADOOP_HOME/etc/hadoop/core-site.xml
 
-Scroll down to the <configuration> tag and add the following between the <configuration> tags
+Scroll down to the &lt;configuration&gt; tag and add the following between the &lt;configuration&gt; tags
 
 &lt;property&gt; 
-   &lt;name>fs.defaultFS&lt;/name&gt;
-   &lt;value>hdfs://<b>namenode-public-dns</b>:9000&lt;/value&gt;
+   &lt;name&gt;fs.defaultFS&lt;/name&gt;
+   &lt;value&gt;hdfs://<b>namenode-public-dns</b>:9000&lt;/value&gt;
 &lt;property&gt; 
 
 Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS public DNS
@@ -107,7 +107,7 @@ Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS pub
 Configure yarn-site.xml
 <b>name-or-data-node</b>$ sudo nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
 
-Scroll down to the <configuration&gt; tag and add the following between the <configuration> tags
+Scroll down to the &lt;configuration&gt; tag and add the following between the &lt;configuration&gt; tags
 
 &lt;property&gt;
    &lt;name&gt;yarn.nodemanager.aux-services&lt;/name&gt;
@@ -140,7 +140,7 @@ Configure mapred-site.xml
 First make a mapred-site.xml by copying the mapred-site.xml.template file
 name-or-data-node$ sudo cp $HADOOP_HOME/etc/hadoop/mapred-site.xml.template $HADOOP_HOME/etc/hadoop/mapred-site.xml
 name-or-data-node$ sudo nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
-Scroll down to the <configuration> tag and add the following between the <configuration> tags
+Scroll down to the &lt;configuration&gt; tag and add the following between the &lt;configuration&gt; tags
 
 &lt;property&gt;
    &lt;name&gt;mapreduce.jobtracker.address&lt;/name&gt;
@@ -182,7 +182,7 @@ The namenode and datanodes will be added to this list in the format of the publi
 
 <b>namenode</b>$ sudo nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
 
-Scroll down to the <configuration> tag and add the following between the <configuration> tags
+Scroll down to the &lt;configuration&gt; tag and add the following between the &lt;configuration&gt; tags
 
 &lt;property&gt;
    &lt;name&gt;dfs.replication&lt;/name&gt;
@@ -238,7 +238,7 @@ This must be done on each datanode you have in your Hadoop cluster
 <pre>
 <b>datanode</b>$ sudo nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
 
-Scroll down to the <configuration> tag and add the following between the <configuration> tags
+Scroll down to the &lt;configuration&gt; tag and add the following between the &lt;configuration&gt; tags
 
 &lt;property&gt;
    &lt;name&gt;dfs.replication&lt;/name&gt;
