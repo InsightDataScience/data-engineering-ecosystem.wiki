@@ -50,13 +50,13 @@ name := "price_data"
 
 version := "1.0"
 
-scalaVersion := "2.10.4"
+scalaVersion := "2.11.8"
 
 libraryDependencies ++= Seq(
-"org.apache.spark" %% "spark-core" % "1.3.0" % "provided",
-"org.apache.spark" %% "spark-sql" % "1.3.0" % "provided",
-"org.apache.spark" % "spark-streaming_2.10" % "1.3.0" % "provided",
-"org.apache.spark" % "spark-streaming-kafka_2.10" % "1.3.0"
+"org.apache.spark" %% "spark-core" % "2.0.0" % "provided",
+"org.apache.spark" %% "spark-sql" % "2.0.0" % "provided",
+"org.apache.spark" %% "spark-streaming" % "2.0.0" % "provided",
+"org.apache.spark" %% "spark-streaming-kafka-0-8" % "2.0.0"
 )
 
 mergeStrategy in assembly := {
@@ -156,10 +156,10 @@ master-node:~/stream-example$ sbt package
 
 The project can then be submitted to Spark with the following
 <pre>
-master-node:~/stream-example$ spark-submit --class <name_from_build.sbt> --master spark://<hostname_or_first_part_of_private_DNS>:7077 --jars target/scala-2.10/price_data-assembly-1.0.jar target/scala-2.10/price_data_2.10-1.0.jar
+master-node:~/stream-example$ spark-submit --class <name_from_build.sbt> --master spark://<hostname_or_first_part_of_private_DNS>:7077 --jars target/scala-2.11/price_data-assembly-1.0.jar target/scala-2.11/price_data-assembly-1.0.jar
 
 e.g.
-master-node:~/stream-example$ spark-submit --class PriceDataStreaming --master spark://ip-171-20-36-249:7077 --jars target/scala-2.10/price_data-assembly-1.0.jar target/scala-2.10/price_data_2.10-1.0.jar
+master-node:~/stream-example$ spark-submit --class PriceDataStreaming --master spark://ip-171-20-36-249:7077 --jars target/scala-2.11/price_data-assembly-1.0.jar target/scala-2.11/price_data-assembly-1.0.jar
 </pre>
 
 After some initialization you should start seeing results being computed and print to screen every 2 seconds.
