@@ -138,7 +138,7 @@ Here we will simply look for a movie that contains the word CIA in its descripti
 <b>node</b>$ python
 >>> from elasticsearch import Elasticsearch
 >>> import json
->>> es = Elasticsearch()
+>>> es = Elasticsearch(http_auth=('elastic','changeme'))
 >>> result = es.search(index="movie_db", body={'query': {'match': {'description': 'CIA'}}})
 >>> print json.dumps(result, indent=2)
 
