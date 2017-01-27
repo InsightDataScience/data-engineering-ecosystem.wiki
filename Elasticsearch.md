@@ -91,7 +91,7 @@ Start Elasticsearch
 You can check to see if all nodes are up and running by executing the following on any of the nodes.
 
 <pre>
-<b>node</b>$ curl 'localhost:9200/_cat/health?v'
+<b>node</b>$ curl --user elastic:changeme 'localhost:9200/_cat/health?v'
 </pre>
 
 Output should look like the following with a 3 node cluster
@@ -186,8 +186,8 @@ If you are planning to shut down the Elasticsearch nodes you can try the followi
 
 ```
 # Shutdown local node
-$ curl -XPOST 'http://localhost:9200/_cluster/nodes/_local/_shutdown'
+$ curl --user elastic:changeme -XPOST 'http://localhost:9200/_cluster/nodes/_local/_shutdown'
 
 # Shutdown all nodes in the cluster
-$ curl -XPOST 'http://localhost:9200/_shutdown'
+$ curl --user elastic:changeme -XPOST 'http://localhost:9200/_shutdown'
 ```
