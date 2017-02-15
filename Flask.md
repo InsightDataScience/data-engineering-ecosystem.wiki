@@ -351,7 +351,7 @@ Add the following lines to the html file
     {% block emailid %} <!-- this is the name of the block below -->
            <div class="row" style="height:100vh;">
                    <div class="col-md-4 col-md-offset-4" style="margin-top:10vh;">
-                           <form action"emailop" method="POST">
+                           <form action="email" method="POST">
     <!-- action is the html template that will return the result to this input query -->
                                    <div class="form-group text-center">
                                            <label style="font-weight:300; font-size:36px;">Type in an email id</label>
