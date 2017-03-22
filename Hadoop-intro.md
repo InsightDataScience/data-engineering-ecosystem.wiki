@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 
 Before we begin, it’s important to roughly understand the three components of Hadoop:
 
