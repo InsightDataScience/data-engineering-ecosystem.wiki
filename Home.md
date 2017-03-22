@@ -1,4 +1,4 @@
-Welcome to the data-engineering-devs wiki!
+Welcome to the data engineering wiki!
 
 This contains documentation for different technologies
 
@@ -20,7 +20,7 @@ This contains documentation for different technologies
 **File Systems**
 
 * [HDFS](HDFS)
-* [AWS S3] (aws-simple-storage-service-(s3))
+* [AWS S3] (aws-simple-storage-service-s3)
 * [Alluxio](alluxio)
 
 **Batch Processing**
