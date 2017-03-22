@@ -20,7 +20,7 @@ This contains documentation for different technologies
 **File Systems**
 
 * [HDFS](HDFS)
-* [AWS S3] (aws-simple-storage-service-s3)
+* [AWS S3](aws-s3)
 * [Alluxio](alluxio)
 
 **Batch Processing**
