@@ -19,13 +19,15 @@ Table of Contents
 8. [Visualization Tools](#vis)
  
 <a name="pipeline"/>
-###Data Pipeline
+
+### Data Pipeline
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/ecosystem/eco1.png)
 
 
 <a name="ingestion"/>
-###Data Ingestion
+
+### Data Ingestion
 
 Data ingestion is the first component in the process of building a big data pipeline. Ingestion technologies come into play when data must be collected from multiple sources in a distributed and reliable way.
 Most data ingestion technologies can be thought of as persistent queues that collect data from various sources, such as web logs and third party APIs, and deliver it to a centralized distributed file system, such as [HDFS](http://hortonworks.com/apache/hdfs/), or a real-time (stream) processing module, such as [Storm](http://storm.apache.org/releases/current/Tutorial.html), [Flink](http://flink.apache.org/features.html), [Spark Streaming](http://spark.apache.org/streaming/) and [Spark Structured Streaming](https://databricks.com/blog/2016/07/28/structured-streaming-in-apache-spark.html).
@@ -56,7 +58,8 @@ Also considered part of the suite of ingestion technologies are serialization to
 
 
 <a name="filesystem"/>
-###Distributed File System
+
+### Distributed File System
 
 Distributed file systems offer many of the features of local file systems, but with added protection, such as storing data redundantly. File systems are often used as a source of truth for later transformations on the data. They are optimized for durable, persistent storage of raw and unstructured data, rather than the quick access and queries that databases provide.
 
@@ -65,7 +68,8 @@ Distributed file systems offer many of the features of local file systems, but w
 
 
 <a name="batch"/>
-###Batch Processing
+
+### Batch Processing
 
 Batch processing is the process of computing a result from historical data (or source of truth). Once the data is ingested into a distributed file system (DFS), a distributed cluster of machines often is used to perform computation on the partial/entire dataset. 
 
@@ -77,7 +81,8 @@ Finally, the computed result is stored in a database. Batch results are always a
 
 
 <a name="realtime"/>
-###Real-time Processing
+
+### Real-time Processing
 
 Because batch processing typically takes a significant period of time to finish, real-time processing is generally used to update values as new data enters the system. In some cases updating values accurately may be time-consuming and not feasible given the time window for processing. 
 
@@ -94,7 +99,8 @@ Other times, it’s about understanding what is happening “under the hood” o
 
 
 <a name="stores"/>
-###Data Stores
+
+### Data Stores
 
 Once data has been processed by the streaming or batch computations, it needs to be stored in a way that can be quickly accessed by the end user or data scientist. 
 
@@ -123,9 +129,9 @@ Here are three examples of high availability incurring a cost:
 *Examples of distributed data stores*: [HBase](http://hbase.apache.org/), [Cassandra](https://www.sitepoint.com/a-quick-introduction-to-apache-cassandra/), [Riak](http://basho.com/products/), [Amazon Redshift](https://aws.amazon.com/redshift/), [Elasticsearch](https://www.elastic.co/products/elasticsearch), [Neo4j](https://neo4j.com/product/)
 
 
-
 <a name="web"/>
-###Web Application Frameworks
+
+### Web Application Frameworks
 
 A web application framework is a software framework that is designed to support the development of dynamic websites, web applications, web services and web resources. The framework aims to alleviate the overhead associated with common activities performed in web development. For example, many frameworks provide libraries for database access, templating frameworks and session management, and they often promote code reuse. 
 
@@ -134,7 +140,8 @@ A web application framework is a software framework that is designed to support 
 
 
 <a name="vis"/>
-###Visualization Tools
+
+### Visualization Tools
 
 Data visualization has typically been popular among data scientists, but may be just as important for engineers. Data visualization is all about telling a data story. From a data engineering perspective, this can include graphs and charts for monitoring systems, job/task dependencies, and simple data exploration.
 
