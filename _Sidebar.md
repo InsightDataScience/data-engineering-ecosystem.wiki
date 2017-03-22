@@ -1,13 +1,13 @@
-##Home
+## Home
 
 * [Home](https://github.com/InsightDataScience/data-engineering-devs/wiki)
 
-##AWS
+## AWS
 
 * [AWS @ Insight](https://github.com/InsightDataScience/data-engineering-devs/wiki/AWS)
 * [Adding Volume to AWS EC2 Instances](https://github.com/InsightDataScience/data-engineering-devs/wiki/adding-volume)
 
-##Ingestion
+## Ingestion
 
 * [Kafka](https://github.com/InsightDataScience/data-engineering-devs/wiki/Kafka)
 * [Kafka-advanced](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Kafka-advanced)
@@ -15,13 +15,13 @@
 * [Camus](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Camus)
 * [Secor](https://github.com/InsightDataScience/data-engineering-ecosystem/wiki/Secor)
 
-##File Systems
+## File Systems
 
 * [HDFS](https://github.com/InsightDataScience/data-engineering-devs/wiki/HDFS)
 * [S3](https://github.com/InsightDataScience/data-engineering-devs/wiki/AWS-Simple-Storage-Service-(S3))
 * [Alluxio](https://github.com/InsightDataScience/data-engineering-devs/wiki/Alluxio)
 
-##Batch Processing
+## Batch Processing
 
 * [Hadoop Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/hadoop-intro)
 * [Hadoop MapReduce](https://github.com/InsightDataScience/data-engineering-devs/wiki/Hadoop-MapReduce)
@@ -30,13 +30,13 @@
 * [Spark Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-intro)
 * [Presto](https://github.com/InsightDataScience/data-engineering-devs/wiki/presto)
 
-##Stream Processing
+## Stream Processing
 
 * [Flink](https://github.com/InsightDataScience/data-engineering-devs/wiki/flink)
 * [Spark Streaming](https://github.com/InsightDataScience/data-engineering-devs/wiki/spark-streaming)
 * [Storm](https://github.com/InsightDataScience/data-engineering-devs/wiki/storm)
 
-##Databases
+## Databases
 
 * [Cassandra](https://github.com/InsightDataScience/data-engineering-devs/wiki/Cassandra)
 * [DynamoDB](https://github.com/InsightDataScience/data-engineering-devs/wiki/DynamoDB)
@@ -45,10 +45,10 @@
 * [Neo4j](https://github.com/InsightDataScience/data-engineering-devs/wiki/neo4j)
 * [Redis](https://github.com/InsightDataScience/data-engineering-devs/wiki/Redis)
 
-##Web frameworks
+## Web frameworks
 * [Flask](https://github.com/InsightDataScience/data-engineering-devs/wiki/Flask)
 
-##Other
+## Other
 
 * [CDH5](https://github.com/InsightDataScience/data-engineering-devs/wiki/cdh5)
 * [GitHub Intro](https://github.com/InsightDataScience/data-engineering-devs/wiki/GitHub-Intro)
