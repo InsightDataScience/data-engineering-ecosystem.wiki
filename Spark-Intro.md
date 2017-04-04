@@ -176,7 +176,7 @@ name := "price_data"
 
 version := "1.0"
 
-scalaVersion := "2.10.4"
+scalaVersion := "2.11.8"
 
 libraryDependencies ++= Seq(
 "org.apache.spark" %% "spark-core" % "1.4.1" % "provided"
@@ -250,7 +250,7 @@ The scala application can be built by moving into the projects folder and compil
 <pre>
 <b>master-node:~</b>$ cd my-project
 <b>master-node:~/my-project</b>$ sbt package
-<b>master-node:~/my-project</b>$ spark-submit --class price_data --master spark://master_hostname:7077 target/scala-2.10/price_data_2.10-1.0.jar
+<b>master-node:~/my-project</b>$ spark-submit --class price_data --master spark://master_hostname:7077 target/scala-2.11/price_data_2.11-1.0.jar
 </pre>
 You will notice that the output file is actually split into two parts for this example. This is because Spark read the file in as two partitions by default. If you wanted a single file out in the end, you could call the .collect() on the last RDD price_vol_min30 before saving it to HDFS.
 <pre>
