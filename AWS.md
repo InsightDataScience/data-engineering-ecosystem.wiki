@@ -21,6 +21,14 @@
 <a name="awsdev"/>
 ## DEV for AWS @ Insight
 
+### Pre-requisites:
+This tutorial expects you to have the following items already configured.
+* VPC
+* Subnet
+* Key-pair (and associated PEM key)
+* Security Group
+
+
 1. You can do a lot of different things with AWS. For now, let’s just start a virtual machine. Click on EC2 (“Elastic Cloud Compute”).
 
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS1.png)
@@ -49,7 +57,7 @@ You can spin up one of the following instance types:
 
 ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS4.png)
 
-5. We can then specify the number of instances to spin up, the VPC to be used and the subnet to be used in that VPC. <b>Choose the VPC that corresponds to your name.</b>
+5. We can then specify the number of instances to spin up, the VPC to be used and the subnet to be used in that VPC. <b>Choose the VPC and subnets that you created earlier.</b>
 
 <a name="configuring"/>
 ## Configuring Instance details
@@ -69,7 +77,7 @@ You can spin up one of the following instance types:
 
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS9.png)
 
-9. We will then review our instances and then launch. You will then be asked to choose a pem-key which will be used to login to these instances.  <b>Use the pem key we sent you in the email - it is named as <first name>-<last name>.</b> WARNING: If you lose your pem-key there is no way to recover it and thus lose access to any instances that are associated with this pem-key
+9. We will then review our instances and then launch. You will then be asked to choose a pem-key which will be used to login to these instances.  <b>Use the pem key you downloaded earlier.</b> WARNING: If you lose your pem-key there is no way to recover it and thus lose access to any instances that are associated with this pem-key
 
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS10.png)
   ![](https://github.com/InsightDataScience/data-engineering-devs/blob/master/img/AWS_images/AWS11.png)
@@ -149,7 +157,7 @@ Now you can ssh into these two hosts using ssh \<hostname1\> and ssh \<hostname2
 <b>user:~$</b> nano ~/.bash_profile
 </pre>
 
-Copy the access key id and secret access key from your access key file sent to you <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .bash_profile file as follows
+Copy the access key id and secret access key that were you created within your IAM role <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .bash_profile file as follows
 
 <pre>
 export AWS_ACCESS_KEY_ID=<<b>your access key id</b>>
@@ -168,7 +176,7 @@ Source your .bash_profile as follows
 <b>user:~$</b> nano ~/.profile
 </pre>
 
-Copy the access key id and secret access key from your access key file sent to you <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .profile file as follows
+Copy the access key id and secret access key that were you created within your IAM role <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .profile file as follows
 
 <pre>
 export AWS_ACCESS_KEY_ID=<<b>your access key id</b>>
@@ -179,4 +187,3 @@ Source your .profile as follows
 <pre>
 <b>user:~$</b> . ~/.profile
 </pre>
-
