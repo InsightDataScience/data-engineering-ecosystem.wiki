@@ -136,13 +136,13 @@ Host <b>&lt;hostname1&gt;</b>
         HostName <b>&lt;your master’s public dns&gt;</b>
         User ubuntu
         Port 22
-        IdentityFile <b>&lt;path to you pem key&gt;</b>
+        IdentityFile <b>&lt;path to your pem key&gt;</b>
 
 Host <b>&lt;hostname2&gt;</b>
         HostName <b>&lt;your worker’s public dns&gt;</b>
         User ubuntu
         Port 22
-        IdentityFile <b>&lt;path to you pem key&gt;</b>
+        IdentityFile <b>&lt;path to your pem key&gt;</b>
 </pre>
 
 Now you can ssh into these two hosts using ssh \<hostname1\> and ssh \<hostname2\>, respectively, rather than the longer ssh command from above.
@@ -157,7 +157,7 @@ Now you can ssh into these two hosts using ssh \<hostname1\> and ssh \<hostname2
 <b>user:~$</b> nano ~/.bash_profile
 </pre>
 
-Copy the access key id and secret access key that were you created within your IAM role <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .bash_profile file as follows
+Copy the access key id and secret access key that you generated earlier within your IAM role <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .bash_profile file as follows
 
 <pre>
 export AWS_ACCESS_KEY_ID=<<b>your access key id</b>>
@@ -176,7 +176,7 @@ Source your .bash_profile as follows
 <b>user:~$</b> nano ~/.profile
 </pre>
 
-Copy the access key id and secret access key that were you created within your IAM role <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .profile file as follows
+Copy the access key id and secret access key that you generated earlier within your IAM role <<b>firstname-lastname-access-keys.txt</b>> and paste it at the bottom of your .profile file as follows
 
 <pre>
 export AWS_ACCESS_KEY_ID=<<b>your access key id</b>>
