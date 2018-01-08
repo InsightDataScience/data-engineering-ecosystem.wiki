@@ -53,10 +53,10 @@ version := "1.0"
 scalaVersion := "2.11.8"
 
 libraryDependencies ++= Seq(
-"org.apache.spark" %% "spark-core" % "2.0.0" % "provided",
-"org.apache.spark" %% "spark-sql" % "2.0.0" % "provided",
-"org.apache.spark" %% "spark-streaming" % "2.0.0" % "provided",
-"org.apache.spark" %% "spark-streaming-kafka-0-8" % "2.0.0"
+"org.apache.spark" %% "spark-core" % "2.2.1" % "provided",
+"org.apache.spark" %% "spark-sql" % "2.2.1" % "provided",
+"org.apache.spark" %% "spark-streaming" % "2.2.1" % "provided",
+"org.apache.spark" %% "spark-streaming-kafka-0-8" % "2.2.1"
 )
 
 mergeStrategy in assembly := {
@@ -108,7 +108,7 @@ object PriceDataStreaming {
         val sqlContext = SQLContextSingleton.getInstance(rdd.sparkContext)
         import sqlContext.implicits._
 
-        val lines = rdd.map(_._2)
+        val lines = rdd.map(_._1)
         val ticksDF = lines.map( x => {
                                   val tokens = x.split(";")
                                   Tick(tokens(0), tokens(2).toDouble, tokens(3).toInt)}).toDF()
