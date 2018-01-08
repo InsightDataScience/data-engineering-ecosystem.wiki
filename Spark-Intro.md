@@ -179,7 +179,7 @@ version := "1.0"
 scalaVersion := "2.11.8"
 
 libraryDependencies ++= Seq(
-"org.apache.spark" %% "spark-core" % "1.4.1" % "provided"
+"org.apache.spark" %% "spark-core" % "2.2.1" % "provided"
 )
 ```
 Now create a file under my-project/src/main/scala named price_data.scala. This will be our main scala application which will compute the average price and total volume for each 30 minute period.
