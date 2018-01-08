@@ -36,14 +36,13 @@ import random
 import sys
 import six
 from datetime import datetime
-from kafka.client import SimpleClient
-from kafka.producer import KeyedProducer
+from kafka.client import KafkaClient
+from kafka.producer import KafkaProducer
 
 class Producer(object):
 
     def __init__(self, addr):
-        self.client = SimpleClient(addr)
-        self.producer = KeyedProducer(self.client)
+        self.producer = KafkaProducer(bootstrap_servers=addr)
 
     def produce_msgs(self, source_symbol):
         price_field = random.randint(800,1400)
@@ -58,7 +57,7 @@ class Producer(object):
                                           price_field,
                                           volume_field)
             print message_info
-            self.producer.send_messages('price_data_part4', source_symbol, message_info)
+            self.producer.send_messages('price_data_part4', message_info)
             msg_cnt += 1
 
 if __name__ == "__main__":
@@ -94,10 +93,10 @@ done
 
 call the script with the following:
 <pre>
-<b>localhost</b>:~$ bash spawn_kafka_streams.sh <b>&lt;KAFKA_BROKER_PUBLIC_IP&gt; &lt;NUM_SPAWNS&gt; &lt;SESSION_NAME&gt;</b>
+<b>localhost</b>:~$ bash spawn_kafka_streams.sh <b>&lt;KAFKA_BROKER_PUBLIC_IP&gt;:9092 &lt;NUM_SPAWNS&gt; &lt;SESSION_NAME&gt;</b>
 
 e.g. 
-<b>localhost</b>:~$ bash spawn_kafka_streams.sh 52.26.67.30 8 k1
+<b>localhost</b>:~$ bash spawn_kafka_streams.sh 52.26.67.30:9092 8 k1
 </pre>
 If you want to see your existing sessions you can type the following
 <pre>
