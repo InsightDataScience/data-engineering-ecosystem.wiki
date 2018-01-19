@@ -108,7 +108,7 @@ object PriceDataStreaming {
         val sqlContext = SQLContextSingleton.getInstance(rdd.sparkContext)
         import sqlContext.implicits._
 
-        val lines = rdd.map(_._1)
+        val lines = rdd.map(_._2)
         val ticksDF = lines.map( x => {
                                   val tokens = x.split(";")
                                   Tick(tokens(0), tokens(2).toDouble, tokens(3).toInt)}).toDF()
