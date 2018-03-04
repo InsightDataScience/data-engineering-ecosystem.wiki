@@ -100,7 +100,7 @@ Scroll down to the &lt;configuration&gt; tag and add the following between the &
 &lt;property&gt; 
    &lt;name&gt;fs.defaultFS&lt;/name&gt;
    &lt;value&gt;hdfs://<b>namenode-public-dns</b>:9000&lt;/value&gt;
-&lt;property&gt; 
+&lt;/property&gt; 
 
 Be sure to also change the <b>namenode-public-dns</b> to your namenode's AWS public DNS
 
@@ -242,7 +242,7 @@ Scroll down to the &lt;configuration&gt; tag and add the following between the &
 
 &lt;property&gt;
    &lt;name&gt;dfs.replication&lt;/name&gt;
-   &lt;value&gt;3&lt;/value&rt;
+   &lt;value&gt;3&lt;/value&gt;
 &lt;/property&gt;
 
 &lt;property&gt;
