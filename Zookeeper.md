@@ -80,9 +80,9 @@ Change bolded text in
 
  # Add more to server if you have more nodes
  <b>clientPort=2181</b> => <b>clientPort=2181
-                   server.1=<public_dns_1>:2888:3888
-                   server.2=<public_dns_2>:2888:3888
-                   server.3=<public_dns_3>:2888:3888</b>
+                   server.1=<b>public_dns_1</b>:2888:3888
+                   server.2=<b>public_dns_2</b>:2888:3888
+                   server.3=<b>public_dns_3</b>:2888:3888</b>
 …
 …
 …
